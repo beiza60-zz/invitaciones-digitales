@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getDemoInvitationBySlug } from "@/data/invitations-demo";
 import { readCustomInvitationBySlug } from "@/lib/storage/custom-invitations";
+import { resolveDataSubdir } from "@/lib/storage/data-dir";
 
 export interface GuestRsvpRecord {
   id: string;
@@ -38,7 +39,9 @@ export interface InvitationGuestRecords {
   fotos: GuestPhotoRecord[];
 }
 
-const RECORDS_DIR = join(process.cwd(), "data", "guest-records");
+function getRecordsDir(): string {
+  return resolveDataSubdir("guest-records");
+}
 
 export function sanitizeInvitationSlug(rawSlug: string): string | null {
   const clean = rawSlug.trim().toLowerCase();
@@ -49,8 +52,9 @@ export function sanitizeInvitationSlug(rawSlug: string): string | null {
 }
 
 function getFilePath(slug: string): string {
-  mkdirSync(RECORDS_DIR, { recursive: true });
-  return join(RECORDS_DIR, `${slug}.json`);
+  const dir = getRecordsDir();
+  mkdirSync(dir, { recursive: true });
+  return join(dir, `${slug}.json`);
 }
 
 function createEmptyRecords(slug: string): InvitationGuestRecords {

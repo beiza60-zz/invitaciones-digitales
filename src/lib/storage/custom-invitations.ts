@@ -7,6 +7,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { DEMO_INVITATIONS_BY_SLUG } from "@/data/invitations-demo";
+import { resolveDataSubdir } from "@/lib/storage/data-dir";
 import type { InvitationContentData } from "@/types/domain";
 
 export interface SavedClientInvitation {
@@ -20,7 +21,9 @@ export interface SavedClientInvitation {
   actualizadoEn: string;
 }
 
-const CUSTOM_DIR = join(process.cwd(), "data", "custom-invitations");
+function getCustomDir(): string {
+  return resolveDataSubdir("custom-invitations");
+}
 
 export function sanitizeSlug(raw: string): string | null {
   const normalized = raw
@@ -41,8 +44,9 @@ export function isReservedDemoSlug(slug: string): boolean {
 }
 
 function getFilePath(slug: string): string {
-  mkdirSync(CUSTOM_DIR, { recursive: true });
-  return join(CUSTOM_DIR, `${slug}.json`);
+  const dir = getCustomDir();
+  mkdirSync(dir, { recursive: true });
+  return join(dir, `${slug}.json`);
 }
 
 export function readCustomInvitationBySlug(
@@ -59,13 +63,14 @@ export function readCustomInvitationBySlug(
 }
 
 export function listCustomInvitations(): SavedClientInvitation[] {
-  mkdirSync(CUSTOM_DIR, { recursive: true });
-  const files = readdirSync(CUSTOM_DIR).filter((f) => f.endsWith(".json"));
+  const dir = getCustomDir();
+  mkdirSync(dir, { recursive: true });
+  const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
   const items: SavedClientInvitation[] = [];
 
   for (const file of files) {
     try {
-      const raw = readFileSync(join(CUSTOM_DIR, file), "utf8");
+      const raw = readFileSync(join(dir, file), "utf8");
       items.push(JSON.parse(raw) as SavedClientInvitation);
     } catch {
       // Ignora archivos dañados

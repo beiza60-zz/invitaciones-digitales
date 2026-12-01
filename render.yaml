@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: invitaciones-digitales
+    runtime: node
+    plan: starter
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data/invitaciones
+      - key: ADMIN_SESSION_SECRET
+        generateValue: true
+    disk:
+      name: invitaciones-data
+      mountPath: /var/data/invitaciones
+      sizeGB: 1

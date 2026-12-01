@@ -2,8 +2,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { sanitizeSlug } from "@/lib/storage/custom-invitations";
+import { resolveDataSubdir } from "@/lib/storage/data-dir";
 
-const UPLOADS_ROOT = join(process.cwd(), "data", "uploads");
 const MAX_UPLOAD_BYTES = 20 * 1024 * 1024; // 20 MB
 
 const MIME_TO_EXT: Record<string, string> = {
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
   const ext = extFromName || MIME_TO_EXT[file.type] || ".bin";
   const safeBase = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ext}`;
 
-  const targetDir = join(UPLOADS_ROOT, slug);
+  const targetDir = resolveDataSubdir("uploads", slug);
   mkdirSync(targetDir, { recursive: true });
 
   const buffer = Buffer.from(await file.arrayBuffer());

@@ -1,9 +1,8 @@
 import { readFileSync } from "node:fs";
-import { extname, join } from "node:path";
+import { extname } from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { sanitizeSlug } from "@/lib/storage/custom-invitations";
-
-const UPLOADS_ROOT = join(process.cwd(), "data", "uploads");
+import { resolveDataSubdir } from "@/lib/storage/data-dir";
 
 const EXT_TO_MIME: Record<string, string> = {
   ".jpg": "image/jpeg",
@@ -31,7 +30,7 @@ export async function GET(
   }
 
   try {
-    const data = readFileSync(join(UPLOADS_ROOT, slug, cleanFile));
+    const data = readFileSync(resolveDataSubdir("uploads", slug, cleanFile));
     const mime =
       EXT_TO_MIME[extname(cleanFile).toLowerCase()] ??
       "application/octet-stream";
