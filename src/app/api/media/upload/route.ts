@@ -3,6 +3,7 @@ import { extname, join } from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import {
   getCloudinaryCredentials,
+  getCloudinaryStatus,
   uploadFileToCloudinaryServer,
 } from "@/lib/media/cloudinary-server";
 import { sanitizeSlug } from "@/lib/storage/custom-invitations";
@@ -85,10 +86,14 @@ export async function POST(req: NextRequest) {
     const buffer = Buffer.from(await file.arrayBuffer());
     writeFileSync(join(targetDir, safeBase), buffer);
   } catch {
+    const status = getCloudinaryStatus();
+    const missingText =
+      status.missing.length > 0
+        ? `Falta en entorno "${status.vercelEnv}": ${status.missing.join(", ")}.`
+        : "Revisa las variables de Cloudinary y haz Redeploy.";
     return NextResponse.json(
       {
-        error:
-          "El servidor no tiene disco de escritura disponible. Configura Cloudinary (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET).",
+        error: `El servidor no tiene disco de escritura disponible. ${missingText}`,
       },
       { status: 500 },
     );

@@ -15,6 +15,30 @@ export interface SignedCloudinaryPayload {
   signature: string;
 }
 
+export function getCloudinaryStatus(): {
+  configured: boolean;
+  missing: string[];
+  vercelEnv: string;
+} {
+  const hasCloudName = Boolean(
+    process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME?.trim() ||
+    process.env.CLOUDINARY_CLOUD_NAME?.trim(),
+  );
+  const hasApiKey = Boolean(process.env.CLOUDINARY_API_KEY?.trim());
+  const hasApiSecret = Boolean(process.env.CLOUDINARY_API_SECRET?.trim());
+
+  const missing: string[] = [];
+  if (!hasCloudName) missing.push("CLOUDINARY_CLOUD_NAME");
+  if (!hasApiKey) missing.push("CLOUDINARY_API_KEY");
+  if (!hasApiSecret) missing.push("CLOUDINARY_API_SECRET");
+
+  return {
+    configured: missing.length === 0,
+    missing,
+    vercelEnv: process.env.VERCEL_ENV || process.env.NODE_ENV || "local",
+  };
+}
+
 export function getCloudinaryCredentials(): CloudinaryCredentials | null {
   const cloudName =
     process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME?.trim() ||

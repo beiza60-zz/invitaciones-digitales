@@ -15,10 +15,23 @@ export function getDatabaseUrl(): string | undefined {
     process.env.POSTGRES_URL,
     process.env.POSTGRES_PRISMA_URL,
     process.env.STORAGE_POSTGRES_URL,
+    process.env.STORAGE_DATABASE_URL,
+    process.env.ALMACENAMIENTO_POSTGRES_URL,
+    process.env.ALMACENAMIENTO_DATABASE_URL,
+    process.env.NEON_DATABASE_URL,
   ];
   for (const candidate of candidates) {
     const trimmed = candidate?.trim();
     if (trimmed) return trimmed;
+  }
+
+  for (const [key, value] of Object.entries(process.env)) {
+    if (
+      /^(.*_)?(DATABASE_URL|POSTGRES_URL|POSTGRES_PRISMA_URL)$/i.test(key) &&
+      value?.trim()
+    ) {
+      return value.trim();
+    }
   }
   return undefined;
 }
