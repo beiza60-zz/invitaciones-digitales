@@ -10,7 +10,7 @@ export async function GET(
   context: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await context.params;
-  const records = readInvitationGuestRecords(slug);
+  const records = await readInvitationGuestRecords(slug);
   if (!records) {
     return NextResponse.json({ error: "Slug inválido" }, { status: 400 });
   }

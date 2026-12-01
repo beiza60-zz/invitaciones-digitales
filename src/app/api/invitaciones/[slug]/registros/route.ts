@@ -11,7 +11,7 @@ export async function GET(
   context: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await context.params;
-  const records = readInvitationGuestRecords(slug);
+  const records = await readInvitationGuestRecords(slug);
   if (!records) {
     return NextResponse.json({ error: "Slug inválido" }, { status: 400 });
   }
@@ -58,7 +58,7 @@ export async function POST(
         { status: 400 },
       );
     }
-    const updated = appendGuestRsvp(slug, {
+    const updated = await appendGuestRsvp(slug, {
       nombre: body.nombre,
       asiste: body.asiste === "no" ? "no" : "si",
       pases: Number(body.pases) || 1,
@@ -77,7 +77,7 @@ export async function POST(
         { status: 400 },
       );
     }
-    const updated = appendGuestSong(slug, {
+    const updated = await appendGuestSong(slug, {
       cancion: body.cancion,
       artista: body.artista,
       invitado: body.invitado,
@@ -95,7 +95,7 @@ export async function POST(
         { status: 400 },
       );
     }
-    const updated = appendGuestPhotos(slug, body.fotos);
+    const updated = await appendGuestPhotos(slug, body.fotos);
     if (!updated) {
       return NextResponse.json({ error: "Slug inválido" }, { status: 400 });
     }

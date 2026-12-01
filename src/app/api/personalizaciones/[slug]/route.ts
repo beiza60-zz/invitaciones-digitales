@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdminApiAccess } from "@/lib/security/admin-auth";
 import {
   deleteCustomInvitation,
   readCustomInvitationBySlug,
@@ -8,8 +9,11 @@ export async function GET(
   _req: NextRequest,
   context: { params: Promise<{ slug: string }> },
 ) {
+  const denied = await requireAdminApiAccess();
+  if (denied) return denied;
+
   const { slug } = await context.params;
-  const item = readCustomInvitationBySlug(slug);
+  const item = await readCustomInvitationBySlug(slug);
   if (!item) {
     return NextResponse.json(
       { error: "Invitación no encontrada" },
@@ -23,8 +27,10 @@ export async function DELETE(
   _req: NextRequest,
   context: { params: Promise<{ slug: string }> },
 ) {
+  const denied = await requireAdminApiAccess();
+  if (denied) return denied;
   const { slug } = await context.params;
-  const deleted = deleteCustomInvitation(slug);
+  const deleted = await deleteCustomInvitation(slug);
   if (!deleted) {
     return NextResponse.json({ error: "No se pudo eliminar" }, { status: 400 });
   }

@@ -11,6 +11,8 @@ import {
   MessageCircle,
   X,
 } from "lucide-react";
+import { uploadMediaFile } from "@/lib/media/client-upload";
+import { unlockAdminSession } from "@/lib/security/admin-client";
 import type { SavedClientInvitation } from "@/lib/storage/custom-invitations";
 import type { InvitationContentData } from "@/types/domain";
 
@@ -40,7 +42,7 @@ async function persistLocalMediaUrl(
   url: string,
   targetSlug: string,
   fallbackName: string,
-): Promise<string> {
+): Promise<{ url: string; publicId?: string }> {
   const response = await fetch(url);
   const blob = await response.blob();
   const mime = blob.type || "application/octet-stream";
@@ -54,16 +56,8 @@ async function persistLocalMediaUrl(
           ? ".wav"
           : ".jpg";
   const file = new File([blob], `${fallbackName}${ext}`, { type: mime });
-  const form = new FormData();
-  form.append("slug", targetSlug);
-  form.append("file", file);
-
-  const up = await fetch("/api/media/upload", { method: "POST", body: form });
-  if (!up.ok) {
-    throw new Error("No se pudo guardar uno de los archivos adjuntos en el servidor.");
-  }
-  const data = (await up.json()) as { url: string };
-  return data.url;
+  const uploaded = await uploadMediaFile(file, targetSlug);
+  return { url: uploaded.url, publicId: uploaded.publicId };
 }
 
 async function resolveAllInvitationMedia(
@@ -73,62 +67,85 @@ async function resolveAllInvitationMedia(
   const next = structuredClone(data);
 
   if (isLocalBrowserUrl(next.fotografias.portada.src)) {
-    next.fotografias.portada.src = await persistLocalMediaUrl(
+    const uploaded = await persistLocalMediaUrl(
       next.fotografias.portada.src,
       targetSlug,
       "portada",
     );
-    next.fotografias.portada.cloudinaryPublicId = undefined;
+    next.fotografias.portada.src = uploaded.url;
+    next.fotografias.portada.cloudinaryPublicId = uploaded.publicId;
   }
 
   if (isLocalBrowserUrl(next.fotografias.secundaria.src)) {
-    next.fotografias.secundaria.src = await persistLocalMediaUrl(
+    const uploaded = await persistLocalMediaUrl(
       next.fotografias.secundaria.src,
       targetSlug,
       "secundaria",
     );
-    next.fotografias.secundaria.cloudinaryPublicId = undefined;
+    next.fotografias.secundaria.src = uploaded.url;
+    next.fotografias.secundaria.cloudinaryPublicId = uploaded.publicId;
   }
 
-  if (next.fotografias.cierre && isLocalBrowserUrl(next.fotografias.cierre.src)) {
-    next.fotografias.cierre.src = await persistLocalMediaUrl(
+  if (
+    next.fotografias.cierre &&
+    isLocalBrowserUrl(next.fotografias.cierre.src)
+  ) {
+    const uploaded = await persistLocalMediaUrl(
       next.fotografias.cierre.src,
       targetSlug,
       "cierre",
     );
-    next.fotografias.cierre.cloudinaryPublicId = undefined;
+    next.fotografias.cierre.src = uploaded.url;
+    next.fotografias.cierre.cloudinaryPublicId = uploaded.publicId;
   }
 
   for (let i = 0; i < next.fotografias.galeria.length; i++) {
     const item = next.fotografias.galeria[i];
     if (isLocalBrowserUrl(item.src)) {
-      item.src = await persistLocalMediaUrl(item.src, targetSlug, `galeria-${i + 1}`);
-      item.cloudinaryPublicId = undefined;
+      const uploaded = await persistLocalMediaUrl(
+        item.src,
+        targetSlug,
+        `galeria-${i + 1}`,
+      );
+      item.src = uploaded.url;
+      item.cloudinaryPublicId = uploaded.publicId;
     }
   }
 
-  if (next.audioOpcional?.audioUrl && isLocalBrowserUrl(next.audioOpcional.audioUrl)) {
-    next.audioOpcional.audioUrl = await persistLocalMediaUrl(
+  if (
+    next.audioOpcional?.audioUrl &&
+    isLocalBrowserUrl(next.audioOpcional.audioUrl)
+  ) {
+    const uploaded = await persistLocalMediaUrl(
       next.audioOpcional.audioUrl,
       targetSlug,
       "musica",
     );
+    next.audioOpcional.audioUrl = uploaded.url;
   }
 
-  if (next.audioOpcional?.portadaUrl && isLocalBrowserUrl(next.audioOpcional.portadaUrl)) {
-    next.audioOpcional.portadaUrl = await persistLocalMediaUrl(
+  if (
+    next.audioOpcional?.portadaUrl &&
+    isLocalBrowserUrl(next.audioOpcional.portadaUrl)
+  ) {
+    const uploaded = await persistLocalMediaUrl(
       next.audioOpcional.portadaUrl,
       targetSlug,
       "caratula-musica",
     );
+    next.audioOpcional.portadaUrl = uploaded.url;
   }
 
-  if (next.mesaRegalos?.qrImagenUrl && isLocalBrowserUrl(next.mesaRegalos.qrImagenUrl)) {
-    next.mesaRegalos.qrImagenUrl = await persistLocalMediaUrl(
+  if (
+    next.mesaRegalos?.qrImagenUrl &&
+    isLocalBrowserUrl(next.mesaRegalos.qrImagenUrl)
+  ) {
+    const uploaded = await persistLocalMediaUrl(
       next.mesaRegalos.qrImagenUrl,
       targetSlug,
       "qr-regalos",
     );
+    next.mesaRegalos.qrImagenUrl = uploaded.url;
   }
 
   next.slug = targetSlug;
@@ -150,16 +167,27 @@ export function ClientPublishModal({
 }: ClientPublishModalProps) {
   const defaultSlug =
     savedClientMeta?.slug ||
-    makeSlugSuggestion(`${editableData.productoSlug}-${editableData.tituloPrincipal}`) ||
+    makeSlugSuggestion(
+      `${editableData.productoSlug}-${editableData.tituloPrincipal}`,
+    ) ||
     `${editableData.productoSlug}-clienta`;
 
-  const [clienteNombre, setClienteNombre] = useState(savedClientMeta?.clienteNombre ?? "");
-  const [clienteTelefono, setClienteTelefono] = useState(savedClientMeta?.clienteTelefono ?? "");
+  const [clienteNombre, setClienteNombre] = useState(
+    savedClientMeta?.clienteNombre ?? "",
+  );
+  const [clienteTelefono, setClienteTelefono] = useState(
+    savedClientMeta?.clienteTelefono ?? "",
+  );
   const [customSlug, setCustomSlug] = useState(defaultSlug);
-  const [notasPedido, setNotasPedido] = useState(savedClientMeta?.notasPedido ?? "");
+  const [notasPedido, setNotasPedido] = useState(
+    savedClientMeta?.notasPedido ?? "",
+  );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [publishedRecord, setPublishedRecord] = useState<SavedClientInvitation | null>(null);
+  const [needsAdminPass, setNeedsAdminPass] = useState(false);
+  const [adminPassword, setAdminPassword] = useState("");
+  const [publishedRecord, setPublishedRecord] =
+    useState<SavedClientInvitation | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
 
   const cleanSlugPreview = makeSlugSuggestion(customSlug) || "mi-invitacion";
@@ -177,7 +205,36 @@ export function ClientPublishModal({
         return;
       }
 
-      const resolvedContent = await resolveAllInvitationMedia(editableData, targetSlug);
+      if (needsAdminPass) {
+        const auth = await unlockAdminSession(adminPassword);
+        if (!auth.ok) {
+          setError(auth.error);
+          setSaving(false);
+          return;
+        }
+        setNeedsAdminPass(false);
+      } else {
+        const sessionRes = await fetch("/api/admin/session", {
+          cache: "no-store",
+        });
+        if (sessionRes.ok) {
+          const sessionData = (await sessionRes.json()) as {
+            protected?: boolean;
+            authenticated?: boolean;
+          };
+          if (sessionData.protected && !sessionData.authenticated) {
+            setNeedsAdminPass(true);
+            setError("Ingresa la contraseña de administración para guardar.");
+            setSaving(false);
+            return;
+          }
+        }
+      }
+
+      const resolvedContent = await resolveAllInvitationMedia(
+        editableData,
+        targetSlug,
+      );
       const res = await fetch("/api/personalizaciones", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -191,9 +248,17 @@ export function ClientPublishModal({
         }),
       });
 
-      const body = (await res.json()) as SavedClientInvitation & { error?: string };
+      const body = (await res.json()) as SavedClientInvitation & {
+        error?: string;
+        requiresAuth?: boolean;
+      };
       if (!res.ok) {
-        setError(body.error ?? "No se pudo guardar la invitación personalizada.");
+        if (res.status === 401 || body.requiresAuth) {
+          setNeedsAdminPass(true);
+        }
+        setError(
+          body.error ?? "No se pudo guardar la invitación personalizada.",
+        );
         setSaving(false);
         return;
       }
@@ -202,7 +267,9 @@ export function ClientPublishModal({
       onPublished(body);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Ocurrió un problema guardando la invitación.",
+        err instanceof Error
+          ? err.message
+          : "Ocurrió un problema guardando la invitación.",
       );
     } finally {
       setSaving(false);
@@ -258,7 +325,9 @@ export function ClientPublishModal({
               </h2>
               <p className="mt-1 text-xs text-ink-secondary">
                 Clienta: <strong>{publishedRecord.clienteNombre}</strong> · Tel:{" "}
-                <span className="font-mono">{publishedRecord.clienteTelefono}</span>
+                <span className="font-mono">
+                  {publishedRecord.clienteTelefono}
+                </span>
               </p>
             </div>
 
@@ -283,7 +352,11 @@ export function ClientPublishModal({
                 }}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-carbon/20 bg-blanco px-4 py-2.5 text-xs font-medium text-carbon hover:border-carbon"
               >
-                {copiedLink ? <Check className="h-4 w-4 text-gold-deep" /> : <Copy className="h-4 w-4" />}
+                {copiedLink ? (
+                  <Check className="h-4 w-4 text-gold-deep" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
                 {copiedLink ? "Enlace copiado" : "Copiar enlace público"}
               </button>
 
@@ -328,8 +401,9 @@ export function ClientPublishModal({
                 Publicar enlace único
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
-                Guarda todos los textos, fotos, música y código QR editados junto a los datos de
-                tu clienta para generar su enlace público y su Excel separado.
+                Guarda todos los textos, fotos, música y código QR editados
+                junto a los datos de tu clienta para generar su enlace público y
+                su Excel separado.
               </p>
             </div>
 
@@ -412,8 +486,31 @@ export function ClientPublishModal({
               />
             </div>
 
+            {needsAdminPass && (
+              <div>
+                <label
+                  htmlFor="pub-admin-password"
+                  className="block text-[10px] font-medium uppercase tracking-[0.18em] text-ink-muted"
+                >
+                  Contraseña de administración *
+                </label>
+                <input
+                  id="pub-admin-password"
+                  type="password"
+                  required
+                  value={adminPassword}
+                  onChange={(e) => setAdminPassword(e.target.value)}
+                  placeholder="Ingresa ADMIN_PASSWORD para autorizar"
+                  className="mt-1 min-h-[42px] w-full rounded-xl border border-carbon/15 bg-blanco px-3.5 py-2 text-sm text-carbon focus:border-carbon focus:outline-none"
+                />
+              </div>
+            )}
+
             {error && (
-              <p role="alert" className="rounded-xl bg-rose/20 p-3 text-xs font-medium text-borgona">
+              <p
+                role="alert"
+                className="rounded-xl bg-rose/20 p-3 text-xs font-medium text-borgona"
+              >
                 {error}
               </p>
             )}
@@ -424,7 +521,9 @@ export function ClientPublishModal({
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-carbon px-6 py-3 text-xs font-medium uppercase tracking-[0.18em] text-marfil hover:bg-borgona disabled:opacity-70"
             >
               <BookmarkCheck className="h-4 w-4 text-champagne" />
-              {saving ? "Guardando archivos y enlace..." : "Guardar y publicar enlace"}
+              {saving
+                ? "Guardando archivos y enlace..."
+                : "Guardar y publicar enlace"}
             </button>
           </form>
         )}

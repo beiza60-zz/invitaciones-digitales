@@ -16,6 +16,7 @@ import {
   X,
   ZoomIn,
 } from "lucide-react";
+import { uploadMediaFile } from "@/lib/media/client-upload";
 import { resolveMediaUrl, type MediaAsset } from "@/lib/media/cloudinary";
 import type { InvitationContentData } from "@/types/domain";
 import { cn } from "@/lib/utils";
@@ -92,10 +93,21 @@ export function ButterflyPhotoCarousel({
                   type="button"
                   onClick={() => setLightboxAsset(currentImg)}
                   aria-label={`Ampliar fotografía ${activeIndex + 1}: ${currentImg.alt || protagonista}`}
-                  initial={prefersReducedMotion ? { opacity: 0.7 } : { opacity: 0, x: 24, scale: 0.98 }}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0.7 }
+                      : { opacity: 0, x: 24, scale: 0.98 }
+                  }
                   animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={prefersReducedMotion ? { opacity: 0.7 } : { opacity: 0, x: -24, scale: 0.98 }}
-                  transition={{ duration: prefersReducedMotion ? 0.2 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0.7 }
+                      : { opacity: 0, x: -24, scale: 0.98 }
+                  }
+                  transition={{
+                    duration: prefersReducedMotion ? 0.2 : 0.5,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="group relative block h-full w-full text-left focus:outline-none"
                 >
                   <Image
@@ -219,7 +231,11 @@ export function ButterflyPhotoCarousel({
 /* -------------------------------------------------------------------------- */
 /* SECCIÓN 11 — ¿QUÉ CANCIÓN NO PUEDE FALTAR? (ARTISTA OPCIONAL + ENVÍO REAL)  */
 /* -------------------------------------------------------------------------- */
-export function SongSuggestionSection({ invitationSlug }: { invitationSlug: string }) {
+export function SongSuggestionSection({
+  invitationSlug,
+}: {
+  invitationSlug: string;
+}) {
   const [guestName, setGuestName] = useState("");
   const [songTitle, setSongTitle] = useState("");
   const [artist, setArtist] = useState("");
@@ -248,16 +264,19 @@ export function SongSuggestionSection({ invitationSlug }: { invitationSlug: stri
     setError(null);
     setSaving(true);
     try {
-      await fetch(`/api/invitaciones/${encodeURIComponent(invitationSlug)}/registros`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          tipo: "cancion",
-          cancion: s,
-          artista: a,
-          invitado: g,
-        }),
-      });
+      await fetch(
+        `/api/invitaciones/${encodeURIComponent(invitationSlug)}/registros`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tipo: "cancion",
+            cancion: s,
+            artista: a,
+            invitado: g,
+          }),
+        },
+      );
     } catch {
       // Mantiene confirmación visual en sesión si el entorno es offline
     } finally {
@@ -284,7 +303,8 @@ export function SongSuggestionSection({ invitationSlug }: { invitationSlug: stri
           ¿Qué canción no puede faltar en mi fiesta?
         </p>
         <p className="mt-1.5 text-center text-xs leading-relaxed text-[#6B5378]">
-          Solo escribe el nombre de la música para agregarla a mi lista. El artista es opcional.
+          Solo escribe el nombre de la música para agregarla a mi lista. El
+          artista es opcional.
         </p>
 
         {submittedKey && (
@@ -294,7 +314,8 @@ export function SongSuggestionSection({ invitationSlug }: { invitationSlug: stri
           >
             <p className="font-semibold">Sugerencia recibida: {submittedKey}</p>
             <p className="mt-1 text-[#6B5378]">
-              Guardada en la lista exclusiva de esta invitación ({invitationSlug}).
+              Guardada en la lista exclusiva de esta invitación (
+              {invitationSlug}).
             </p>
           </div>
         )}
@@ -353,7 +374,9 @@ export function SongSuggestionSection({ invitationSlug }: { invitationSlug: stri
             </div>
           </div>
 
-          {error && <p className="text-xs font-medium text-[#8C2D49]">{error}</p>}
+          {error && (
+            <p className="text-xs font-medium text-[#8C2D49]">{error}</p>
+          )}
 
           <button
             type="submit"
@@ -380,7 +403,9 @@ export function GiftRegistrySection({
   const [modalOpen, setModalOpen] = useState(false);
   const [qrZoomed, setQrZoomed] = useState(false);
 
-  const hasQr = Boolean(mesaRegalos.qrImagenUrl && mesaRegalos.qrImagenUrl.trim().length > 0);
+  const hasQr = Boolean(
+    mesaRegalos.qrImagenUrl && mesaRegalos.qrImagenUrl.trim().length > 0,
+  );
   const hasBank = Boolean(mesaRegalos.datosBancarios);
 
   return (
@@ -450,7 +475,9 @@ export function GiftRegistrySection({
               <h3 className="mt-2 font-serif text-3xl text-[#4A2559]">
                 Un detalle especial
               </h3>
-              <p className="mt-2 text-sm text-[#5D4E66]">{mesaRegalos.mensajeModal}</p>
+              <p className="mt-2 text-sm text-[#5D4E66]">
+                {mesaRegalos.mensajeModal}
+              </p>
 
               {hasQr && mesaRegalos.qrImagenUrl ? (
                 <div className="mt-5 space-y-3">
@@ -485,8 +512,9 @@ export function GiftRegistrySection({
                     Código QR configurable pendiente
                   </p>
                   <p className="mt-1">
-                    Esta opción está preparada para mostrar la imagen real del QR de la
-                    quinceañera cuando se cargue en los datos del evento.
+                    Esta opción está preparada para mostrar la imagen real del
+                    QR de la quinceañera cuando se cargue en los datos del
+                    evento.
                   </p>
                 </div>
               )}
@@ -497,14 +525,17 @@ export function GiftRegistrySection({
                     <strong>Entidad:</strong> {mesaRegalos.datosBancarios.banco}
                   </p>
                   <p className="mt-1">
-                    <strong>Titular:</strong> {mesaRegalos.datosBancarios.titular}
+                    <strong>Titular:</strong>{" "}
+                    {mesaRegalos.datosBancarios.titular}
                   </p>
                   <p className="mt-1">
-                    <strong>Cuenta:</strong> {mesaRegalos.datosBancarios.numeroCuenta}
+                    <strong>Cuenta:</strong>{" "}
+                    {mesaRegalos.datosBancarios.numeroCuenta}
                   </p>
                   {mesaRegalos.datosBancarios.moneda && (
                     <p className="mt-1">
-                      <strong>Moneda:</strong> {mesaRegalos.datosBancarios.moneda}
+                      <strong>Moneda:</strong>{" "}
+                      {mesaRegalos.datosBancarios.moneda}
                     </p>
                   )}
                 </div>
@@ -551,17 +582,20 @@ export function ButterflyRsvpSection({
     setError(null);
     setSubmitted(true);
     try {
-      await fetch(`/api/invitaciones/${encodeURIComponent(invitationSlug)}/registros`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          tipo: "rsvp",
-          nombre: name.trim(),
-          asiste: attending,
-          pases: Number(companions) || 1,
-          notas: notes.trim(),
-        }),
-      });
+      await fetch(
+        `/api/invitaciones/${encodeURIComponent(invitationSlug)}/registros`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tipo: "rsvp",
+            nombre: name.trim(),
+            asiste: attending,
+            pases: Number(companions) || 1,
+            notas: notes.trim(),
+          }),
+        },
+      );
     } catch {
       // Respaldo visual activo
     }
@@ -576,7 +610,9 @@ export function ButterflyRsvpSection({
         <h3 className="mt-2 font-script text-4xl text-[#4A2559] @[560px]:text-5xl">
           ¿Me acompañarás?
         </h3>
-        <p className="mt-1.5 text-xs text-[#6B5378]">{rsvpConfig.fechaLimiteTexto}</p>
+        <p className="mt-1.5 text-xs text-[#6B5378]">
+          {rsvpConfig.fechaLimiteTexto}
+        </p>
       </div>
 
       {submitted ? (
@@ -585,7 +621,9 @@ export function ButterflyRsvpSection({
             <Check className="h-5 w-5" />
           </div>
           <h4 className="mt-4 font-serif text-2xl">
-            {attending === "si" ? "¡Gracias por confirmar!" : "Agradecemos tu respuesta"}
+            {attending === "si"
+              ? "¡Gracias por confirmar!"
+              : "Agradecemos tu respuesta"}
           </h4>
           <p className="mt-2 text-sm text-[#5D4E66]">
             {attending === "si"
@@ -689,7 +727,9 @@ export function ButterflyRsvpSection({
             />
           </div>
 
-          {error && <p className="text-xs font-medium text-[#8C2D49]">{error}</p>}
+          {error && (
+            <p className="text-xs font-medium text-[#8C2D49]">{error}</p>
+          )}
 
           <button
             type="submit"
@@ -717,13 +757,16 @@ const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_SIZE_BYTES = 8 * 1024 * 1024; // 8 MB
 const MAX_FILES = 6;
 
-export function SharePhotosSection({ invitationSlug }: { invitationSlug: string }) {
+export function SharePhotosSection({
+  invitationSlug,
+}: {
+  invitationSlug: string;
+}) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [photos, setPhotos] = useState<SelectedPhotoPreview[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
-
-  const cloudConfigured = Boolean(process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME);
+  const [uploading, setUploading] = useState(false);
 
   const handleFilesChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const fileList = Array.from(e.target.files ?? []);
@@ -735,7 +778,9 @@ export function SharePhotosSection({ invitationSlug }: { invitationSlug: string 
     const nextItems: SelectedPhotoPreview[] = [];
     for (const file of fileList) {
       if (!ALLOWED_TYPES.includes(file.type)) {
-        setError(`Formato no permitido en "${file.name}". Solo JPG, PNG o WebP.`);
+        setError(
+          `Formato no permitido en "${file.name}". Solo JPG, PNG o WebP.`,
+        );
         continue;
       }
       if (file.size > MAX_SIZE_BYTES) {
@@ -743,7 +788,9 @@ export function SharePhotosSection({ invitationSlug }: { invitationSlug: string 
         continue;
       }
       if (photos.length + nextItems.length >= MAX_FILES) {
-        setError(`Puedes seleccionar hasta ${MAX_FILES} fotografías por envío.`);
+        setError(
+          `Puedes seleccionar hasta ${MAX_FILES} fotografías por envío.`,
+        );
         break;
       }
       nextItems.push({
@@ -768,40 +815,65 @@ export function SharePhotosSection({ invitationSlug }: { invitationSlug: string 
   };
 
   const handleShareClick = async () => {
-    if (photos.length === 0) {
-      setError("Selecciona al menos una fotografía antes de continuar.");
+    if (photos.length === 0 || uploading) {
+      if (photos.length === 0) {
+        setError("Selecciona al menos una fotografía antes de continuar.");
+      }
       return;
     }
+
+    setUploading(true);
+    setError(null);
 
     try {
-      await fetch(`/api/invitaciones/${encodeURIComponent(invitationSlug)}/registros`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          tipo: "foto",
-          fotos: photos.map((p) => ({
-            nombreArchivo: p.file.name,
-            tamanoBytes: p.file.size,
-            estado: cloudConfigured
-              ? "Registrada para moderación Cloudinary"
-              : "Validada y registrada en lista (archivo binario pendiente de Cloudinary)",
-          })),
+      const uploadedRecords = await Promise.all(
+        photos.map(async (p) => {
+          try {
+            const uploaded = await uploadMediaFile(p.file, invitationSlug);
+            return {
+              nombreArchivo: p.file.name,
+              tamanoBytes: p.file.size,
+              url: uploaded.url,
+              estado:
+                uploaded.storage === "cloudinary"
+                  ? "Subida en Cloudinary"
+                  : "Guardada en servidor",
+            };
+          } catch {
+            return {
+              nombreArchivo: p.file.name,
+              tamanoBytes: p.file.size,
+              estado: "Validada (pendiente configurar Cloudinary/disco)",
+            };
+          }
         }),
-      });
-    } catch {
-      // Mantiene aviso local
-    }
-
-    if (!cloudConfigured) {
-      setStatusMessage(
-        `Tus ${photos.length} fotografías quedaron registradas en el apartado de "${invitationSlug}" (pendiente conectar Cloudinary para respaldo binario en la nube).`,
       );
-      return;
-    }
 
-    setStatusMessage(
-      `Las ${photos.length} fotografías quedaron registradas y listas para moderación de "${invitationSlug}".`,
-    );
+      await fetch(
+        `/api/invitaciones/${encodeURIComponent(invitationSlug)}/registros`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tipo: "foto",
+            fotos: uploadedRecords,
+          }),
+        },
+      );
+
+      const savedCount = uploadedRecords.filter((r) => Boolean(r.url)).length;
+      photos.forEach((p) => URL.revokeObjectURL(p.previewUrl));
+      setPhotos([]);
+      setStatusMessage(
+        savedCount > 0
+          ? `¡Listo! Se guardaron ${savedCount} fotografías en el álbum privado de "${invitationSlug}".`
+          : `Tus ${uploadedRecords.length} fotografías quedaron registradas en el apartado de "${invitationSlug}" (falta configurar almacenamiento multimedia).`,
+      );
+    } catch {
+      setError("No se pudieron enviar las fotografías. Inténtalo de nuevo.");
+    } finally {
+      setUploading(false);
+    }
   };
 
   return (
@@ -814,8 +886,8 @@ export function SharePhotosSection({ invitationSlug }: { invitationSlug: string 
         TUS RECUERDOS TAMBIÉN SON PARTE DE MI HISTORIA
       </h3>
       <p className="mt-2 text-xs leading-relaxed text-[#6B5378] sm:text-sm">
-        ¿Capturaste algún momento especial de esta noche? Compártelo conmigo y ayúdame a
-        guardar todos los recuerdos de mis XV años.
+        ¿Capturaste algún momento especial de esta noche? Compártelo conmigo y
+        ayúdame a guardar todos los recuerdos de mis XV años.
       </p>
 
       <input
@@ -840,16 +912,20 @@ export function SharePhotosSection({ invitationSlug }: { invitationSlug: string 
         {photos.length > 0 && (
           <button
             type="button"
+            disabled={uploading}
             onClick={handleShareClick}
-            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#68377B] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#532965] @[480px]:w-auto"
+            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#68377B] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#532965] disabled:opacity-60 @[480px]:w-auto"
           >
-            Compartir mis fotos ({photos.length})
+            {uploading
+              ? "Subiendo fotos..."
+              : `Compartir mis fotos (${photos.length})`}
           </button>
         )}
       </div>
 
       <p className="mt-2.5 text-[11px] text-[#7D5E8B]">
-        Formatos permitidos: JPG, PNG o WebP · Máx. 8 MB por imagen · Sujetas a revisión antes de publicarse.
+        Formatos permitidos: JPG, PNG o WebP · Máx. 8 MB por imagen · Sujetas a
+        revisión antes de publicarse.
       </p>
 
       {photos.length > 0 && (

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdminApiAccess } from "@/lib/security/admin-auth";
 import {
   listCustomInvitations,
   saveCustomInvitation,
@@ -6,13 +7,18 @@ import {
 import type { InvitationContentData } from "@/types/domain";
 
 export async function GET() {
-  const items = listCustomInvitations();
+  const denied = await requireAdminApiAccess();
+  if (denied) return denied;
+
+  const items = await listCustomInvitations();
   return NextResponse.json(items, {
     headers: { "Cache-Control": "no-store" },
   });
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await requireAdminApiAccess();
+  if (denied) return denied;
   let body: {
     slug?: string;
     plantillaBaseSlug?: string;
@@ -46,7 +52,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const saved = saveCustomInvitation({
+  const saved = await saveCustomInvitation({
     slug: body.slug,
     plantillaBaseSlug: body.plantillaBaseSlug ?? body.contenido.productoSlug,
     clienteNombre: body.clienteNombre,

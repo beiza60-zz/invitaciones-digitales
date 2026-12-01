@@ -1,6 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
 import { NextRequest, NextResponse } from "next/server";
+import {
+  getCloudinaryCredentials,
+  uploadFileToCloudinaryServer,
+} from "@/lib/media/cloudinary-server";
 import { sanitizeSlug } from "@/lib/storage/custom-invitations";
 import { resolveDataSubdir } from "@/lib/storage/data-dir";
 
@@ -46,17 +50,49 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  if (getCloudinaryCredentials()) {
+    try {
+      const uploaded = await uploadFileToCloudinaryServer(file, slug);
+      return NextResponse.json({
+        url: uploaded.url,
+        publicId: uploaded.publicId,
+        fileName: file.name,
+        bytes: file.size,
+      });
+    } catch (err) {
+      return NextResponse.json(
+        {
+          error:
+            err instanceof Error
+              ? err.message
+              : "No se pudo subir el archivo a Cloudinary.",
+        },
+        { status: 500 },
+      );
+    }
+  }
+
   const extFromName = extname(file.name)
     .toLowerCase()
     .replace(/[^a-z0-9.]/g, "");
   const ext = extFromName || MIME_TO_EXT[file.type] || ".bin";
   const safeBase = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ext}`;
 
-  const targetDir = resolveDataSubdir("uploads", slug);
-  mkdirSync(targetDir, { recursive: true });
+  try {
+    const targetDir = resolveDataSubdir("uploads", slug);
+    mkdirSync(targetDir, { recursive: true });
 
-  const buffer = Buffer.from(await file.arrayBuffer());
-  writeFileSync(join(targetDir, safeBase), buffer);
+    const buffer = Buffer.from(await file.arrayBuffer());
+    writeFileSync(join(targetDir, safeBase), buffer);
+  } catch {
+    return NextResponse.json(
+      {
+        error:
+          "El servidor no tiene disco de escritura disponible. Configura Cloudinary (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET).",
+      },
+      { status: 500 },
+    );
+  }
 
   return NextResponse.json({
     url: `/api/media/${encodeURIComponent(slug)}/${encodeURIComponent(safeBase)}`,

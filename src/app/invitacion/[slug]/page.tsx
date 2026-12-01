@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { InvitationRenderer } from "@/components/invitations/InvitationRenderer";
-import { DEMO_INVITATIONS_BY_SLUG, getDemoInvitationBySlug } from "@/data/invitations-demo";
+import {
+  DEMO_INVITATIONS_BY_SLUG,
+  getDemoInvitationBySlug,
+} from "@/data/invitations-demo";
 import { readCustomInvitationBySlug } from "@/lib/storage/custom-invitations";
 
 export function generateStaticParams() {
@@ -20,7 +23,8 @@ export async function generateMetadata({
   if (!data) {
     return {
       title: "Invitación Digital · Detalles del Evento",
-      description: "Abre esta invitación digital para ver horarios, ubicación y confirmar asistencia.",
+      description:
+        "Abre esta invitación digital para ver horarios, ubicación y confirmar asistencia.",
     };
   }
   return {
@@ -31,7 +35,7 @@ export async function generateMetadata({
 
 async function ResolvedInvitation({ slug }: { slug: string }) {
   await connection();
-  const custom = readCustomInvitationBySlug(slug);
+  const custom = await readCustomInvitationBySlug(slug);
   const data = custom?.contenido ?? getDemoInvitationBySlug(slug);
   if (!data) notFound();
 

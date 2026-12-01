@@ -8,35 +8,82 @@ import {
   Copy,
   ExternalLink,
   FileSpreadsheet,
+  Lock,
   MessageCircle,
   Pencil,
   Search,
   Trash2,
 } from "lucide-react";
+import { unlockAdminSession } from "@/lib/security/admin-client";
 import type { SavedClientInvitation } from "@/lib/storage/custom-invitations";
 
 export function ClientPanelDashboard() {
   const [items, setItems] = useState<SavedClientInvitation[]>([]);
   const [loading, setLoading] = useState(true);
+  const [requiresAuth, setRequiresAuth] = useState(false);
+  const [adminPassword, setAdminPassword] = useState("");
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [unlocking, setUnlocking] = useState(false);
   const [search, setSearch] = useState("");
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
 
+  const loadItems = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/personalizaciones", { cache: "no-store" });
+      if (res.status === 401) {
+        setRequiresAuth(true);
+        setItems([]);
+        return;
+      }
+      if (res.ok) {
+        const data = (await res.json()) as SavedClientInvitation[];
+        setRequiresAuth(false);
+        setItems(data);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     let active = true;
-    fetch("/api/personalizaciones", { cache: "no-store" })
-      .then((res) => (res.ok ? (res.json() as Promise<SavedClientInvitation[]>) : []))
-      .then((data) => {
+    void fetch("/api/personalizaciones", { cache: "no-store" })
+      .then(async (res) => {
         if (!active) return;
-        setItems(data);
-        setLoading(false);
+        if (res.status === 401) {
+          setRequiresAuth(true);
+          setItems([]);
+          return;
+        }
+        if (res.ok) {
+          const data = (await res.json()) as SavedClientInvitation[];
+          if (!active) return;
+          setRequiresAuth(false);
+          setItems(data);
+        }
       })
-      .catch(() => {
+      .finally(() => {
         if (active) setLoading(false);
       });
     return () => {
       active = false;
     };
   }, []);
+
+  const handleUnlock = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError(null);
+    setUnlocking(true);
+    const result = await unlockAdminSession(adminPassword);
+    setUnlocking(false);
+    if (!result.ok) {
+      setAuthError(result.error);
+      return;
+    }
+    setAdminPassword("");
+    await loadItems();
+  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -60,9 +107,12 @@ export function ClientPanelDashboard() {
   };
 
   const handleDelete = async (slug: string) => {
-    const res = await fetch(`/api/personalizaciones/${encodeURIComponent(slug)}`, {
-      method: "DELETE",
-    });
+    const res = await fetch(
+      `/api/personalizaciones/${encodeURIComponent(slug)}`,
+      {
+        method: "DELETE",
+      },
+    );
     if (res.ok) {
       setItems((prev) => prev.filter((item) => item.slug !== slug));
     }
@@ -115,15 +165,51 @@ export function ClientPanelDashboard() {
           <p className="py-12 text-center text-sm text-ink-muted">
             Cargando invitaciones guardadas...
           </p>
+        ) : requiresAuth ? (
+          <form
+            onSubmit={(e) => void handleUnlock(e)}
+            className="mx-auto max-w-md space-y-4 rounded-3xl border border-champagne/60 bg-blanco p-8 text-center shadow-sm"
+          >
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-carbon text-champagne">
+              <Lock className="h-5 w-5" />
+            </div>
+            <h2 className="font-serif text-2xl text-carbon">
+              Panel administrativo protegido
+            </h2>
+            <p className="text-xs leading-relaxed text-ink-secondary">
+              Ingresa la contraseña configurada en{" "}
+              <code className="font-mono">ADMIN_PASSWORD</code> para administrar
+              los pedidos de tus clientas.
+            </p>
+            <input
+              type="password"
+              required
+              value={adminPassword}
+              onChange={(e) => setAdminPassword(e.target.value)}
+              placeholder="Contraseña de administración"
+              className="min-h-[44px] w-full rounded-xl border border-carbon/15 bg-marfil px-4 py-2 text-sm text-carbon focus:border-carbon focus:outline-none"
+            />
+            {authError && (
+              <p className="text-xs font-medium text-borgona">{authError}</p>
+            )}
+            <button
+              type="submit"
+              disabled={unlocking}
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-carbon px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-marfil hover:bg-borgona disabled:opacity-60"
+            >
+              {unlocking ? "Verificando..." : "Entrar al panel"}
+            </button>
+          </form>
         ) : filtered.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-champagne/70 bg-blanco p-8 text-center">
             <h2 className="font-serif text-2xl text-carbon">
               No hay invitaciones guardadas todavía
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-ink-secondary">
-              Abre cualquier diseño del catálogo, personaliza textos, fotos, música y código QR
-              desde <strong>Editar datos</strong> y pulsa <strong>Guardar clienta</strong> para
-              generar su enlace público aquí.
+              Abre cualquier diseño del catálogo, personaliza textos, fotos,
+              música y código QR desde <strong>Editar datos</strong> y pulsa{" "}
+              <strong>Guardar clienta</strong> para generar su enlace público
+              aquí.
             </p>
             <Link
               href="/vista-previa/butterfly-dreams"
@@ -170,18 +256,25 @@ export function ClientPanelDashboard() {
 
                     <div className="mt-3 space-y-1 text-xs text-ink-secondary">
                       <p>
-                        <strong className="text-carbon">Clienta:</strong> {item.clienteNombre}
+                        <strong className="text-carbon">Clienta:</strong>{" "}
+                        {item.clienteNombre}
                       </p>
                       <p>
                         <strong className="text-carbon">Teléfono:</strong>{" "}
-                        <span className="font-mono">{item.clienteTelefono}</span>
+                        <span className="font-mono">
+                          {item.clienteTelefono}
+                        </span>
                       </p>
                       <p>
                         <strong className="text-carbon">Enlace público:</strong>{" "}
-                        <span className="font-mono text-carbon">/invitacion/{item.slug}</span>
+                        <span className="font-mono text-carbon">
+                          /invitacion/{item.slug}
+                        </span>
                       </p>
                       {item.notasPedido && (
-                        <p className="italic text-ink-muted">{item.notasPedido}</p>
+                        <p className="italic text-ink-muted">
+                          {item.notasPedido}
+                        </p>
                       )}
                     </div>
                   </div>

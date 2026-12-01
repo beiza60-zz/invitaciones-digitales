@@ -8,6 +8,11 @@ import {
 import { join } from "node:path";
 import { DEMO_INVITATIONS_BY_SLUG } from "@/data/invitations-demo";
 import { resolveDataSubdir } from "@/lib/storage/data-dir";
+import {
+  ensurePostgresSchema,
+  getPgPool,
+  isPostgresConfigured,
+} from "@/lib/storage/postgres";
 import type { InvitationContentData } from "@/types/domain";
 
 export interface SavedClientInvitation {
@@ -49,11 +54,44 @@ function getFilePath(slug: string): string {
   return join(dir, `${slug}.json`);
 }
 
-export function readCustomInvitationBySlug(
+function rowToSavedClientInvitation(row: {
+  slug: string;
+  plantilla_base_slug: string;
+  cliente_nombre: string;
+  cliente_telefono: string;
+  notas_pedido: string;
+  contenido: InvitationContentData;
+  creado_en: Date | string;
+  actualizado_en: Date | string;
+}): SavedClientInvitation {
+  return {
+    slug: row.slug,
+    plantillaBaseSlug: row.plantilla_base_slug,
+    clienteNombre: row.cliente_nombre,
+    clienteTelefono: row.cliente_telefono,
+    notasPedido: row.notas_pedido ?? "",
+    contenido: row.contenido,
+    creadoEn: new Date(row.creado_en).toISOString(),
+    actualizadoEn: new Date(row.actualizado_en).toISOString(),
+  };
+}
+
+export async function readCustomInvitationBySlug(
   rawSlug: string,
-): SavedClientInvitation | null {
+): Promise<SavedClientInvitation | null> {
   const slug = sanitizeSlug(rawSlug);
   if (!slug) return null;
+
+  if (isPostgresConfigured()) {
+    await ensurePostgresSchema();
+    const res = await getPgPool().query(
+      `SELECT slug, plantilla_base_slug, cliente_nombre, cliente_telefono, notas_pedido, contenido, creado_en, actualizado_en
+       FROM custom_invitations WHERE slug = $1 LIMIT 1`,
+      [slug],
+    );
+    return res.rows[0] ? rowToSavedClientInvitation(res.rows[0]) : null;
+  }
+
   try {
     const raw = readFileSync(getFilePath(slug), "utf8");
     return JSON.parse(raw) as SavedClientInvitation;
@@ -62,7 +100,18 @@ export function readCustomInvitationBySlug(
   }
 }
 
-export function listCustomInvitations(): SavedClientInvitation[] {
+export async function listCustomInvitations(): Promise<
+  SavedClientInvitation[]
+> {
+  if (isPostgresConfigured()) {
+    await ensurePostgresSchema();
+    const res = await getPgPool().query(
+      `SELECT slug, plantilla_base_slug, cliente_nombre, cliente_telefono, notas_pedido, contenido, creado_en, actualizado_en
+       FROM custom_invitations ORDER BY actualizado_en DESC`,
+    );
+    return res.rows.map(rowToSavedClientInvitation);
+  }
+
   const dir = getCustomDir();
   mkdirSync(dir, { recursive: true });
   const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
@@ -83,14 +132,16 @@ export function listCustomInvitations(): SavedClientInvitation[] {
   );
 }
 
-export function saveCustomInvitation(input: {
+export async function saveCustomInvitation(input: {
   slug: string;
   plantillaBaseSlug: string;
   clienteNombre: string;
   clienteTelefono: string;
   notasPedido?: string;
   contenido: InvitationContentData;
-}): { ok: true; record: SavedClientInvitation } | { ok: false; error: string } {
+}): Promise<
+  { ok: true; record: SavedClientInvitation } | { ok: false; error: string }
+> {
   const slug = sanitizeSlug(input.slug);
   if (!slug) {
     return {
@@ -119,20 +170,52 @@ export function saveCustomInvitation(input: {
     };
   }
 
-  const existing = readCustomInvitationBySlug(slug);
-  const now = new Date().toISOString();
-
   const contenidoNormalizado: InvitationContentData = {
     ...input.contenido,
     slug,
   };
+  const plantillaBaseSlug =
+    input.plantillaBaseSlug || input.contenido.productoSlug;
+  const cleanNombre = clienteNombre.slice(0, 120);
+  const cleanTelefono = clienteTelefono.slice(0, 40);
+  const cleanNotas = (input.notasPedido ?? "").trim().slice(0, 400);
+
+  if (isPostgresConfigured()) {
+    await ensurePostgresSchema();
+    const res = await getPgPool().query(
+      `INSERT INTO custom_invitations (
+         slug, plantilla_base_slug, cliente_nombre, cliente_telefono, notas_pedido, contenido, creado_en, actualizado_en
+       )
+       VALUES ($1, $2, $3, $4, $5, $6::jsonb, NOW(), NOW())
+       ON CONFLICT (slug) DO UPDATE SET
+         plantilla_base_slug = EXCLUDED.plantilla_base_slug,
+         cliente_nombre = EXCLUDED.cliente_nombre,
+         cliente_telefono = EXCLUDED.cliente_telefono,
+         notas_pedido = EXCLUDED.notas_pedido,
+         contenido = EXCLUDED.contenido,
+         actualizado_en = NOW()
+       RETURNING slug, plantilla_base_slug, cliente_nombre, cliente_telefono, notas_pedido, contenido, creado_en, actualizado_en`,
+      [
+        slug,
+        plantillaBaseSlug,
+        cleanNombre,
+        cleanTelefono,
+        cleanNotas,
+        JSON.stringify(contenidoNormalizado),
+      ],
+    );
+    return { ok: true, record: rowToSavedClientInvitation(res.rows[0]) };
+  }
+
+  const existing = await readCustomInvitationBySlug(slug);
+  const now = new Date().toISOString();
 
   const record: SavedClientInvitation = {
     slug,
-    plantillaBaseSlug: input.plantillaBaseSlug || input.contenido.productoSlug,
-    clienteNombre: clienteNombre.slice(0, 120),
-    clienteTelefono: clienteTelefono.slice(0, 40),
-    notasPedido: (input.notasPedido ?? "").trim().slice(0, 400),
+    plantillaBaseSlug,
+    clienteNombre: cleanNombre,
+    clienteTelefono: cleanTelefono,
+    notasPedido: cleanNotas,
     contenido: contenidoNormalizado,
     creadoEn: existing?.creadoEn ?? now,
     actualizadoEn: now,
@@ -142,9 +225,21 @@ export function saveCustomInvitation(input: {
   return { ok: true, record };
 }
 
-export function deleteCustomInvitation(rawSlug: string): boolean {
+export async function deleteCustomInvitation(
+  rawSlug: string,
+): Promise<boolean> {
   const slug = sanitizeSlug(rawSlug);
   if (!slug) return false;
+
+  if (isPostgresConfigured()) {
+    await ensurePostgresSchema();
+    const res = await getPgPool().query(
+      `DELETE FROM custom_invitations WHERE slug = $1`,
+      [slug],
+    );
+    return (res.rowCount ?? 0) > 0;
+  }
+
   try {
     rmSync(getFilePath(slug), { force: true });
     return true;

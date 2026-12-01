@@ -3,6 +3,11 @@ import { join } from "node:path";
 import { getDemoInvitationBySlug } from "@/data/invitations-demo";
 import { readCustomInvitationBySlug } from "@/lib/storage/custom-invitations";
 import { resolveDataSubdir } from "@/lib/storage/data-dir";
+import {
+  ensurePostgresSchema,
+  getPgPool,
+  isPostgresConfigured,
+} from "@/lib/storage/postgres";
 
 export interface GuestRsvpRecord {
   id: string;
@@ -57,12 +62,18 @@ function getFilePath(slug: string): string {
   return join(dir, `${slug}.json`);
 }
 
-function createEmptyRecords(slug: string): InvitationGuestRecords {
-  const custom = readCustomInvitationBySlug(slug);
+async function resolveInvitationTitle(slug: string): Promise<string> {
+  const custom = await readCustomInvitationBySlug(slug);
   const demo = getDemoInvitationBySlug(slug);
+  return custom?.contenido.tituloPrincipal ?? demo?.tituloPrincipal ?? slug;
+}
+
+async function createEmptyRecords(
+  slug: string,
+): Promise<InvitationGuestRecords> {
   return {
     slug,
-    titulo: custom?.contenido.tituloPrincipal ?? demo?.tituloPrincipal ?? slug,
+    titulo: await resolveInvitationTitle(slug),
     actualizadoEn: new Date().toISOString(),
     rsvps: [],
     canciones: [],
@@ -70,25 +81,51 @@ function createEmptyRecords(slug: string): InvitationGuestRecords {
   };
 }
 
-export function readInvitationGuestRecords(
+function rowToGuestRecords(row: {
+  slug: string;
+  titulo: string;
+  rsvps?: GuestRsvpRecord[];
+  canciones?: GuestSongRecord[];
+  fotos?: GuestPhotoRecord[];
+  actualizado_en: Date | string;
+}): InvitationGuestRecords {
+  return {
+    slug: row.slug,
+    titulo: row.titulo,
+    actualizadoEn: new Date(row.actualizado_en).toISOString(),
+    rsvps: Array.isArray(row.rsvps) ? row.rsvps : [],
+    canciones: Array.isArray(row.canciones) ? row.canciones : [],
+    fotos: Array.isArray(row.fotos) ? row.fotos : [],
+  };
+}
+
+export async function readInvitationGuestRecords(
   rawSlug: string,
-): InvitationGuestRecords | null {
+): Promise<InvitationGuestRecords | null> {
   const slug = sanitizeInvitationSlug(rawSlug);
   if (!slug) return null;
+
+  if (isPostgresConfigured()) {
+    await ensurePostgresSchema();
+    const res = await getPgPool().query(
+      `SELECT slug, titulo, rsvps, canciones, fotos, actualizado_en
+       FROM invitation_guest_records WHERE slug = $1 LIMIT 1`,
+      [slug],
+    );
+    if (res.rows[0]) {
+      return rowToGuestRecords(res.rows[0]);
+    }
+    return createEmptyRecords(slug);
+  }
 
   const filePath = getFilePath(slug);
   try {
     const content = readFileSync(filePath, "utf8");
     const parsed = JSON.parse(content) as Partial<InvitationGuestRecords>;
-    const custom = readCustomInvitationBySlug(slug);
-    const demo = getDemoInvitationBySlug(slug);
+    const titulo = parsed.titulo || (await resolveInvitationTitle(slug));
     return {
       slug,
-      titulo:
-        parsed.titulo ||
-        custom?.contenido.tituloPrincipal ||
-        demo?.tituloPrincipal ||
-        slug,
+      titulo,
       actualizadoEn: parsed.actualizadoEn || new Date().toISOString(),
       rsvps: Array.isArray(parsed.rsvps) ? parsed.rsvps : [],
       canciones: Array.isArray(parsed.canciones) ? parsed.canciones : [],
@@ -105,7 +142,39 @@ function saveInvitationGuestRecords(records: InvitationGuestRecords): void {
   writeFileSync(filePath, JSON.stringify(records, null, 2), "utf8");
 }
 
-export function appendGuestRsvp(
+async function prependRecordsInPostgres(
+  slug: string,
+  column: "rsvps" | "canciones" | "fotos",
+  items: unknown[],
+): Promise<InvitationGuestRecords> {
+  await ensurePostgresSchema();
+  const titulo = await resolveInvitationTitle(slug);
+  const initialRsvps = column === "rsvps" ? JSON.stringify(items) : "[]";
+  const initialCanciones =
+    column === "canciones" ? JSON.stringify(items) : "[]";
+  const initialFotos = column === "fotos" ? JSON.stringify(items) : "[]";
+
+  const res = await getPgPool().query(
+    `INSERT INTO invitation_guest_records (slug, titulo, rsvps, canciones, fotos, actualizado_en)
+     VALUES ($1, $2, $3::jsonb, $4::jsonb, $5::jsonb, NOW())
+     ON CONFLICT (slug) DO UPDATE SET
+       titulo = EXCLUDED.titulo,
+       ${column} = $6::jsonb || invitation_guest_records.${column},
+       actualizado_en = NOW()
+     RETURNING slug, titulo, rsvps, canciones, fotos, actualizado_en`,
+    [
+      slug,
+      titulo,
+      initialRsvps,
+      initialCanciones,
+      initialFotos,
+      JSON.stringify(items),
+    ],
+  );
+  return rowToGuestRecords(res.rows[0]);
+}
+
+export async function appendGuestRsvp(
   rawSlug: string,
   payload: {
     nombre: string;
@@ -113,9 +182,9 @@ export function appendGuestRsvp(
     pases: number;
     notas?: string;
   },
-): InvitationGuestRecords | null {
-  const current = readInvitationGuestRecords(rawSlug);
-  if (!current) return null;
+): Promise<InvitationGuestRecords | null> {
+  const slug = sanitizeInvitationSlug(rawSlug);
+  if (!slug) return null;
 
   const entry: GuestRsvpRecord = {
     id: `rsvp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -129,16 +198,21 @@ export function appendGuestRsvp(
     creadoEn: new Date().toISOString(),
   };
 
+  if (isPostgresConfigured()) {
+    return prependRecordsInPostgres(slug, "rsvps", [entry]);
+  }
+
+  const current = (await readInvitationGuestRecords(slug))!;
   current.rsvps.unshift(entry);
   saveInvitationGuestRecords(current);
   return current;
 }
 
-export function appendGuestSong(
+export async function appendGuestSong(
   rawSlug: string,
   payload: { cancion: string; artista?: string; invitado?: string },
-): InvitationGuestRecords | null {
-  const current = readInvitationGuestRecords(rawSlug);
+): Promise<InvitationGuestRecords | null> {
+  const current = await readInvitationGuestRecords(rawSlug);
   if (!current) return null;
 
   const cancion = payload.cancion.trim().slice(0, 140);
@@ -152,19 +226,23 @@ export function appendGuestSong(
       item.invitado.toLowerCase() === invitado.toLowerCase(),
   );
   if (!duplicate) {
-    current.canciones.unshift({
+    const entry: GuestSongRecord = {
       id: `song-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       cancion,
       artista,
       invitado,
       creadoEn: new Date().toISOString(),
-    });
+    };
+    if (isPostgresConfigured()) {
+      return prependRecordsInPostgres(current.slug, "canciones", [entry]);
+    }
+    current.canciones.unshift(entry);
     saveInvitationGuestRecords(current);
   }
   return current;
 }
 
-export function appendGuestPhotos(
+export async function appendGuestPhotos(
   rawSlug: string,
   items: {
     nombreArchivo: string;
@@ -172,9 +250,9 @@ export function appendGuestPhotos(
     url?: string;
     estado?: string;
   }[],
-): InvitationGuestRecords | null {
-  const current = readInvitationGuestRecords(rawSlug);
-  if (!current) return null;
+): Promise<InvitationGuestRecords | null> {
+  const slug = sanitizeInvitationSlug(rawSlug);
+  if (!slug) return null;
 
   const now = new Date().toISOString();
   const nextPhotos: GuestPhotoRecord[] = items.slice(0, 10).map((it) => ({
@@ -188,6 +266,11 @@ export function appendGuestPhotos(
     creadoEn: now,
   }));
 
+  if (isPostgresConfigured()) {
+    return prependRecordsInPostgres(slug, "fotos", nextPhotos);
+  }
+
+  const current = (await readInvitationGuestRecords(slug))!;
   current.fotos.unshift(...nextPhotos);
   saveInvitationGuestRecords(current);
   return current;

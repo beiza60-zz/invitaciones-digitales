@@ -2,7 +2,10 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { OFFICIAL_CATALOG } from "@/data/catalog";
-import { DEMO_INVITATIONS_BY_SLUG, getDemoInvitationBySlug } from "@/data/invitations-demo";
+import {
+  DEMO_INVITATIONS_BY_SLUG,
+  getDemoInvitationBySlug,
+} from "@/data/invitations-demo";
 import { readCustomInvitationBySlug } from "@/lib/storage/custom-invitations";
 import { InvitationPreviewWorkbench } from "@/components/invitations/InvitationPreviewWorkbench";
 
@@ -23,10 +26,12 @@ async function PreviewLoader({
   await connection();
   const query = await searchParams;
   const editSlug = typeof query?.editar === "string" ? query.editar.trim() : "";
-  const saved = editSlug ? readCustomInvitationBySlug(editSlug) : null;
+  const saved = editSlug ? await readCustomInvitationBySlug(editSlug) : null;
 
   const initialData = saved?.contenido ?? demo;
-  const product = OFFICIAL_CATALOG.find((item) => item.slug === initialData.productoSlug);
+  const product = OFFICIAL_CATALOG.find(
+    (item) => item.slug === initialData.productoSlug,
+  );
 
   return (
     <InvitationPreviewWorkbench
