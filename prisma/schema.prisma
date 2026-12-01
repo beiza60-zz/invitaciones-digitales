@@ -1,0 +1,125 @@
+// Blueprint de esquema PostgreSQL para Prisma ORM.
+// Contempla las entidades base: Cliente, Evento, Plantilla, Invitacion,
+// MediaRecurso (Cloudinary) y Confirmacion (RSVP).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EstadoInvitacion {
+  BORRADOR
+  VISTA_PREVIA
+  PUBLICADA
+  ARCHIVADA
+}
+
+enum EstadoAsistencia {
+  CONFIRMADO
+  PENDIENTE
+  DECLINADO
+}
+
+enum TipoRecursoMedia {
+  IMAGE
+  AUDIO
+  VIDEO
+}
+
+model Cliente {
+  id             String       @id @default(cuid())
+  nombreCompleto String
+  email          String       @unique
+  telefono       String?
+  notas          String?
+  invitaciones   Invitacion[]
+  creadoEn       DateTime     @default(now())
+  actualizadoEn  DateTime     @updatedAt
+}
+
+model Evento {
+  id           String       @id @default(cuid())
+  slug         String       @unique
+  nombre       String
+  descripcion  String
+  orden        Int          @default(0)
+  plantillas   Plantilla[]
+  invitaciones Invitacion[]
+  creadoEn     DateTime     @default(now())
+}
+
+model Plantilla {
+  id            String       @id @default(cuid())
+  slug          String       @unique
+  componentKey  String
+  nombre        String
+  estilo        String
+  descripcion   String
+  esPremium     Boolean      @default(false)
+  activa        Boolean      @default(true)
+  tokensEstilo  Json
+  eventoId      String
+  evento        Evento       @relation(fields: [eventoId], references: [id])
+  invitaciones  Invitacion[]
+  creadoEn      DateTime     @default(now())
+  actualizadoEn DateTime     @updatedAt
+
+  @@index([eventoId, activa])
+}
+
+model Invitacion {
+  id              String             @id @default(cuid())
+  slug            String             @unique
+  titulo          String
+  estado          EstadoInvitacion   @default(BORRADOR)
+  fechaEvento     DateTime
+  contenido       Json
+  configuracion   Json?
+  publicadaEn     DateTime?
+  clienteId       String
+  cliente         Cliente            @relation(fields: [clienteId], references: [id])
+  eventoId        String
+  evento          Evento             @relation(fields: [eventoId], references: [id])
+  plantillaId     String
+  plantilla       Plantilla          @relation(fields: [plantillaId], references: [id])
+  recursosMedia   MediaRecurso[]
+  confirmaciones  Confirmacion[]
+  creadoEn        DateTime           @default(now())
+  actualizadoEn   DateTime           @updatedAt
+
+  @@index([estado, slug])
+  @@index([clienteId])
+}
+
+model MediaRecurso {
+  id                 String           @id @default(cuid())
+  invitacionId       String
+  invitacion         Invitacion       @relation(fields: [invitacionId], references: [id], onDelete: Cascade)
+  tipo               TipoRecursoMedia
+  url                String
+  cloudinaryPublicId String?
+  alt                String?
+  orden              Int              @default(0)
+  creadoEn           DateTime         @default(now())
+
+  @@index([invitacionId, tipo])
+}
+
+model Confirmacion {
+  id                        String           @id @default(cuid())
+  invitacionId              String
+  invitacion                Invitacion       @relation(fields: [invitacionId], references: [id], onDelete: Cascade)
+  nombreInvitado            String
+  estado                    EstadoAsistencia @default(CONFIRMADO)
+  cantidadPases             Int              @default(1)
+  restriccionesAlimentarias String?
+  cancionSugerida           String?
+  mensaje                   String?
+  confirmadoEn              DateTime         @default(now())
+
+  @@index([invitacionId, estado])
+}

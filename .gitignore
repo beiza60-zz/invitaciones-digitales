@@ -33,6 +33,16 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# local runtime client data, uploaded media, and private credentials
+/data/
+*.key
+*.p12
+*.pfx
+*.crt
+*.secret
+credentials*.json
+*service-account*.json
+
 # vercel
 .vercel
 

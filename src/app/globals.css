@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Paleta Principal Oficial (Marca Comercial) */
+  --brand-marfil: #f8f5f0;
+  --brand-arena: #e7ded2;
+  --brand-champagne: #b99a78;
+  --brand-carbon: #292522;
+  --brand-blanco: #ffffff;
+
+  /* Paleta Secundaria Oficial (Colecciones e Invitaciones) */
+  --sec-rosa-antiguo: #d8a6ac;
+  --sec-borgona: #641f32;
+  --sec-verde-salvia: #a6aa91;
+  --sec-lavanda: #d9d5e9;
+
+  /* Tonos de soporte editorial */
+  --surface-ivory: var(--brand-marfil);
+  --surface-cream: var(--brand-arena);
+  --surface-alabaster: var(--brand-blanco);
+  --surface-obsidian: #1a1715;
+  --surface-charcoal: var(--brand-carbon);
+
+  --ink-primary: var(--brand-carbon);
+  --ink-secondary: #59524b;
+  --ink-muted: #7c746b;
+  --ink-on-dark: #f8f5f0;
+
+  --accent-gold: var(--brand-champagne);
+  --accent-gold-soft: #dfd0bc;
+  --accent-gold-deep: #947654;
+  --accent-rose: var(--sec-rosa-antiguo);
+  --accent-burgundy: var(--sec-borgona);
+  --accent-sage: var(--sec-verde-salvia);
+  --accent-lavender: var(--sec-lavanda);
+
+  --border-subtle: rgba(41, 37, 34, 0.11);
+  --border-gold: rgba(185, 154, 120, 0.38);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Tokens oficiales de marca */
+  --color-marfil: var(--brand-marfil);
+  --color-arena: var(--brand-arena);
+  --color-champagne: var(--brand-champagne);
+  --color-carbon: var(--brand-carbon);
+  --color-blanco: var(--brand-blanco);
+
+  --color-rosa-antiguo: var(--sec-rosa-antiguo);
+  --color-borgona: var(--sec-borgona);
+  --color-verde-salvia: var(--sec-verde-salvia);
+  --color-lavanda: var(--sec-lavanda);
+
+  /* Alias compatibles con la arquitectura base */
+  --color-ivory: var(--surface-ivory);
+  --color-cream: var(--surface-cream);
+  --color-alabaster: var(--surface-alabaster);
+  --color-obsidian: var(--surface-obsidian);
+  --color-charcoal: var(--surface-charcoal);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-light: var(--ink-on-dark);
+
+  --color-gold: var(--accent-gold);
+  --color-gold-soft: var(--accent-gold-soft);
+  --color-gold-deep: var(--accent-gold-deep);
+  --color-rose: var(--accent-rose);
+  --color-burgundy: var(--accent-burgundy);
+  --color-sage: var(--accent-sage);
+  --color-lavender: var(--accent-lavender);
+
+  --color-background: var(--brand-marfil);
+  --color-foreground: var(--brand-carbon);
+
+  /* Tipografías editoriales y de colección */
+  --font-serif: var(--font-cormorant), "Georgia", serif;
+  --font-editorial: var(--font-bodoni), "Georgia", serif;
+  --font-script: var(--font-great-vibes), cursive;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--brand-marfil);
+  color: var(--brand-carbon);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(185, 154, 120, 0.28);
+  color: var(--brand-carbon);
+}
+
+.editorial-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(185, 154, 120, 0.5) 50%,
+    transparent 100%
+  );
+}
+
+.glass-ivory {
+  background: rgba(248, 245, 240, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(41, 37, 34, 0.09);
+}
+
+.glass-obsidian {
+  background: rgba(26, 23, 21, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(223, 208, 188, 0.22);
 }
