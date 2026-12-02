@@ -20,15 +20,19 @@ async function PreviewLoader({
   slug: string;
   searchParams: Promise<{ editar?: string }>;
 }) {
-  const demo = getDemoInvitationBySlug(slug);
-  if (!demo) notFound();
-
   await connection();
+  const demo = getDemoInvitationBySlug(slug);
   const query = await searchParams;
   const editSlug = typeof query?.editar === "string" ? query.editar.trim() : "";
-  const saved = editSlug ? await readCustomInvitationBySlug(editSlug) : null;
+  const saved = editSlug
+    ? await readCustomInvitationBySlug(editSlug)
+    : demo
+      ? null
+      : await readCustomInvitationBySlug(slug);
 
   const initialData = saved?.contenido ?? demo;
+  if (!initialData) notFound();
+
   const product = OFFICIAL_CATALOG.find(
     (item) => item.slug === initialData.productoSlug,
   );
