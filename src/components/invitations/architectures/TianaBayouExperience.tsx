@@ -35,15 +35,20 @@ import {
 import { SpotifyStylePlayer } from "../butterfly/SpotifyStylePlayer";
 import {
   BayouFireflyField,
+  TianaBronzeFrog,
   TianaDivider,
   TianaDressCodeLines,
-  TianaFloralCluster,
-  TianaFloralCorner,
   TianaGoldCrest,
+  TianaGoldLanterns,
+  TianaGoldenCarriage,
+  TianaLilypads,
   TianaLotusCluster,
+  TianaLotusSingle,
+  TianaMagnoliaBlossom,
+  TianaMagnoliaSpray,
   TianaMonogramMedallion,
-  TianaOvalFiligreeFrame,
-  TianaTiaraLineCrest,
+  TianaRoyalTiara,
+  TianaVictorianPortrait,
 } from "../tiana/TianaArt";
 import { TianaEnvelopeCover } from "../tiana/TianaEnvelopeCover";
 
@@ -193,7 +198,7 @@ export function TianaBayouExperience({ data }: Props) {
   const yearNumber = validDate ? eventDate.getFullYear() : 2027;
 
   return (
-    <div className="@container relative min-h-[680px] w-full overflow-x-clip bg-[#080F0A] text-[#F5EFE2]">
+    <div className="@container relative min-h-[680px] w-full overflow-x-clip bg-[#183D30] text-[#F5F0E5]">
       {hasAudioSource && (
         <audio
           ref={audioRef}
@@ -204,28 +209,28 @@ export function TianaBayouExperience({ data }: Props) {
         />
       )}
 
-      {/* Barra superior nocturna de la realeza */}
-      <div className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-[#E5C277]/30 bg-[#080F0A]/92 px-3.5 py-2.5 backdrop-blur-md @[560px]:px-6">
-        <span className="inline-flex min-w-0 items-center gap-1.5 font-serif text-xs italic text-[#F5DC9B] @[560px]:text-sm">
-          <Crown className="h-3.5 w-3.5 shrink-0 text-[#E5C277]" />
+      {/* Barra superior translúcida en verde bosque (#183D30) y champagne (#C5A46D) */}
+      <div className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-[#C5A46D]/35 bg-[#183D30]/90 px-3.5 py-2.5 backdrop-blur-md @[560px]:px-6">
+        <span className="inline-flex min-w-0 items-center gap-1.5 font-serif text-xs italic text-[#F5F0E5] @[560px]:text-sm">
+          <Crown className="h-3.5 w-3.5 shrink-0 text-[#C5A46D]" />
           <span className="truncate">{data.monograma} · Encanto del Bayou</span>
         </span>
 
         {opened && (
           <nav
             aria-label="Secciones de la invitación"
-            className="hidden items-center gap-4 text-[11px] text-[#DCD3BC] @[540px]:flex"
+            className="hidden items-center gap-4 text-[11px] text-[#F5F0E5]/85 @[540px]:flex"
           >
-            <a href="#tiana-inicio" className="hover:text-[#F5DC9B]">
+            <a href="#tiana-inicio" className="hover:text-[#C5A46D]">
               Mi Invitación
             </a>
-            <a href="#tiana-detalles" className="hover:text-[#F5DC9B]">
+            <a href="#tiana-detalles" className="hover:text-[#C5A46D]">
               Detalles
             </a>
-            <a href="#tiana-galeria" className="hover:text-[#F5DC9B]">
+            <a href="#tiana-galeria" className="hover:text-[#C5A46D]">
               Galería
             </a>
-            <a href="#tiana-rsvp" className="hover:text-[#F5DC9B]">
+            <a href="#tiana-rsvp" className="hover:text-[#C5A46D]">
               Confirmar
             </a>
           </nav>
@@ -237,7 +242,7 @@ export function TianaBayouExperience({ data }: Props) {
               type="button"
               onClick={() => void handleTogglePlay()}
               aria-label={isPlaying ? "Pausar música" : "Reproducir música"}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5C277]/45 bg-[#122116] text-[#E5C277] hover:bg-[#1B3120]"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C5A46D]/55 bg-[#245B43]/75 text-[#F5F0E5] hover:bg-[#245B43]"
             >
               {isPlaying ? (
                 <Pause className="h-3.5 w-3.5" />
@@ -251,7 +256,7 @@ export function TianaBayouExperience({ data }: Props) {
               type="button"
               onClick={handleReturnToEnvelope}
               aria-label="Volver a la portada"
-              className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-[#E5C277]/50 bg-[#122116]/90 px-3 py-1 text-[11px] font-medium text-[#F5DC9B] hover:bg-[#1B3120]"
+              className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-[#C5A46D]/55 bg-[#245B43]/75 px-3 py-1 text-[11px] font-medium text-[#F5F0E5] hover:bg-[#245B43]"
             >
               <RotateCcw className="h-3 w-3" />
               Portada
@@ -280,130 +285,110 @@ export function TianaBayouExperience({ data }: Props) {
             transition={{ duration: 0.45 }}
             className="relative"
           >
-            {/* Fondo continuo del bayou selvático con sauces y luciérnagas */}
+            {/* Fondo continuo luminoso verde bosque (#183D30) y esmeralda (#245B43) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none fixed inset-0 -z-10 opacity-45"
+              className="pointer-events-none fixed inset-0 -z-20 bg-radial-[at_50%_22%] from-[#245B43] via-[#183D30] to-[#122F25]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-0 -z-10 opacity-68"
               style={{
-                backgroundImage: "url(/images/tiana/bayou-night-backdrop.jpg)",
+                backgroundImage:
+                  "url(/images/tiana/bayou-emerald-backdrop.jpg)",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
               }}
             />
 
-            {/* 01 — HERO CON CASTILLO NOCTURNO ILUMINADO, SELVA REAL Y FLORES DE LOTO */}
+            {/* 01 — HERO CON CASTILLO ESMERALDA, MARCO VICTORIANO REAL, MAGNOLIAS Y LOTO */}
             {isSectionVisible(data, "protagonista") && (
               <section
                 id="tiana-inicio"
-                className="relative overflow-hidden px-4 pt-6 pb-10 text-center @[560px]:px-8"
+                className="relative overflow-hidden px-4 pt-6 pb-12 text-center @[560px]:px-8"
               >
-                {/* Escena fotográfica real del castillo iluminado reflejado en el lago de lotos */}
+                {/* Escena real del castillo iluminado sobre el estanque esmeralda */}
                 <Image
-                  src="/images/tiana/bayou-castle-hero.jpg"
+                  src="/images/tiana/bayou-castle-emerald.jpg"
                   alt=""
                   fill
                   priority
                   sizes="100vw"
-                  className="pointer-events-none object-cover object-center opacity-78"
+                  className="pointer-events-none object-cover object-center opacity-84"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070D09]/55 via-[#070D09]/35 to-[#080F0A]"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#183D30]/42 via-[#245B43]/15 to-[#183D30]"
                 />
 
                 <BayouFireflyField animated={!prefersReducedMotion} />
 
-                {/* Follaje botánico real en ambos costados tipo selva encantada */}
-                <div className="pointer-events-none absolute -top-2 -left-8 z-0 opacity-90">
-                  <TianaFloralCorner position="top-left" />
+                {/* Magnolia natural y farol antiguo dorado en esquinas superiores */}
+                <div className="pointer-events-none absolute -top-2 -left-6 z-0 opacity-92 @[560px]:left-0">
+                  <TianaMagnoliaBlossom className="w-34 @[560px]:w-42" />
                 </div>
-                <div className="pointer-events-none absolute -top-2 -right-8 z-0 opacity-90">
-                  <TianaFloralCorner position="top-right" />
+                <div className="pointer-events-none absolute -top-1 -right-4 z-0 opacity-95 @[560px]:right-1">
+                  <TianaGoldLanterns className="w-24 @[560px]:w-32" />
                 </div>
 
-                <div className="relative z-10 mx-auto max-w-lg pt-2 pb-2">
-                  <TianaOvalFiligreeFrame />
+                <div className="relative z-10 mx-auto max-w-lg pt-2">
+                  <TianaRoyalTiara className="w-24 @[560px]:w-28" />
+                  <p className="mt-2 font-mono text-[11px] font-medium uppercase tracking-[0.28em] text-[#C5A46D]">
+                    {data.etiquetaSuperior || "Mis XV Años"}
+                  </p>
+                  <h2 className="mt-1 break-words font-script text-[clamp(3rem,10.5vw,4.5rem)] leading-[1.02] text-[#F5F0E5] drop-shadow-[0_6px_24px_rgba(8,22,17,0.88)]">
+                    {data.tituloPrincipal}
+                  </h2>
+                  <TianaDivider variant="fleur" className="my-2.5" />
 
-                  <div className="relative z-20">
-                    <TianaTiaraLineCrest />
-                    <p className="mt-2 font-serif text-base tracking-[0.14em] text-[#E5C277] drop-shadow-xs @[560px]:text-lg">
-                      {data.etiquetaSuperior || "Mis XV Años"}
-                    </p>
-                    <h2 className="mt-1 break-words font-script text-[clamp(2.9rem,10.5vw,4.4rem)] leading-[1.02] text-[#FAF0CA] drop-shadow-[0_4px_22px_rgba(0,0,0,0.9)]">
-                      {data.tituloPrincipal}
-                    </h2>
-                    <TianaDivider className="my-2.5" />
-                  </div>
+                  {/* Retrato en camafeo ovalado victoriano dorado con difuminado translúcido */}
+                  <motion.div
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }
+                    }
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.6 }}
+                    className="relative mt-4 pb-6"
+                  >
+                    <TianaVictorianPortrait
+                      src={heroSrc}
+                      alt={data.fotografias.portada.alt || data.tituloPrincipal}
+                      priority
+                    />
 
-                  {/* Retrato arqueado dorado rodeado de follaje de selva y flores de loto reales */}
-                  <div className="relative z-10 mt-5">
-                    <div className="pointer-events-none absolute top-1/3 -left-7 z-20 -translate-y-1/2 @[560px]:-left-4">
-                      <TianaFloralCluster className="w-30 @[560px]:w-38" />
+                    {/* Magnolia blanca abajo-izquierda y flores de loto rosa (#D9B5A9) abajo-derecha */}
+                    <div className="pointer-events-none absolute -bottom-2 -left-4 z-20 @[560px]:left-0">
+                      <TianaMagnoliaSpray className="w-40 @[560px]:w-48" />
                     </div>
-                    <div className="pointer-events-none absolute -right-5 -bottom-6 z-20 @[560px]:right-0">
-                      <TianaLotusCluster className="w-32 @[560px]:w-40" />
+                    <div className="pointer-events-none absolute -right-4 -bottom-3 z-20 @[560px]:right-2">
+                      <TianaLotusCluster className="w-30 @[560px]:w-38" />
                     </div>
-                    <div className="pointer-events-none absolute -bottom-5 -left-6 z-20 @[560px]:left-0">
-                      <TianaLotusCluster flipX className="w-28 @[560px]:w-34" />
-                    </div>
+                  </motion.div>
 
-                    <motion.div
-                      initial={
-                        prefersReducedMotion
-                          ? false
-                          : { opacity: 0, scale: 0.97 }
-                      }
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.6 }}
-                      className="relative z-10 mx-auto w-[76%] max-w-[290px] @[560px]:max-w-[330px]"
-                    >
-                      <div className="rounded-t-[11rem] rounded-b-xl border-[1.5px] border-[#E5C277]/90 bg-gradient-to-b from-[#F5DC9B]/25 to-[#080F0A] p-1.5 shadow-[0_28px_65px_-20px_rgba(0,0,0,0.95)]">
-                        <div className="relative aspect-[3/4] overflow-hidden rounded-t-[10.5rem] rounded-b-lg">
-                          <Image
-                            src={heroSrc}
-                            alt={
-                              data.fotografias.portada.alt ||
-                              data.tituloPrincipal
-                            }
-                            fill
-                            priority
-                            sizes="(max-width: 680px) 76vw, 330px"
-                            className="object-cover object-top"
-                          />
-                        </div>
-                      </div>
-                    </motion.div>
-                  </div>
-
-                  <p className="relative z-10 mx-auto mt-8 max-w-md rounded-2xl border border-[#E5C277]/25 bg-[#080F0A]/55 px-4 py-3 font-serif text-xs italic leading-relaxed text-[#EFE3C8] backdrop-blur-xs @[560px]:text-sm">
+                  <p className="relative z-10 mx-auto mt-3 max-w-md rounded-2xl border border-[#C5A46D]/45 bg-[#245B43]/48 px-5 py-3.5 font-serif text-xs italic leading-relaxed text-[#F5F0E5] shadow-[0_14px_34px_-12px_rgba(6,20,15,0.65)] backdrop-blur-md @[560px]:text-sm">
                     “{data.citaDedicatoria}”
                   </p>
                 </div>
               </section>
             )}
 
-            {/* 02, 03, 04 — DALE PLAY, MIS PADRES (MEDALLONES) Y PADRINOS, GRAN FECHA Y CALENDARIO */}
-            <section className="relative overflow-hidden border-t border-[#E5C277]/18 px-4 py-10 text-center @[560px]:px-8">
+            {/* 02, 03, 04 — DALE PLAY, MIS PADRES (MEDALLONES), GRAN FECHA Y CALENDARIO */}
+            <section className="relative overflow-hidden border-t border-[#C5A46D]/25 px-4 py-11 text-center @[560px]:px-8">
               <BayouFireflyField animated={!prefersReducedMotion} />
-              <div className="pointer-events-none absolute -top-2 -left-10 z-0 opacity-90">
-                <TianaFloralCorner position="top-left" />
-              </div>
-              <div className="pointer-events-none absolute top-64 -right-10 z-0 opacity-90">
-                <TianaFloralCorner position="top-right" />
-              </div>
+
               <div className="pointer-events-none absolute -bottom-3 left-2 z-0 opacity-90">
-                <TianaLotusCluster className="w-28 @[560px]:w-34" />
+                <TianaLotusSingle className="w-28 @[560px]:w-36" />
               </div>
-              <div className="pointer-events-none absolute right-2 -bottom-3 z-0 opacity-90">
-                <TianaLotusCluster flipX className="w-28 @[560px]:w-34" />
+              <div className="pointer-events-none absolute right-2 -bottom-2 z-0 opacity-90">
+                <TianaLilypads flipX className="w-28 @[560px]:w-34" />
               </div>
 
-              <div className="relative z-10 mx-auto max-w-lg space-y-9">
+              <div className="relative z-10 mx-auto max-w-lg space-y-10">
                 {/* 02 — Música */}
                 {isSectionVisible(data, "musica") && data.audioOpcional && (
-                  <motion.div {...revealProps} className="space-y-2.5">
-                    <TianaDivider />
-                    <p className="font-serif text-xs font-medium uppercase tracking-[0.26em] text-[#E5C277]">
+                  <motion.div {...revealProps} className="space-y-3">
+                    <TianaDivider variant="lotus" />
+                    <p className="font-mono text-[11px] font-medium uppercase tracking-[0.28em] text-[#C5A46D]">
                       Dale Play
                     </p>
                     <SpotifyStylePlayer
@@ -422,17 +407,17 @@ export function TianaBayouExperience({ data }: Props) {
                   </motion.div>
                 )}
 
-                {/* 03 — Mis Padres con Medallones Circulares Dorados + Padrinos */}
+                {/* 03 — Mis Padres (Medallones Esmeralda y Champagne) + Padrinos */}
                 {(isSectionVisible(data, "mensaje") ||
                   isSectionVisible(data, "familiares")) && (
-                  <motion.div {...revealProps} className="space-y-6 pt-2">
+                  <motion.div {...revealProps} className="space-y-6 pt-1">
                     {isSectionVisible(data, "mensaje") && (
                       <div className="space-y-2">
-                        <TianaDivider />
-                        <h3 className="font-script text-4xl text-[#FAF0CA] @[560px]:text-5xl">
+                        <TianaDivider variant="fleur" />
+                        <h3 className="font-script text-4xl text-[#F5F0E5] @[560px]:text-5xl">
                           Mis Padres
                         </h3>
-                        <p className="mx-auto max-w-sm text-xs leading-relaxed text-[#DCD3BC]">
+                        <p className="mx-auto max-w-sm text-xs leading-relaxed text-[#F5F0E5]/82">
                           Con todo mi amor y gratitud, quiero compartir este
                           gran momento junto a las personas más importantes en
                           mi vida.
@@ -442,7 +427,7 @@ export function TianaBayouExperience({ data }: Props) {
 
                     {isSectionVisible(data, "familiares") &&
                       (data.anfitriones || data.padrinos) && (
-                        <div className="space-y-6 rounded-[1.75rem] border border-[#E5C277]/38 bg-[#0B140D]/74 px-5 py-7 shadow-[0_20px_48px_-18px_rgba(0,0,0,0.85)] backdrop-blur-md">
+                        <div className="space-y-6 rounded-[1.85rem] border border-[#C5A46D]/55 bg-gradient-to-br from-[#245B43]/55 via-[#183D30]/82 to-[#122F25]/90 px-5 py-7 shadow-[0_24px_55px_-20px_rgba(6,20,15,0.82)] backdrop-blur-md">
                           {data.anfitriones && (
                             <div className="grid grid-cols-1 gap-6 @[420px]:grid-cols-2">
                               {data.anfitriones.nombres.map((nombre, idx) => (
@@ -453,10 +438,10 @@ export function TianaBayouExperience({ data }: Props) {
                                   <TianaMonogramMedallion
                                     initial={nombre.trim().charAt(0) || "P"}
                                   />
-                                  <p className="font-serif text-xl text-[#FFF8E4]">
+                                  <p className="font-serif text-xl text-[#F5F0E5]">
                                     {nombre}
                                   </p>
-                                  <p className="text-[10px] uppercase tracking-[0.22em] text-[#E5C277]">
+                                  <p className="text-[10px] uppercase tracking-[0.22em] text-[#C5A46D]">
                                     {data.anfitriones?.nombres.length === 2
                                       ? idx === 0
                                         ? "Mi Padre"
@@ -469,15 +454,15 @@ export function TianaBayouExperience({ data }: Props) {
                           )}
 
                           {data.anfitriones && data.padrinos && (
-                            <TianaDivider />
+                            <TianaDivider variant="lotus" />
                           )}
 
                           {data.padrinos && (
                             <div>
-                              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#E5C277]">
+                              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#C5A46D]">
                                 {data.padrinos.etiqueta}
                               </p>
-                              <p className="mt-1.5 font-script text-3xl text-[#FAF0CA] @[560px]:text-4xl">
+                              <p className="mt-1.5 font-script text-3xl text-[#F5F0E5] @[560px]:text-4xl">
                                 {data.padrinos.nombres.join(" & ")}
                               </p>
                             </div>
@@ -487,23 +472,23 @@ export function TianaBayouExperience({ data }: Props) {
                   </motion.div>
                 )}
 
-                {/* 04 — Fecha, Cuenta regresiva y Calendario */}
+                {/* 04 — Gran Fecha, Cuenta Regresiva y Calendario */}
                 <motion.div {...revealProps} className="space-y-6 pt-1">
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#E5C277]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#C5A46D]">
                       A festejar mis XV años
                     </p>
-                    <p className="mt-1.5 font-script text-3xl capitalize text-[#FAF0CA]">
+                    <p className="mt-1.5 font-script text-3xl capitalize text-[#F5F0E5]">
                       {monthLabel}
                     </p>
                     <div className="mx-auto mt-1 flex max-w-xs items-center justify-center gap-4">
-                      <span className="flex-1 border-y border-[#E5C277]/65 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#EFE3C8]">
+                      <span className="flex-1 border-y border-[#C5A46D]/65 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#F5F0E5]/90">
                         {weekdayLabel}
                       </span>
-                      <span className="font-editorial text-5xl leading-none text-[#FFF8E4]">
+                      <span className="font-editorial text-5xl leading-none text-[#F5F0E5]">
                         {dayNumber}
                       </span>
-                      <span className="flex-1 border-y border-[#E5C277]/65 py-1 font-mono text-[10px] font-medium tracking-[0.2em] text-[#EFE3C8]">
+                      <span className="flex-1 border-y border-[#C5A46D]/65 py-1 font-mono text-[10px] font-medium tracking-[0.2em] text-[#F5F0E5]/90">
                         {yearNumber}
                       </span>
                     </div>
@@ -511,8 +496,8 @@ export function TianaBayouExperience({ data }: Props) {
 
                   {isSectionVisible(data, "cuenta_regresiva") &&
                     (isExpired ? (
-                      <div className="rounded-2xl border border-[#E5C277]/45 bg-[#0D1810]/78 p-5 backdrop-blur-md">
-                        <p className="font-serif text-2xl text-[#FAF0CA]">
+                      <div className="rounded-2xl border border-[#C5A46D]/55 bg-[#245B43]/55 p-5 backdrop-blur-md">
+                        <p className="font-serif text-2xl text-[#F5F0E5]">
                           ¡El gran día ha llegado!
                         </p>
                       </div>
@@ -526,14 +511,14 @@ export function TianaBayouExperience({ data }: Props) {
                         ].map((item) => (
                           <div
                             key={item.label}
-                            className="rounded-2xl border border-[#E5C277]/45 bg-[#0D1810]/82 py-3 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.88)] backdrop-blur-md"
+                            className="rounded-2xl border border-[#C5A46D]/55 bg-gradient-to-b from-[#245B43]/65 to-[#183D30]/88 py-3 shadow-[0_14px_30px_-14px_rgba(6,20,15,0.8)] backdrop-blur-md"
                           >
-                            <p className="font-editorial text-2xl text-[#FFF8E4] @[560px]:text-3xl">
+                            <p className="font-editorial text-2xl text-[#F5F0E5] @[560px]:text-3xl">
                               {countdown.mounted
                                 ? String(item.val).padStart(2, "0")
                                 : "--"}
                             </p>
-                            <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.16em] text-[#E5C277]">
+                            <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.16em] text-[#C5A46D]">
                               {item.label}
                             </p>
                           </div>
@@ -552,57 +537,72 @@ export function TianaBayouExperience({ data }: Props) {
               </div>
             </section>
 
-            {/* 05 — DETALLES RESUMEN 3 COLUMNAS + CEREMONIA Y RECEPCIÓN (MAPS/WAZE) */}
+            {/* 05 — DETALLES + VIÑETA DIFUMINADA MANSIÓN SUREÑA + CEREMONIA Y RECEPCIÓN */}
             {isSectionVisible(data, "ceremonia_recepcion") && (
               <motion.section
                 id="tiana-detalles"
                 {...revealProps}
-                className="relative overflow-hidden border-t border-[#E5C277]/18 px-4 py-10 text-center @[560px]:px-8"
+                className="relative overflow-hidden border-t border-[#C5A46D]/25 px-4 py-11 text-center @[560px]:px-8"
               >
-                <div className="pointer-events-none absolute -top-2 -left-10 z-0 opacity-90">
-                  <TianaFloralCorner position="top-left" />
-                </div>
-                <div className="pointer-events-none absolute -top-2 -right-10 z-0 opacity-90">
-                  <TianaFloralCorner position="top-right" />
-                </div>
-                <div className="pointer-events-none absolute bottom-2 left-2 z-0 opacity-90">
+                <div className="pointer-events-none absolute -bottom-2 left-2 z-0 opacity-90">
                   <TianaLotusCluster className="w-28 @[560px]:w-34" />
                 </div>
-                <div className="pointer-events-none absolute right-2 bottom-2 z-0 opacity-90">
-                  <TianaLotusCluster flipX className="w-28 @[560px]:w-34" />
+                <div className="pointer-events-none absolute right-2 -bottom-2 z-0 opacity-90">
+                  <TianaLotusSingle flipX className="w-28 @[560px]:w-34" />
                 </div>
 
                 <div className="relative z-10 mx-auto max-w-lg space-y-8">
-                  {/* Tarjeta 3 columnas estilo ejemplo */}
                   <div className="space-y-3">
-                    <TianaDivider />
-                    <h3 className="font-script text-4xl text-[#FAF0CA] @[560px]:text-5xl">
+                    <TianaDivider variant="fleur" />
+                    <h3 className="font-script text-4xl text-[#F5F0E5] @[560px]:text-5xl">
                       Detalles del Evento
                     </h3>
-                    <div className="grid divide-y divide-[#E5C277]/30 rounded-[1.6rem] border border-[#E5C277]/42 bg-[#0B140D]/78 p-5 shadow-[0_20px_48px_-18px_rgba(0,0,0,0.85)] backdrop-blur-md @[480px]:grid-cols-3 @[480px]:divide-x @[480px]:divide-y-0">
+
+                    {/* Viñeta arquitectónica arqueada de mansión sureña con bordes difuminados */}
+                    <div className="relative mx-auto aspect-[1.58/1] w-full max-w-[360px] overflow-hidden rounded-t-[6rem] rounded-b-3xl border border-[#C5A46D]/45 shadow-[0_24px_55px_-20px_rgba(6,20,15,0.85)] [mask-image:radial-gradient(ellipse_96%_94%_at_50%_48%,black_68%,transparent_100%)]">
+                      <Image
+                        src="/images/tiana/southern-mansion.jpg"
+                        alt={data.ubicacion.recinto}
+                        fill
+                        sizes="(max-width: 680px) 92vw, 360px"
+                        className="object-cover"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#183D30]/80 via-transparent to-[#183D30]/20"
+                      />
+                      <p className="absolute inset-x-4 bottom-3 font-serif text-xs italic text-[#F5F0E5] drop-shadow-xs">
+                        {data.ubicacion.recinto}
+                      </p>
+                    </div>
+
+                    {/* Resumen 3 columnas */}
+                    <div className="grid divide-y divide-[#C5A46D]/30 rounded-[1.7rem] border border-[#C5A46D]/55 bg-gradient-to-br from-[#245B43]/55 via-[#183D30]/82 to-[#122F25]/90 p-5 shadow-[0_20px_48px_-18px_rgba(6,20,15,0.82)] backdrop-blur-md @[480px]:grid-cols-3 @[480px]:divide-x @[480px]:divide-y-0">
                       <div className="space-y-1.5 py-3 @[480px]:px-3 @[480px]:py-1">
-                        <Calendar className="mx-auto h-5 w-5 text-[#E5C277]" />
-                        <p className="font-serif text-base capitalize text-[#FFF8E4]">
+                        <Calendar className="mx-auto h-5 w-5 text-[#C5A46D]" />
+                        <p className="font-serif text-base capitalize text-[#F5F0E5]">
                           {weekdayLabel}
                         </p>
-                        <p className="text-xs text-[#DCD3BC]">
+                        <p className="text-xs text-[#F5F0E5]/82">
                           {dayNumber} de{" "}
                           <span className="capitalize">{monthLabel}</span>
                         </p>
                       </div>
                       <div className="space-y-1.5 py-3 @[480px]:px-3 @[480px]:py-1">
-                        <Clock className="mx-auto h-5 w-5 text-[#E5C277]" />
-                        <p className="font-serif text-base text-[#FFF8E4]">
+                        <Clock className="mx-auto h-5 w-5 text-[#C5A46D]" />
+                        <p className="font-serif text-base text-[#F5F0E5]">
                           {data.horaPrincipal}
                         </p>
-                        <p className="text-xs text-[#DCD3BC]">{yearNumber}</p>
+                        <p className="text-xs text-[#F5F0E5]/82">
+                          {yearNumber}
+                        </p>
                       </div>
                       <div className="space-y-1.5 py-3 @[480px]:px-3 @[480px]:py-1">
-                        <MapPin className="mx-auto h-5 w-5 text-[#E5C277]" />
-                        <p className="font-serif text-sm font-medium text-[#FFF8E4]">
+                        <MapPin className="mx-auto h-5 w-5 text-[#C5A46D]" />
+                        <p className="font-serif text-sm font-medium text-[#F5F0E5]">
                           {data.ubicacion.recinto}
                         </p>
-                        <p className="text-[11px] text-[#DCD3BC]">
+                        <p className="text-[11px] text-[#F5F0E5]/80">
                           {data.ubicacion.direccion}
                         </p>
                       </div>
@@ -614,25 +614,25 @@ export function TianaBayouExperience({ data }: Props) {
                       <TianaGoldCrest>
                         <Church className="h-5 w-5" />
                       </TianaGoldCrest>
-                      <h4 className="font-script text-4xl text-[#FAF0CA]">
+                      <h4 className="font-script text-4xl text-[#F5F0E5]">
                         Misa de Acción de Gracias
                       </h4>
-                      <div className="rounded-[1.6rem] border border-[#E5C277]/42 bg-[#0B140D]/78 p-5 shadow-[0_20px_48px_-18px_rgba(0,0,0,0.85)] backdrop-blur-md sm:p-6">
-                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E5C277]">
+                      <div className="rounded-[1.7rem] border border-[#C5A46D]/55 bg-gradient-to-br from-[#245B43]/55 via-[#183D30]/82 to-[#122F25]/90 p-5 shadow-[0_20px_48px_-18px_rgba(6,20,15,0.82)] backdrop-blur-md sm:p-6">
+                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A46D]">
                           {data.ceremonia.hora}
                         </p>
-                        <p className="mt-1.5 font-serif text-xl uppercase tracking-wide text-[#FFF8E4]">
+                        <p className="mt-1.5 font-serif text-xl uppercase tracking-wide text-[#F5F0E5]">
                           {data.ceremonia.lugar}
                         </p>
-                        <p className="mt-1 text-xs italic text-[#DCD3BC]">
+                        <p className="mt-1 text-xs italic text-[#F5F0E5]/82">
                           {data.ceremonia.direccion}
                         </p>
                         <div className="mt-4">
                           <InvitationLocationActions
                             mapsUrl={data.ceremonia.mapsUrl}
                             wazeUrl={data.ceremonia.wazeUrl}
-                            primaryClass="bg-gradient-to-r from-[#EDD187] to-[#C89F49] text-[#0E1810] font-semibold hover:brightness-105"
-                            secondaryClass="border-[#E5C277]/65 bg-[#122116]/85 text-[#FAF0CA] hover:bg-[#1B3120]"
+                            primaryClass="bg-gradient-to-r from-[#E6CDA0] via-[#C5A46D] to-[#A8844A] text-[#183D30] font-semibold hover:brightness-105"
+                            secondaryClass="border-[#C5A46D]/60 bg-[#245B43]/60 text-[#F5F0E5] hover:bg-[#245B43]/85"
                           />
                         </div>
                       </div>
@@ -644,25 +644,25 @@ export function TianaBayouExperience({ data }: Props) {
                       <TianaGoldCrest>
                         <Wine className="h-5 w-5" />
                       </TianaGoldCrest>
-                      <h4 className="font-script text-4xl text-[#FAF0CA]">
-                        Recepción
+                      <h4 className="font-script text-4xl text-[#F5F0E5]">
+                        Recepción de Gala
                       </h4>
-                      <div className="rounded-[1.6rem] border border-[#E5C277]/42 bg-[#0B140D]/78 p-5 shadow-[0_20px_48px_-18px_rgba(0,0,0,0.85)] backdrop-blur-md sm:p-6">
-                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E5C277]">
+                      <div className="rounded-[1.7rem] border border-[#C5A46D]/55 bg-gradient-to-br from-[#245B43]/55 via-[#183D30]/82 to-[#122F25]/90 p-5 shadow-[0_20px_48px_-18px_rgba(6,20,15,0.82)] backdrop-blur-md sm:p-6">
+                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A46D]">
                           {data.recepcion.hora}
                         </p>
-                        <p className="mt-1.5 font-serif text-xl uppercase tracking-wide text-[#FFF8E4]">
+                        <p className="mt-1.5 font-serif text-xl uppercase tracking-wide text-[#F5F0E5]">
                           {data.recepcion.lugar}
                         </p>
-                        <p className="mt-1 text-xs italic text-[#DCD3BC]">
+                        <p className="mt-1 text-xs italic text-[#F5F0E5]/82">
                           {data.recepcion.direccion}
                         </p>
                         <div className="mt-4">
                           <InvitationLocationActions
                             mapsUrl={data.recepcion.mapsUrl}
                             wazeUrl={data.recepcion.wazeUrl}
-                            primaryClass="bg-gradient-to-r from-[#EDD187] to-[#C89F49] text-[#0E1810] font-semibold hover:brightness-105"
-                            secondaryClass="border-[#E5C277]/65 bg-[#122116]/85 text-[#FAF0CA] hover:bg-[#1B3120]"
+                            primaryClass="bg-gradient-to-r from-[#E6CDA0] via-[#C5A46D] to-[#A8844A] text-[#183D30] font-semibold hover:brightness-105"
+                            secondaryClass="border-[#C5A46D]/60 bg-[#245B43]/60 text-[#F5F0E5] hover:bg-[#245B43]/85"
                           />
                         </div>
                       </div>
@@ -672,33 +672,28 @@ export function TianaBayouExperience({ data }: Props) {
               </motion.section>
             )}
 
-            {/* 06 & 07 — PROGRAMA DE LA VELADA + CÓDIGO DE VESTIMENTA */}
+            {/* 06 & 07 — CARRUAJE DORADO + PROGRAMA + CÓDIGO DE VESTIMENTA */}
             {(isSectionVisible(data, "itinerario") ||
               isSectionVisible(data, "vestimenta")) && (
               <motion.section
                 {...revealProps}
-                className="relative overflow-hidden border-t border-[#E5C277]/18 px-4 py-10 @[560px]:px-8"
+                className="relative overflow-hidden border-t border-[#C5A46D]/25 px-4 py-11 @[560px]:px-8"
               >
                 <BayouFireflyField animated={!prefersReducedMotion} />
-                <div className="pointer-events-none absolute -top-2 -left-10 z-0 opacity-85">
-                  <TianaFloralCorner position="top-left" />
-                </div>
-                <div className="pointer-events-none absolute -right-10 -bottom-2 z-0 opacity-85">
-                  <TianaFloralCorner position="bottom-right" />
-                </div>
 
                 <div className="relative z-10 mx-auto max-w-lg text-center">
                   {isSectionVisible(data, "itinerario") && (
                     <div>
-                      <TianaTiaraLineCrest />
-                      <h3 className="mt-2 px-4 font-script text-4xl text-[#FAF0CA] @[560px]:text-5xl">
+                      <TianaGoldenCarriage className="w-32 @[560px]:w-40" />
+                      <h3 className="mt-2 px-4 font-script text-4xl text-[#F5F0E5] @[560px]:text-5xl">
                         Programa de la velada
                       </h3>
+                      <TianaDivider variant="lotus" className="mt-2" />
 
                       <div className="relative mt-8">
                         <div
                           aria-hidden="true"
-                          className="absolute top-0 bottom-0 left-1/2 w-px -translate-x-1/2 bg-[#E5C277]/55"
+                          className="absolute top-0 bottom-0 left-1/2 w-px -translate-x-1/2 bg-[#C5A46D]/60"
                         />
 
                         <ol className="space-y-6">
@@ -715,24 +710,24 @@ export function TianaBayouExperience({ data }: Props) {
                               >
                                 <span
                                   aria-hidden="true"
-                                  className="absolute top-1/2 left-1/2 z-10 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-[#E5C277] bg-[#080F0A]"
+                                  className="absolute top-1/2 left-1/2 z-10 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-[#C5A46D] bg-[#245B43]"
                                 />
 
                                 {textOnLeft ? (
                                   <>
                                     <div className="pr-3 text-right">
-                                      <p className="font-mono text-[10px] font-semibold text-[#E5C277]">
+                                      <p className="font-mono text-[10px] font-semibold text-[#C5A46D]">
                                         {act.hora}
                                       </p>
-                                      <p className="mt-0.5 font-serif text-sm font-semibold leading-snug text-[#FFF8E4] @[560px]:text-base">
+                                      <p className="mt-0.5 font-serif text-sm font-semibold leading-snug text-[#F5F0E5] @[560px]:text-base">
                                         {act.titulo}
                                       </p>
-                                      <p className="text-[10px] italic text-[#DCD3BC]">
+                                      <p className="text-[10px] italic text-[#D9B5A9]">
                                         {act.lugar}
                                       </p>
                                     </div>
                                     <div className="flex justify-start pl-3">
-                                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E5C277]/65 bg-[#0D1810]/85 text-[#FAF0CA] shadow-[0_10px_22px_-8px_rgba(0,0,0,0.85)] backdrop-blur-sm">
+                                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C5A46D]/70 bg-[#245B43]/75 text-[#F5F0E5] shadow-[0_10px_22px_-8px_rgba(6,20,15,0.7)] backdrop-blur-sm">
                                         <Icon className="h-5 w-5" />
                                       </span>
                                     </div>
@@ -740,18 +735,18 @@ export function TianaBayouExperience({ data }: Props) {
                                 ) : (
                                   <>
                                     <div className="flex justify-end pr-3">
-                                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E5C277]/65 bg-[#0D1810]/85 text-[#FAF0CA] shadow-[0_10px_22px_-8px_rgba(0,0,0,0.85)] backdrop-blur-sm">
+                                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C5A46D]/70 bg-[#245B43]/75 text-[#F5F0E5] shadow-[0_10px_22px_-8px_rgba(6,20,15,0.7)] backdrop-blur-sm">
                                         <Icon className="h-5 w-5" />
                                       </span>
                                     </div>
                                     <div className="pl-3 text-left">
-                                      <p className="font-mono text-[10px] font-semibold text-[#E5C277]">
+                                      <p className="font-mono text-[10px] font-semibold text-[#C5A46D]">
                                         {act.hora}
                                       </p>
-                                      <p className="mt-0.5 font-serif text-sm font-semibold leading-snug text-[#FFF8E4] @[560px]:text-base">
+                                      <p className="mt-0.5 font-serif text-sm font-semibold leading-snug text-[#F5F0E5] @[560px]:text-base">
                                         {act.titulo}
                                       </p>
-                                      <p className="text-[10px] italic text-[#DCD3BC]">
+                                      <p className="text-[10px] italic text-[#D9B5A9]">
                                         {act.lugar}
                                       </p>
                                     </div>
@@ -767,12 +762,12 @@ export function TianaBayouExperience({ data }: Props) {
 
                   {isSectionVisible(data, "vestimenta") && (
                     <div className="mt-12 space-y-4">
-                      <TianaDivider />
-                      <p className="font-script text-4xl text-[#FAF0CA] @[560px]:text-5xl">
+                      <TianaDivider variant="fleur" />
+                      <p className="font-script text-4xl text-[#F5F0E5] @[560px]:text-5xl">
                         Código de Vestimenta
                       </p>
 
-                      <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#E5C277]">
+                      <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#C5A46D]">
                         DRESS CODE: {data.vestimenta.etiqueta}
                       </p>
 
@@ -782,7 +777,7 @@ export function TianaBayouExperience({ data }: Props) {
                           <>
                             <span
                               aria-hidden="true"
-                              className="hidden h-12 w-px bg-[#E5C277]/45 @[420px]:block"
+                              className="hidden h-12 w-px bg-[#C5A46D]/50 @[420px]:block"
                             />
                             <div className="flex flex-wrap justify-center gap-2.5">
                               {data.vestimenta.paletaSugerida.map((color) => (
@@ -791,10 +786,10 @@ export function TianaBayouExperience({ data }: Props) {
                                   className="flex flex-col items-center gap-1"
                                 >
                                   <span
-                                    className="h-6 w-6 rounded-full border border-[#FAF0CA] shadow-xs"
+                                    className="h-6 w-6 rounded-full border border-[#F5F0E5] shadow-xs"
                                     style={{ backgroundColor: color.hex }}
                                   />
-                                  <span className="text-[9px] text-[#DCD3BC]">
+                                  <span className="text-[9px] text-[#F5F0E5]/82">
                                     {color.nombre}
                                   </span>
                                 </div>
@@ -804,16 +799,16 @@ export function TianaBayouExperience({ data }: Props) {
                         )}
                       </div>
 
-                      <p className="mx-auto max-w-sm text-xs leading-relaxed text-[#DCD3BC]">
+                      <p className="mx-auto max-w-sm text-xs leading-relaxed text-[#F5F0E5]/85">
                         {data.vestimenta.indicacion}
                       </p>
 
                       {data.vestimenta.restricciones && (
                         <div className="flex flex-col items-center gap-1.5">
-                          <p className="inline-block rounded-full border border-[#E5C277]/45 bg-[#0D1810]/80 px-5 py-2 text-[11px] font-medium text-[#FAF0CA] backdrop-blur-xs">
+                          <p className="inline-block rounded-full border border-[#C5A46D]/55 bg-[#245B43]/60 px-5 py-2 text-[11px] font-medium text-[#F5F0E5] backdrop-blur-xs">
                             {data.vestimenta.restricciones}
                           </p>
-                          <Heart className="h-3.5 w-3.5 fill-[#E5C277] text-[#E5C277]" />
+                          <Heart className="h-3.5 w-3.5 fill-[#D9B5A9] text-[#D9B5A9]" />
                         </div>
                       )}
                     </div>
@@ -822,27 +817,27 @@ export function TianaBayouExperience({ data }: Props) {
               </motion.section>
             )}
 
-            {/* 08 — GALERÍA CONTINUA EN MARCOS DORADOS + FLORES DE LOTO */}
+            {/* 08 — GALERÍA CONTINUA EN ARCOS PRINCIPESCA + LOTO Y MAGNOLIA */}
             {isSectionVisible(data, "galeria") && (
               <motion.section
                 id="tiana-galeria"
                 {...revealProps}
-                className="relative overflow-hidden border-t border-[#E5C277]/18 px-4 py-10 @[560px]:px-8"
+                className="relative overflow-hidden border-t border-[#C5A46D]/25 px-4 py-11 @[560px]:px-8"
               >
-                <div className="pointer-events-none absolute -top-2 -left-10 z-0 opacity-85">
-                  <TianaFloralCorner position="top-left" />
+                <div className="pointer-events-none absolute -top-2 -left-4 z-0 opacity-85 @[560px]:left-2">
+                  <TianaMagnoliaBlossom className="w-28 @[560px]:w-34" />
                 </div>
                 <div className="pointer-events-none absolute right-2 bottom-2 z-0 opacity-90">
-                  <TianaLotusCluster className="w-28 @[560px]:w-34" />
+                  <TianaLotusSingle flipX className="w-28 @[560px]:w-36" />
                 </div>
 
                 <div className="relative z-10 mx-auto max-w-3xl">
                   <div className="mb-5 text-center">
-                    <TianaDivider />
-                    <h3 className="mt-2 font-script text-4xl text-[#FAF0CA] @[560px]:text-5xl">
-                      Galería
+                    <TianaDivider variant="fleur" />
+                    <h3 className="mt-2 font-script text-4xl text-[#F5F0E5] @[560px]:text-5xl">
+                      Galería Real
                     </h3>
-                    <p className="mt-1 text-xs text-[#DCD3BC]">
+                    <p className="mt-1 text-xs text-[#D9B5A9]">
                       Revive los mejores momentos
                     </p>
                   </div>
@@ -861,9 +856,6 @@ export function TianaBayouExperience({ data }: Props) {
                 {...revealProps}
                 className="relative overflow-hidden px-4 py-8 @[560px]:px-8"
               >
-                <div className="pointer-events-none absolute -top-2 -right-8 z-0 opacity-80">
-                  <TianaFloralCorner position="top-right" />
-                </div>
                 <div className="relative z-10">
                   <SongSuggestionSection
                     theme="tiana"
@@ -880,9 +872,6 @@ export function TianaBayouExperience({ data }: Props) {
                   {...revealProps}
                   className="relative overflow-hidden px-4 py-8 @[560px]:px-8"
                 >
-                  <div className="pointer-events-none absolute -bottom-2 -left-8 z-0 opacity-80">
-                    <TianaFloralCorner position="bottom-left" />
-                  </div>
                   <div className="relative z-10">
                     <GiftRegistrySection
                       theme="tiana"
@@ -892,19 +881,19 @@ export function TianaBayouExperience({ data }: Props) {
                 </motion.section>
               )}
 
-            {/* 11 — CONFIRMACIÓN DE ASISTENCIA */}
+            {/* 11 — CONFIRMACIÓN DE ASISTENCIA CON ESCULTURA DE RANA EN BRONCE REAL */}
             {isSectionVisible(data, "rsvp") && (
               <motion.section
                 id="tiana-rsvp"
                 {...revealProps}
-                className="relative overflow-hidden border-t border-[#E5C277]/18 px-4 py-10 @[560px]:px-8"
+                className="relative overflow-hidden border-t border-[#C5A46D]/25 px-4 py-11 @[560px]:px-8"
               >
                 <BayouFireflyField animated={!prefersReducedMotion} />
-                <div className="pointer-events-none absolute -bottom-3 -left-4 z-0 opacity-90">
-                  <TianaLotusCluster className="w-30 @[560px]:w-36" />
+                <div className="pointer-events-none absolute -bottom-2 -left-2 z-0 opacity-95 @[560px]:left-4">
+                  <TianaBronzeFrog className="w-24 @[560px]:w-30" />
                 </div>
-                <div className="pointer-events-none absolute -right-4 -bottom-3 z-0 opacity-90">
-                  <TianaLotusCluster flipX className="w-28 @[560px]:w-34" />
+                <div className="pointer-events-none absolute -right-2 -bottom-2 z-0 opacity-92 @[560px]:right-4">
+                  <TianaLotusSingle flipX className="w-28 @[560px]:w-36" />
                 </div>
                 <div className="relative z-10">
                   <ButterflyRsvpSection
@@ -927,15 +916,15 @@ export function TianaBayouExperience({ data }: Props) {
               </motion.section>
             )}
 
-            {/* 13 — CIERRE "GRACIAS" CON CASTILLO REFLEJADO EN LAGO Y FLORES DE LOTO REALES */}
+            {/* 13 — CIERRE "GRACIAS" CON CASTILLO ESMERALDA, MAGNOLIA Y LOTO REAL */}
             {isSectionVisible(data, "agradecimiento") &&
               data.agradecimientoFinal && (
                 <motion.footer
                   {...revealProps}
-                  className="relative overflow-hidden border-t border-[#E5C277]/20 px-5 pt-12 pb-14 text-center"
+                  className="relative overflow-hidden border-t border-[#C5A46D]/25 px-5 pt-12 pb-14 text-center"
                 >
                   <Image
-                    src="/images/tiana/bayou-castle-hero.jpg"
+                    src="/images/tiana/bayou-castle-emerald.jpg"
                     alt=""
                     fill
                     sizes="100vw"
@@ -943,41 +932,42 @@ export function TianaBayouExperience({ data }: Props) {
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#080F0A]/75 via-[#080F0A]/38 to-[#060B07]/90"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#183D30]/70 via-[#245B43]/25 to-[#183D30]/90"
                   />
 
                   <BayouFireflyField animated={!prefersReducedMotion} />
 
-                  <div className="pointer-events-none absolute -top-2 -left-8 z-10 opacity-85">
-                    <TianaFloralCorner position="top-left" />
+                  <div className="pointer-events-none absolute top-2 -left-4 z-10 opacity-85 @[560px]:left-2">
+                    <TianaGoldLanterns flipX className="w-22 @[560px]:w-28" />
                   </div>
-                  <div className="pointer-events-none absolute -top-2 -right-8 z-10 opacity-85">
-                    <TianaFloralCorner position="top-right" />
+                  <div className="pointer-events-none absolute top-2 -right-4 z-10 opacity-85 @[560px]:right-2">
+                    <TianaGoldLanterns className="w-22 @[560px]:w-28" />
                   </div>
 
                   <div className="relative z-20 mx-auto max-w-md space-y-3 pt-4">
-                    <TianaTiaraLineCrest />
-                    <p className="font-script text-[clamp(3.2rem,12vw,4.8rem)] leading-none text-[#FAF0CA] drop-shadow-[0_4px_22px_rgba(0,0,0,0.9)]">
+                    <TianaRoyalTiara className="w-20 @[560px]:w-24" />
+                    <p className="font-script text-[clamp(3.3rem,12vw,4.9rem)] leading-none text-[#F5F0E5] drop-shadow-[0_6px_24px_rgba(6,20,15,0.88)]">
                       Gracias
                     </p>
-                    <p className="font-serif text-sm italic text-[#EFE3C8] drop-shadow-xs">
+                    <p className="font-serif text-sm italic text-[#F5F0E5] drop-shadow-xs">
                       “{data.agradecimientoFinal.titulo}”
                     </p>
-                    <p className="text-xs text-[#DCD3BC]">
+                    <p className="text-xs text-[#F5F0E5]/85">
                       {data.agradecimientoFinal.mensaje}
                     </p>
 
-                    <TianaDivider className="py-1" />
+                    <TianaDivider variant="lotus" className="py-1" />
 
-                    <p className="font-script text-4xl text-[#FAF0CA]">
+                    <p className="font-script text-4xl text-[#F5F0E5]">
                       {data.agradecimientoFinal.firma}
                     </p>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C277]">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#C5A46D]">
                       {data.etiquetaSuperior || "Mis XV Años"}
                     </p>
 
-                    <div className="flex justify-center pt-2">
-                      <TianaLotusCluster className="w-36 @[560px]:w-44" />
+                    <div className="flex items-end justify-center gap-2 pt-3">
+                      <TianaMagnoliaSpray className="w-36 @[560px]:w-44" />
+                      <TianaLotusCluster className="w-28 @[560px]:w-36" />
                     </div>
                   </div>
                 </motion.footer>
