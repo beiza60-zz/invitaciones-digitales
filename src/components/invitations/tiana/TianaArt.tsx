@@ -6,9 +6,37 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /**
- * Ornamentos botánicos realistas en tonos champán, marfil rosado y esmeralda
- * junto a filigrana metálica fina en oro antiguo para Encanto del Bayou · Tiana.
+ * Ornamentos fotorealistas para Encanto del Bayou · Tiana:
+ * flores de loto rosado-marfil reales sobre nenúfares, follaje botánico esmeralda
+ * de selva nocturna y filigrana fina de joyería en oro champagne.
  */
+
+export function TianaLotusCluster({
+  flipX = false,
+  className,
+}: {
+  flipX?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative aspect-square w-32 select-none @[560px]:w-40",
+        flipX && "-scale-x-100",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/lotus-cluster.png"
+        alt=""
+        fill
+        sizes="190px"
+        className="object-contain drop-shadow-[0_14px_26px_rgba(4,8,5,0.85)]"
+      />
+    </div>
+  );
+}
 
 export function TianaFloralCluster({
   flipX = false,
@@ -31,7 +59,7 @@ export function TianaFloralCluster({
         alt=""
         fill
         sizes="190px"
-        className="object-contain drop-shadow-[0_12px_22px_rgba(4,8,5,0.68)]"
+        className="object-contain brightness-[0.88] contrast-[1.06] drop-shadow-[0_14px_24px_rgba(4,8,5,0.8)]"
       />
     </div>
   );
@@ -64,9 +92,64 @@ export function TianaFloralCorner({
         src="/images/tiana/tiana-floral-corner.png"
         alt=""
         fill
-        sizes="200px"
-        className="object-contain object-top-left drop-shadow-[0_14px_24px_rgba(4,8,5,0.72)]"
+        sizes="210px"
+        className="object-contain object-top-left brightness-[0.86] contrast-[1.06] drop-shadow-[0_14px_24px_rgba(4,8,5,0.8)]"
       />
+    </div>
+  );
+}
+
+/**
+ * Medallón circular dorado doble para los nombres de Padres (estilo camafeo real).
+ */
+export function TianaMonogramMedallion({ initial }: { initial: string }) {
+  return (
+    <div className="relative mx-auto flex h-24 w-24 items-center justify-center sm:h-28 sm:w-28">
+      <svg
+        viewBox="0 0 120 120"
+        fill="none"
+        className="h-full w-full drop-shadow-[0_8px_18px_rgba(0,0,0,0.65)]"
+      >
+        <defs>
+          <linearGradient
+            id="medallionGoldRing"
+            x1="0"
+            y1="0"
+            x2="120"
+            y2="120"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#FAF0BE" />
+            <stop offset="50%" stopColor="#D4AA52" />
+            <stop offset="100%" stopColor="#FAF0BE" />
+          </linearGradient>
+        </defs>
+        <circle
+          cx="60"
+          cy="60"
+          r="53"
+          fill="#0B140D"
+          fillOpacity="0.65"
+          stroke="url(#medallionGoldRing)"
+          strokeWidth="1.6"
+        />
+        <circle
+          cx="60"
+          cy="60"
+          r="46"
+          stroke="url(#medallionGoldRing)"
+          strokeOpacity="0.6"
+          strokeWidth="0.9"
+          strokeDasharray="2.5 3"
+        />
+        <circle cx="60" cy="7" r="2.2" fill="#FAF0BE" />
+        <circle cx="60" cy="113" r="2.2" fill="#FAF0BE" />
+        <circle cx="7" cy="60" r="2.2" fill="#FAF0BE" />
+        <circle cx="113" cy="60" r="2.2" fill="#FAF0BE" />
+      </svg>
+      <span className="absolute font-script text-4xl text-[#F5DC9B] drop-shadow-xs">
+        {initial}
+      </span>
     </div>
   );
 }
@@ -145,7 +228,7 @@ export function TianaOvalFiligreeFrame() {
 }
 
 /**
- * Tiara metálica fina en trazo de joyería (sin rellenos planos caricaturescos).
+ * Tiara metálica fina en trazo de joyería.
  */
 export function TianaTiaraLineCrest({ className }: { className?: string }) {
   return (
@@ -197,7 +280,7 @@ export function TianaTiaraLineCrest({ className }: { className?: string }) {
 }
 
 /**
- * Divisor editorial en oro antiguo con detalle central sutil de joyería.
+ * Divisor editorial en oro antiguo con pequeña flor de loto estilizada.
  */
 export function TianaDivider({ className }: { className?: string }) {
   return (
@@ -210,19 +293,15 @@ export function TianaDivider({ className }: { className?: string }) {
     >
       <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#E5C277]/75" />
       <svg
-        viewBox="0 0 28 16"
+        viewBox="0 0 34 22"
         fill="none"
-        className="h-3.5 w-6 shrink-0 text-[#F5DC9B]"
+        className="h-4 w-7 shrink-0 text-[#F5DC9B]"
       >
         <path
-          d="M14,2 L17.5,8 L14,14 L10.5,8 Z"
-          stroke="currentColor"
-          strokeWidth="1"
-          fill="#E5C277"
-          fillOpacity="0.25"
+          d="M17,19 C11,18 5,13 6,7 C10,8 14,12 17,19 Z M17,19 C23,18 29,13 28,7 C24,8 20,12 17,19 Z M17,19 C13,15 13,7 17,2 C21,7 21,15 17,19 Z"
+          fill="currentColor"
+          fillOpacity="0.9"
         />
-        <circle cx="4" cy="8" r="1.1" fill="currentColor" opacity="0.7" />
-        <circle cx="24" cy="8" r="1.1" fill="currentColor" opacity="0.7" />
       </svg>
       <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#E5C277]/75" />
     </div>

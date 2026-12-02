@@ -6,8 +6,8 @@ import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import {
   BayouFireflyField,
-  TianaFloralCluster,
   TianaFloralCorner,
+  TianaLotusCluster,
   TianaTiaraLineCrest,
 } from "./TianaArt";
 
@@ -91,18 +91,18 @@ export function TianaEnvelopeCover({
       onPointerLeave={resetTilt}
       className="relative flex min-h-[680px] flex-col items-center justify-between overflow-hidden bg-[#080F0A] px-4 pt-7 pb-10 text-center @[560px]:px-8"
     >
-      {/* Fondo fotográfico nocturno real con nenúfares luminosos */}
+      {/* Fondo fotográfico nocturno real con castillo iluminado, selva y nenúfares */}
       <Image
-        src="/images/tiana/bayou-night-backdrop.jpg"
+        src="/images/tiana/bayou-castle-hero.jpg"
         alt=""
         fill
         priority
         sizes="100vw"
-        className="pointer-events-none object-cover opacity-85"
+        className="pointer-events-none object-cover opacity-82"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070D09]/55 via-transparent to-[#050906]/82"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070D09]/45 via-[#070D09]/30 to-[#050906]/78"
       />
 
       {/* Guirnaldas florales botánicas reales en esquinas superiores */}
@@ -484,14 +484,14 @@ export function TianaEnvelopeCover({
               </span>
             </motion.div>
 
-            {/* Ramilletes florales botánicos reales abrazando el sobre */}
+            {/* Flores de loto reales abrazando las esquinas del sobre */}
             {!isOpening && (
               <>
                 <div className="pointer-events-none absolute -bottom-7 -left-8 z-35 w-28 @[560px]:w-32">
-                  <TianaFloralCluster className="w-full" />
+                  <TianaLotusCluster className="w-full" />
                 </div>
-                <div className="pointer-events-none absolute -top-6 -right-7 z-35 w-24 @[560px]:w-28">
-                  <TianaFloralCluster flipX className="w-full" />
+                <div className="pointer-events-none absolute -right-7 -bottom-6 z-35 w-24 @[560px]:w-28">
+                  <TianaLotusCluster flipX className="w-full" />
                 </div>
               </>
             )}
