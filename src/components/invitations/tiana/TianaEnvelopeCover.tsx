@@ -1,14 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import {
   BayouFireflyField,
-  BloomingLotusLily,
-  CrownedFrogPrince,
-  EnchantedCastleSilhouette,
-  PrincessTiaraSvg,
+  TianaFloralCluster,
+  TianaFloralCorner,
+  TianaTiaraLineCrest,
 } from "./TianaArt";
 
 interface TianaEnvelopeCoverProps {
@@ -16,43 +16,65 @@ interface TianaEnvelopeCoverProps {
   tituloPrincipal: string;
   monograma: string;
   fechaLegible: string;
+  heroSrc: string;
   isOpening: boolean;
   prefersReducedMotion: boolean;
   onOpen: () => void;
 }
 
-const FIREFLY_BURST = [
-  { x: -130, y: -225, size: 15, delay: 0.25 },
-  { x: 125, y: -235, size: 14, delay: 0.28 },
-  { x: -55, y: -285, size: 16, delay: 0.32 },
-  { x: 48, y: -295, size: 15, delay: 0.35 },
-  { x: 0, y: -210, size: 18, delay: 0.22 },
-  { x: -165, y: -135, size: 12, delay: 0.38 },
-  { x: 165, y: -140, size: 13, delay: 0.4 },
-  { x: -95, y: -165, size: 11, delay: 0.43 },
-  { x: 96, y: -170, size: 12, delay: 0.45 },
-  { x: -24, y: -135, size: 13, delay: 0.48 },
-  { x: 32, y: -125, size: 11, delay: 0.5 },
-  { x: -125, y: -70, size: 10, delay: 0.54 },
-  { x: 122, y: -75, size: 10, delay: 0.56 },
+/** Partículas luminosas en 3 planos de profundidad (primer plano desenfocado, medio y fondo). */
+const DEPTH_SPARKLES = [
+  { x: -135, y: -230, size: 18, blur: 3, delay: 0.22 },
+  { x: 138, y: -245, size: 16, blur: 2, delay: 0.26 },
+  { x: -56, y: -290, size: 14, blur: 0, delay: 0.3 },
+  { x: 52, y: -300, size: 15, blur: 0, delay: 0.33 },
+  { x: 0, y: -215, size: 20, blur: 2, delay: 0.2 },
+  { x: -170, y: -145, size: 11, blur: 1, delay: 0.36 },
+  { x: 172, y: -150, size: 12, blur: 0, delay: 0.39 },
+  { x: -96, y: -170, size: 9, blur: 0, delay: 0.42 },
+  { x: 98, y: -175, size: 10, blur: 1, delay: 0.44 },
+  { x: -24, y: -135, size: 12, blur: 0, delay: 0.47 },
+  { x: 34, y: -125, size: 9, blur: 2, delay: 0.5 },
+  { x: -130, y: -75, size: 8, blur: 0, delay: 0.54 },
+  { x: 126, y: -80, size: 8, blur: 0, delay: 0.56 },
 ];
 
 /**
- * Portada nocturna de gala estilo "La Princesa y el Sapo":
- * Fondo verde esmeralda profundo, silueta de castillo iluminado, sobre aterciopelado
- * con filigrana dorada Art Nouveau, sello dorado real, sapito coronado y flores de loto.
+ * Portada 4D interactiva realista con textura de papel esmeralda profundo,
+ * inclinación 3D al movimiento, reflejo metálico dorado especular,
+ * sello de lacre esculpido en relieve y ramilletes florales botánicos reales.
  */
 export function TianaEnvelopeCover({
   etiquetaSuperior,
   tituloPrincipal,
   monograma,
   fechaLegible,
+  heroSrc,
   isOpening,
   prefersReducedMotion,
   onOpen,
 }: TianaEnvelopeCoverProps) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, sheenX: 50, sheenY: 50 });
+
   const initialLetter =
     monograma.trim().charAt(0) || tituloPrincipal.trim().charAt(0) || "S";
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || isOpening) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      rx: (0.5 - py) * 7,
+      ry: (px - 0.5) * 9,
+      sheenX: Math.round(px * 100),
+      sheenY: Math.round(py * 100),
+    });
+  };
+
+  const resetTilt = () => {
+    setTilt({ rx: 0, ry: 0, sheenX: 50, sheenY: 50 });
+  };
 
   return (
     <motion.div
@@ -65,36 +87,38 @@ export function TianaEnvelopeCover({
           : { opacity: 0, scale: 1.04, filter: "blur(5px)" }
       }
       transition={{ duration: 0.45 }}
-      className="relative flex min-h-[680px] flex-col items-center justify-between overflow-hidden bg-[#09100B] px-4 pt-7 pb-10 text-center @[560px]:px-8"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetTilt}
+      className="relative flex min-h-[680px] flex-col items-center justify-between overflow-hidden bg-[#080F0A] px-4 pt-7 pb-10 text-center @[560px]:px-8"
     >
-      {/* Fondo acuarela esmeralda nocturno */}
+      {/* Fondo fotográfico nocturno real con nenúfares luminosos */}
       <Image
-        src="/images/tiana/bayou-backdrop.jpg"
+        src="/images/tiana/bayou-night-backdrop.jpg"
         alt=""
         fill
         priority
         sizes="100vw"
-        className="pointer-events-none object-cover opacity-38"
+        className="pointer-events-none object-cover opacity-85"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#09100B]/80 via-[#0E1A11]/68 to-[#070D09]/92"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070D09]/55 via-transparent to-[#050906]/82"
       />
 
-      {/* Silueta de castillo iluminado en la parte superior */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-4 left-1/2 z-0 w-72 -translate-x-1/2 opacity-65"
-      >
-        <EnchantedCastleSilhouette className="w-full" />
+      {/* Guirnaldas florales botánicas reales en esquinas superiores */}
+      <div className="pointer-events-none absolute -top-4 -left-8 z-0 opacity-80">
+        <TianaFloralCorner position="top-left" />
+      </div>
+      <div className="pointer-events-none absolute -top-4 -right-8 z-0 opacity-80">
+        <TianaFloralCorner position="top-right" />
       </div>
 
       <BayouFireflyField animated={!prefersReducedMotion} />
 
-      {/* Marco dorado delicado */}
+      {/* Marco fino interior dorado */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-3 rounded-[2rem] border border-[#E5C277]/30"
+        className="pointer-events-none absolute inset-3 rounded-[2rem] border border-[#E5C277]/28"
       />
 
       {/* Cabecera caligráfica dorada */}
@@ -107,99 +131,121 @@ export function TianaEnvelopeCover({
         transition={{ duration: 0.6 }}
         className="relative z-10 mt-2 space-y-2"
       >
-        <PrincessTiaraSvg className="h-8 w-20" />
-
-        <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C277]">
+        <TianaTiaraLineCrest />
+        <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#E5C277]">
           {etiquetaSuperior || "Mis XV años"}
         </p>
-
-        <p className="font-script text-[clamp(2.8rem,10.5vw,4.2rem)] leading-[0.98] text-[#F5DC9B] drop-shadow-[0_4px_20px_rgba(229,194,119,0.35)]">
+        <p className="font-script text-[clamp(2.9rem,11vw,4.3rem)] leading-[0.96] text-[#FAF0CA] drop-shadow-[0_4px_20px_rgba(0,0,0,0.8)]">
           {tituloPrincipal}
         </p>
       </motion.div>
 
-      {/* Sobre central esmeralda aterciopelado con filigrana dorada */}
-      <div className="relative z-20 my-5 w-full max-w-[345px] @[560px]:max-w-[390px]">
+      {/* Carta / Sobre 4D interactivo */}
+      <div
+        className="relative z-20 my-6 w-full max-w-[348px] @[560px]:max-w-[395px]"
+        style={{ perspective: "1400px" }}
+      >
+        {/* Estallido 4D de partículas doradas en múltiples profundidades al abrir */}
         {isOpening && (
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center"
           >
-            {FIREFLY_BURST.map((f, idx) => (
+            {DEPTH_SPARKLES.map((f, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, x: 0, y: 12, scale: 0.25 }}
+                initial={{ opacity: 0, x: 0, y: 12, scale: 0.2 }}
                 animate={
                   prefersReducedMotion
                     ? { opacity: [0, 1, 0], scale: 1 }
                     : {
                         opacity: [0, 1, 1, 0.9, 0],
-                        x: [0, f.x * 0.45, f.x * 0.88, f.x * 1.1],
-                        y: [16, f.y * 0.45, f.y * 0.9, f.y * 1.18],
-                        scale: [0.3, 1.35, 1, 0.6],
+                        x: [0, f.x * 0.42, f.x * 0.85, f.x * 1.12],
+                        y: [18, f.y * 0.45, f.y * 0.9, f.y * 1.18],
+                        scale: [0.3, 1.35, 1, 0.55],
                       }
                 }
                 transition={{
-                  duration: 1.5,
+                  duration: 1.55,
                   delay: f.delay,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                style={{ width: f.size, height: f.size }}
+                style={{
+                  width: f.size,
+                  height: f.size,
+                  filter: f.blur ? `blur(${f.blur}px)` : undefined,
+                }}
                 className="absolute rounded-full bg-radial from-[#FFFDE3] via-[#F7DF7E] to-[#C89D3D] shadow-[0_0_22px_6px_rgba(247,223,126,0.9)]"
               />
             ))}
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.4 }}
-              animate={{ opacity: [0, 1, 0], y: -175, scale: 1.05 }}
-              transition={{ duration: 1.4, delay: 0.3 }}
-              className="absolute"
-            >
-              <BloomingLotusLily size={78} />
-            </motion.div>
           </div>
         )}
 
-        <button
+        <motion.button
           type="button"
           onClick={onOpen}
           disabled={isOpening}
           aria-label="Abrir invitación"
+          animate={
+            prefersReducedMotion || isOpening
+              ? { rotateX: 0, rotateY: 0 }
+              : { rotateX: tilt.rx, rotateY: tilt.ry }
+          }
+          transition={{ type: "spring", stiffness: 180, damping: 22 }}
           className="group relative block w-full cursor-pointer text-left focus:outline-none disabled:cursor-wait"
-          style={{ perspective: "1100px" }}
+          style={{ transformStyle: "preserve-3d" }}
         >
+          {/* Sombra ambiental proyectada debajo del sobre */}
           <div
             aria-hidden="true"
-            className="relative aspect-[1.42/1] w-full rounded-2xl shadow-[0_32px_70px_-18px_rgba(0,0,0,0.9)] transition-transform duration-500 group-hover:-translate-y-1"
+            className="relative aspect-[1.42/1] w-full rounded-2xl shadow-[0_38px_80px_-16px_rgba(0,0,0,0.95),0_14px_30px_-10px_rgba(0,0,0,0.8)] transition-transform duration-500 group-hover:-translate-y-1"
+            style={{ transformStyle: "preserve-3d" }}
           >
-            {/* Interior esmeralda nocturno */}
-            <div className="absolute inset-0 overflow-hidden rounded-2xl border border-[#E5C277]/70 bg-gradient-to-b from-[#172B1D] via-[#112116] to-[#0B150E]" />
+            {/* Interior forrado dorado-esmeralda visible al levantar la solapa */}
+            <div className="absolute inset-0 overflow-hidden rounded-2xl border border-[#E5C277]/75 bg-gradient-to-b from-[#3A301A] via-[#1B2B1E] to-[#0B150E]" />
 
-            {/* Tarjeta interior oscura-dorada que emerge al abrir */}
+            {/* Tarjeta interior grabada con retrato miniatura + nombre + fecha que emerge */}
             <motion.div
               animate={
                 isOpening
-                  ? { y: prefersReducedMotion ? -20 : -88, scale: 1.02 }
+                  ? { y: prefersReducedMotion ? -20 : -112, scale: 1.04 }
                   : { y: 0, scale: 0.96 }
               }
               transition={{
-                duration: 0.95,
-                delay: 0.42,
+                duration: 0.98,
+                delay: 0.4,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="absolute inset-x-4 top-3 bottom-3 z-10 flex flex-col items-center justify-center rounded-xl border border-[#E5C277]/85 bg-gradient-to-b from-[#FAF3E0] to-[#EFE1BE] px-4 py-3 text-center shadow-lg"
+              className="absolute inset-x-4 top-3 bottom-3 z-10 flex items-center gap-3.5 overflow-hidden rounded-xl border border-[#C99F45]/90 bg-gradient-to-br from-[#FFFDF7] via-[#F7EFE0] to-[#EADAB8] px-4 py-3 text-left shadow-[0_16px_35px_rgba(0,0,0,0.55)]"
             >
-              <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#283F2B]">
-                Mis XV Años
-              </p>
-              <p className="mt-1 font-script text-3xl text-[#132216]">
-                {tituloPrincipal}
-              </p>
-              <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-[#6A5120]">
-                {fechaLegible}
-              </p>
+              {/* Marco fino doble interior de la tarjeta */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-1.5 rounded-lg border border-[#C99F45]/45"
+              />
+              <div className="relative h-20 w-14 shrink-0 overflow-hidden rounded-t-full rounded-b-md border border-[#C99F45] shadow-xs">
+                <Image
+                  src={heroSrc}
+                  alt=""
+                  fill
+                  sizes="60px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="relative z-10 min-w-0 flex-1">
+                <p className="font-mono text-[8.5px] uppercase tracking-[0.24em] text-[#5B451B]">
+                  Estás invitado
+                </p>
+                <p className="mt-0.5 truncate font-script text-2xl text-[#132216]">
+                  {tituloPrincipal}
+                </p>
+                <p className="mt-0.5 font-mono text-[8.5px] uppercase tracking-[0.16em] text-[#5F4E2B]">
+                  {fechaLegible}
+                </p>
+              </div>
             </motion.div>
 
-            {/* Cuerpo frontal verde esmeralda oscuro del sobre */}
+            {/* Cuerpo frontal del sobre con textura papel algodón/terciopelo y sombras de pliegue */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-2xl"
@@ -210,82 +256,141 @@ export function TianaEnvelopeCover({
                 className="h-full w-full"
               >
                 <defs>
+                  <filter
+                    id="velvetPaperGrain"
+                    x="0"
+                    y="0"
+                    width="100%"
+                    height="100%"
+                  >
+                    <feTurbulence
+                      type="fractalNoise"
+                      baseFrequency="0.85"
+                      numOctaves="3"
+                      stitchTiles="stitch"
+                      result="noise"
+                    />
+                    <feColorMatrix
+                      type="saturate"
+                      values="0"
+                      in="noise"
+                      result="mono"
+                    />
+                    <feComponentTransfer in="mono" result="faint">
+                      <feFuncA type="linear" slope="0.06" />
+                    </feComponentTransfer>
+                  </filter>
                   <linearGradient
-                    id="tianaNightEnvLeft"
+                    id="envLeftVelvet"
                     x1="0"
                     y1="0"
                     x2="1"
                     y2="1"
                   >
-                    <stop offset="0%" stopColor="#1D3422" />
-                    <stop offset="100%" stopColor="#0F1E13" />
+                    <stop offset="0%" stopColor="#233E28" />
+                    <stop offset="60%" stopColor="#162A1B" />
+                    <stop offset="100%" stopColor="#0D1A10" />
                   </linearGradient>
                   <linearGradient
-                    id="tianaNightEnvRight"
+                    id="envRightVelvet"
                     x1="1"
                     y1="0"
                     x2="0"
                     y2="1"
                   >
-                    <stop offset="0%" stopColor="#1A2E1F" />
-                    <stop offset="100%" stopColor="#0D1A11" />
+                    <stop offset="0%" stopColor="#1E3623" />
+                    <stop offset="60%" stopColor="#132517" />
+                    <stop offset="100%" stopColor="#0B160D" />
                   </linearGradient>
                   <linearGradient
-                    id="tianaNightEnvBottom"
+                    id="envBottomVelvet"
                     x1="0"
                     y1="0"
                     x2="0"
                     y2="1"
                   >
-                    <stop offset="0%" stopColor="#223C27" />
-                    <stop offset="100%" stopColor="#112116" />
+                    <stop offset="0%" stopColor="#27462D" />
+                    <stop offset="50%" stopColor="#182E1D" />
+                    <stop offset="100%" stopColor="#0E1D11" />
+                  </linearGradient>
+                  <linearGradient
+                    id="goldFoilBorder"
+                    x1="0"
+                    y1="0"
+                    x2="1"
+                    y2="1"
+                  >
+                    <stop offset="0%" stopColor="#FFF0BA" />
+                    <stop offset="50%" stopColor="#D4AA52" />
+                    <stop offset="100%" stopColor="#9C7321" />
                   </linearGradient>
                 </defs>
+
                 <polygon
-                  points="0,0 200,145 0,280"
-                  fill="url(#tianaNightEnvLeft)"
-                  stroke="#E5C277"
-                  strokeOpacity="0.55"
+                  points="0,0 200,146 0,280"
+                  fill="url(#envLeftVelvet)"
+                  stroke="url(#goldFoilBorder)"
+                  strokeOpacity="0.52"
                   strokeWidth="1.2"
                 />
                 <polygon
-                  points="400,0 200,145 400,280"
-                  fill="url(#tianaNightEnvRight)"
-                  stroke="#E5C277"
-                  strokeOpacity="0.55"
+                  points="400,0 200,146 400,280"
+                  fill="url(#envRightVelvet)"
+                  stroke="url(#goldFoilBorder)"
+                  strokeOpacity="0.52"
                   strokeWidth="1.2"
                 />
+                {/* Sombra interior proyectada por la solapa superior cerrada */}
                 <polygon
-                  points="0,280 200,132 400,280"
-                  fill="url(#tianaNightEnvBottom)"
-                  stroke="#E5C277"
+                  points="0,280 200,130 400,280"
+                  fill="url(#envBottomVelvet)"
+                  stroke="url(#goldFoilBorder)"
                   strokeOpacity="0.72"
                   strokeWidth="1.4"
                 />
+                {/* Textura sutil de papel fino */}
+                <rect
+                  width="400"
+                  height="280"
+                  filter="url(#velvetPaperGrain)"
+                  opacity="0.9"
+                />
+
+                {/* Cintas de satén verde esmeralda colgando bajo el sello */}
                 <path
-                  d="M188,162 L182,248 L194,236 L200,248 L200,162 Z"
-                  fill="#15261A"
+                  d="M190,158 L184,254 L195,241 L200,254 L200,158 Z"
+                  fill="#102114"
                   stroke="#E5C277"
+                  strokeOpacity="0.75"
                   strokeWidth="0.9"
                 />
                 <path
-                  d="M200,162 L200,248 L206,236 L218,248 L212,162 Z"
-                  fill="#1C3222"
+                  d="M200,158 L200,254 L205,241 L216,254 L210,158 Z"
+                  fill="#172D1C"
                   stroke="#E5C277"
+                  strokeOpacity="0.75"
                   strokeWidth="0.9"
                 />
               </svg>
+
+              {/* Reflejo especular 4D dinámico sobre el sobre */}
+              <div
+                className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                style={{
+                  background: `radial-gradient(circle at ${tilt.sheenX}% ${tilt.sheenY}%, rgba(250,240,202,0.16) 0%, transparent 55%)`,
+                }}
+              />
             </div>
 
-            {/* Solapa triangular 3D */}
+            {/* Solapa triangular 3D con bisel dorado y sombra de profundidad */}
             <motion.div
               animate={
                 isOpening
-                  ? { rotateX: prefersReducedMotion ? -20 : -168, zIndex: 5 }
+                  ? { rotateX: prefersReducedMotion ? -20 : -174, zIndex: 5 }
                   : { rotateX: 0, zIndex: 30 }
               }
               transition={{
-                duration: 0.78,
+                duration: 0.82,
                 delay: 0.14,
                 ease: [0.4, 0, 0.2, 1],
               }}
@@ -298,80 +403,100 @@ export function TianaEnvelopeCover({
               <svg
                 viewBox="0 0 400 174"
                 preserveAspectRatio="none"
-                className="h-full w-full drop-shadow-[0_12px_20px_rgba(0,0,0,0.65)]"
+                className="h-full w-full drop-shadow-[0_14px_22px_rgba(0,0,0,0.72)]"
               >
                 <defs>
                   <linearGradient
-                    id="tianaNightFlapGrad"
+                    id="flap4DVelvet"
                     x1="0"
                     y1="0"
-                    x2="0"
+                    x2="0.4"
                     y2="1"
                   >
-                    <stop offset="0%" stopColor="#27442D" />
-                    <stop offset="65%" stopColor="#1B3120" />
-                    <stop offset="100%" stopColor="#122216" />
+                    <stop offset="0%" stopColor="#2A4930" />
+                    <stop offset="60%" stopColor="#1B3220" />
+                    <stop offset="100%" stopColor="#122316" />
                   </linearGradient>
                 </defs>
                 <polygon
                   points="0,0 400,0 200,168"
-                  fill="url(#tianaNightFlapGrad)"
+                  fill="url(#flap4DVelvet)"
                   stroke="#E5C277"
-                  strokeOpacity="0.85"
-                  strokeWidth="1.5"
+                  strokeOpacity="0.88"
+                  strokeWidth="1.6"
                 />
-                <path
-                  d="M28,16 C82,20 120,44 152,78 M372,16 C318,20 280,44 248,78"
-                  stroke="#F3DC96"
-                  strokeOpacity="0.72"
-                  strokeWidth="1.4"
+                {/* Doble hilo dorado paralelo estilo alta papelería */}
+                <polygon
+                  points="14,7 386,7 200,159"
                   fill="none"
-                />
-                <path
-                  d="M200,86 C182,78 168,58 175,38 C186,42 195,56 200,86 Z M200,86 C218,78 232,58 225,38 C214,42 205,56 200,86 Z M200,88 C190,74 190,46 200,26 C210,46 210,74 200,88 Z"
-                  fill="#F3DC96"
-                  fillOpacity="0.76"
-                  stroke="#B8903D"
-                  strokeWidth="1"
-                />
-                <circle
-                  cx="200"
-                  cy="96"
-                  r="4"
-                  fill="#2E6434"
-                  stroke="#FAF0CA"
-                  strokeWidth="1"
+                  stroke="#F5DC9B"
+                  strokeOpacity="0.35"
+                  strokeWidth="0.7"
                 />
               </svg>
             </motion.div>
 
-            {/* Sello de lacre dorado antiguo */}
+            {/* Sello de lacre orgánico en relieve 3D con monograma */}
             <motion.div
               animate={
                 isOpening
-                  ? { scale: 0.4, opacity: 0 }
-                  : { scale: 1, opacity: 1 }
+                  ? { scale: 0.45, opacity: 0, y: -10 }
+                  : { scale: 1, opacity: 1, y: 0 }
               }
-              transition={{ duration: 0.35 }}
-              className="pointer-events-none absolute top-[55%] left-1/2 z-35 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-[#FFF0B8] bg-radial from-[#F0D17B] via-[#C69B3D] to-[#7D5D19] shadow-[0_12px_26px_rgba(0,0,0,0.75)] ring-4 ring-[#E5C277]/25 transition-transform duration-300 group-hover:scale-105"
+              transition={{ duration: 0.36 }}
+              className="pointer-events-none absolute top-[55%] left-1/2 z-35 flex h-[68px] w-[68px] -translate-x-1/2 -translate-y-1/2 items-center justify-center transition-transform duration-300 group-hover:scale-105"
             >
-              <span className="font-script text-3xl leading-none text-[#162417] drop-shadow-xs">
+              <svg
+                viewBox="0 0 80 80"
+                fill="none"
+                className="h-full w-full drop-shadow-[0_12px_20px_rgba(0,0,0,0.85)]"
+              >
+                <defs>
+                  <radialGradient id="waxGoldOuter" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stopColor="#FFF0B8" />
+                    <stop offset="45%" stopColor="#D6AD50" />
+                    <stop offset="85%" stopColor="#9A7220" />
+                    <stop offset="100%" stopColor="#6D4E10" />
+                  </radialGradient>
+                  <radialGradient id="waxGoldInner" cx="62%" cy="66%" r="68%">
+                    <stop offset="0%" stopColor="#E6C26D" />
+                    <stop offset="70%" stopColor="#B88E34" />
+                    <stop offset="100%" stopColor="#7C5A16" />
+                  </radialGradient>
+                </defs>
+                {/* Contorno artesanal orgánico de cera lacrada */}
+                <path
+                  d="M40,4 C49,4 58,7 64,13 C72,19 75,29 75,39 C76,49 71,60 63,66 C56,73 46,76 37,75 C26,75 16,70 11,62 C5,54 4,43 5,34 C6,24 12,14 20,9 C27,5 33,4 40,4 Z"
+                  fill="url(#waxGoldOuter)"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="25"
+                  fill="url(#waxGoldInner)"
+                  stroke="#FFF1BE"
+                  strokeOpacity="0.6"
+                  strokeWidth="1.2"
+                />
+              </svg>
+              <span className="absolute font-script text-3xl leading-none text-[#2B1F06] drop-shadow-[0_1px_0_rgba(255,244,198,0.65)]">
                 {initialLetter}
               </span>
             </motion.div>
 
+            {/* Ramilletes florales botánicos reales abrazando el sobre */}
             {!isOpening && (
               <>
-                <div className="pointer-events-none absolute -bottom-5 -left-4 z-35">
-                  <CrownedFrogPrince size={82} />
+                <div className="pointer-events-none absolute -bottom-7 -left-8 z-35 w-28 @[560px]:w-32">
+                  <TianaFloralCluster className="w-full" />
                 </div>
-                <div className="pointer-events-none absolute -right-4 -bottom-4 z-35">
-                  <BloomingLotusLily size={74} />
+                <div className="pointer-events-none absolute -top-6 -right-7 z-35 w-24 @[560px]:w-28">
+                  <TianaFloralCluster flipX className="w-full" />
                 </div>
               </>
             )}
           </div>
-        </button>
+        </motion.button>
       </div>
 
       {/* Botón dorado metálico inferior */}
@@ -383,7 +508,7 @@ export function TianaEnvelopeCover({
           className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#FFF0BE]/65 bg-gradient-to-r from-[#EDD187] via-[#D8B25D] to-[#C2963E] px-7 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0E1810] shadow-[0_12px_28px_-8px_rgba(229,194,119,0.5)] transition-all hover:brightness-105 disabled:opacity-70"
         >
           <Sparkles className="h-3.5 w-3.5 text-[#132115]" />
-          {isOpening ? "Abriendo invitación..." : "Toca el sobre para abrir"}
+          {isOpening ? "Abriendo invitación..." : "Toca la carta para abrir"}
         </button>
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E5C277]">
           {fechaLegible}
