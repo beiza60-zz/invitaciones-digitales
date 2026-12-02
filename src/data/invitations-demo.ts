@@ -1267,6 +1267,202 @@ export const DEMO_INVITATIONS_BY_SLUG: Record<string, InvitationContentData> = {
       permitirNotaCancion: false,
     },
   },
+
+  "princesa-tiana-bayou": {
+    slug: "princesa-tiana-bayou",
+    productoSlug: "princesa-tiana-bayou",
+    coleccionSlug: "pearl-dreams",
+    eventoSlug: "quinceaneros",
+    estiloNombre: "Princesa de cuento",
+    arquitectura: "tiana-bayou-princess",
+    seccionesVisibles: [
+      "portada",
+      "protagonista",
+      "musica",
+      "mensaje",
+      "familiares",
+      "calendario",
+      "cuenta_regresiva",
+      "ceremonia_recepcion",
+      "itinerario",
+      "vestimenta",
+      "galeria",
+      "sugerir_cancion",
+      "mesa_regalos",
+      "rsvp",
+      "compartir_fotos",
+      "agradecimiento",
+    ],
+    etiquetaSuperior: "Mis XV años",
+    tituloPrincipal: "Sofía Salvatierra",
+    subtituloProtagonista: "Encanto del Bayou · XV",
+    monograma: "S · XV",
+    citaDedicatoria:
+      "Los sueños se vuelven realidad cuando el corazón brilla con luz propia; hoy celebro mis quince años rodeada de magia y de quienes amo.",
+    anfitriones: {
+      etiqueta: "Con la bendición de mis padres",
+      nombres: ["Diego Salvatierra", "Lucía Montoya"],
+    },
+    padrinos: {
+      etiqueta: "Mis padrinos de honor",
+      nombres: ["Gabriel Montoya", "Elena Quiroga"],
+    },
+    fechaIso: "2027-11-25T18:00:00-04:00",
+    fechaLegible: "Jueves, 25 de Noviembre · 2027",
+    horaPrincipal: "18:00 hrs",
+    ceremonia: {
+      lugar: "Parroquia San Andrés",
+      direccion: "Av. Del Bosque Esmeralda 320",
+      hora: "18:00 hrs",
+      mapsUrl: "https://maps.google.com/?q=Cochabamba+Bolivia",
+      wazeUrl: "https://waze.com/ul?q=Cochabamba+Bolivia",
+    },
+    recepcion: {
+      lugar: "Quinta Magnolia del Bayou",
+      direccion: "Av. Los Sauces 1450",
+      hora: "19:30 hrs",
+      mapsUrl: "https://maps.google.com/?q=Cochabamba+Bolivia",
+      wazeUrl: "https://waze.com/ul?q=Cochabamba+Bolivia",
+    },
+    itinerario: [
+      {
+        hora: "18:00 hrs",
+        titulo: "Misa de Acción de Gracias",
+        lugar: "Parroquia San Andrés",
+        icono: "ceremonia",
+      },
+      {
+        hora: "19:30 hrs",
+        titulo: "Entrada Real",
+        lugar: "Quinta Magnolia del Bayou",
+        icono: "recepcion",
+      },
+      {
+        hora: "20:15 hrs",
+        titulo: "Sesión de Retratos",
+        lugar: "Estanque de los Nenúfares",
+        icono: "fotos",
+      },
+      {
+        hora: "21:00 hrs",
+        titulo: "Vals de Mis XV",
+        lugar: "Salón Dorado",
+        icono: "brindis",
+      },
+      {
+        hora: "21:45 hrs",
+        titulo: "Cena de Gala",
+        lugar: "Salón Dorado",
+        icono: "cena",
+      },
+      {
+        hora: "22:45 hrs",
+        titulo: "Baile Real y Luciérnagas",
+        lugar: "Pista Central",
+        icono: "fiesta",
+      },
+      {
+        hora: "02:30 hrs",
+        titulo: "Cierre de la Velada",
+        lugar: "Quinta Magnolia del Bayou",
+        icono: "cierre",
+      },
+    ],
+    ubicacion: {
+      recinto: "Quinta Magnolia del Bayou",
+      direccion: "Av. Los Sauces 1450",
+      ciudad: "Cochabamba, Bolivia (Demo)",
+      referencia: "Estacionamiento privado junto al jardín botánico",
+      mapsUrl: "https://maps.google.com/?q=Cochabamba+Bolivia",
+      wazeUrl: "https://waze.com/ul?q=Cochabamba+Bolivia",
+    },
+    vestimenta: {
+      etiqueta: "Formal de gala",
+      indicacion:
+        "Te invitamos a lucir traje formal o vestido largo elegante. Sugerimos tonos champán, dorado, beige, negro o verde oliva suave.",
+      restricciones:
+        "Reservamos el verde esmeralda principal y el marfil para la quinceañera.",
+      paletaSugerida: [
+        { nombre: "Oliva Musgo", hex: "#4D5E2F" },
+        { nombre: "Champán", hex: "#E6CF8E" },
+        { nombre: "Crema Loto", hex: "#F7F0D9" },
+        { nombre: "Dorado Antiguo", hex: "#B99443" },
+      ],
+    },
+    fotografias: {
+      portada: {
+        id: "tb-portada",
+        tipo: "image",
+        src: "/images/tiana/tiana-portrait.jpg",
+        alt: "Retrato de Sofía Salvatierra en vestido verde musgo y dorado",
+      },
+      secundaria: {
+        id: "tb-sec",
+        tipo: "image",
+        src: "/images/demo/stationery-detail.jpg",
+        alt: "Detalles dorados y flores de loto",
+      },
+      cierre: {
+        id: "tb-cierre",
+        tipo: "image",
+        src: "/images/tiana/tiana-portrait.jpg",
+        alt: "Sofía Salvatierra — Cierre Encanto del Bayou",
+      },
+      galeria: [
+        {
+          id: "tb-g1",
+          tipo: "image",
+          src: "/images/tiana/tiana-portrait.jpg",
+          alt: "Retrato en el invernadero encantado",
+        },
+        {
+          id: "tb-g2",
+          tipo: "image",
+          src: "/images/demo/xv-hero.jpg",
+          alt: "Brillo en terraza al atardecer",
+        },
+        {
+          id: "tb-g3",
+          tipo: "image",
+          src: "/images/demo/stationery-detail.jpg",
+          alt: "Detalles botánicos y luz cálida",
+        },
+        {
+          id: "tb-g4",
+          tipo: "image",
+          src: "/images/demo/celebration-gala.jpg",
+          alt: "Velas y brindis nocturno",
+        },
+      ],
+    },
+    audioOpcional: {
+      tituloPista: "Vals Encantado del Bayou",
+      interprete: "Arpa & Celesta · Audio editable",
+      portadaUrl: "/images/tiana/tiana-portrait.jpg",
+      audioUrl: "/audio/tiana-bayou-waltz-demo.wav",
+    },
+    mesaRegalos: {
+      habilitada: true,
+      mensajePrincipal:
+        "Tu presencia en esta noche mágica es mi mejor regalo; si deseas tener un detalle adicional conmigo, aquí tienes mi mesa de regalos.",
+      mensajeModal:
+        "Agradezco de corazón cada detalle y bendición para este nuevo capítulo.",
+      qrImagenUrl: "",
+      datosBancarios: undefined,
+    },
+    agradecimientoFinal: {
+      titulo:
+        "Cada estrella en el cielo del bayou guarda un deseo para compartirlo contigo",
+      mensaje: "¡No puedo esperar para celebrar esta noche inolvidable!",
+      firma: "Sofía Salvatierra",
+    },
+    rsvpConfig: {
+      fechaLimiteTexto:
+        "Por favor confirma tu asistencia antes del 5 de noviembre de 2027",
+      maxPasesEjemplo: 4,
+      permitirNotaCancion: false,
+    },
+  },
 };
 
 export function getDemoInvitationBySlug(

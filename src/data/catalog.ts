@@ -393,4 +393,47 @@ export const OFFICIAL_CATALOG: CatalogProduct[] = [
     rutaDemo: "/vista-previa/butterfly-dreams",
     rutaInvitacionEjemplo: "/invitacion/butterfly-dreams",
   },
+  {
+    id: "prod-tiana-bayou",
+    slug: "princesa-tiana-bayou",
+    nombre: "Encanto del Bayou · Tiana",
+    eventoSlug: "quinceaneros",
+    eventoNombre: "XV años",
+    estiloSlug: "princesa-de-cuento",
+    estilo: "Princesa de cuento",
+    coleccionSlug: "pearl-dreams",
+    coleccionNombre: "Pearl Dreams",
+    arquitectura: "tiana-bayou-princess",
+    descripcionCorta:
+      "Inspirada en La Princesa y el Sapo: sobre oliva dorado con sello real y sapito sobre flor de loto, luciérnagas en vuelo, marco ovalado real, reproductor musical automático, carrusel polaroid y registros aislados.",
+    caracteristicas: [
+      "Sobre real verde oliva con sapito coronado y luciérnagas al abrir",
+      "Música automática al tocar la carta + reproductor interactivo",
+      "Marco dorado real con tiara, programa de actos y carrusel Polaroid",
+      "Playlist sugerida, QR regalos oculto, RSVP y álbum para invitados",
+    ],
+    paleta: ["#09100B", "#162A1B", "#E5C277", "#FBE8DA"],
+    portada: {
+      id: "tb-cover",
+      tipo: "image",
+      src: "/images/tiana/tiana-portrait.jpg",
+      alt: "Encanto del Bayou · Tiana — Invitación XV años Princesa de cuento",
+    },
+    galeriaAdicional: [
+      {
+        id: "tb-gal-1",
+        tipo: "image",
+        src: "/images/tiana/bayou-backdrop.jpg",
+        alt: "Fondo acuarela del bayou encantado con luciérnagas",
+      },
+    ],
+    precioConfigurable: {
+      etiqueta: "Precio configurable según paquete",
+      rango: "atelier",
+      esProvisional: true,
+    },
+    estadoPublicacion: "publicada",
+    rutaDemo: "/vista-previa/princesa-tiana-bayou",
+    rutaInvitacionEjemplo: "/invitacion/princesa-tiana-bayou",
+  },
 ];

@@ -9,7 +9,8 @@ type CalendarVariant =
   | "editorial"
   | "cobalt"
   | "starlight"
-  | "butterfly";
+  | "butterfly"
+  | "tiana";
 
 interface InvitationCalendarCardProps {
   fechaIso: string;
@@ -90,12 +91,25 @@ export function InvitationCalendarCard({
       header: "text-[#6B4E7B]",
       highlight: "rounded-full bg-[#68377B] text-white font-semibold shadow-sm",
     },
+    tiana: {
+      card: "rounded-[1.75rem] border border-[#E5C277]/45 bg-[#0D1810]/78 text-[#F5EFE2] shadow-[0_20px_48px_-18px_rgba(0,0,0,0.82)] backdrop-blur-md",
+      header: "text-[#E5C277]",
+      highlight:
+        "rounded-full bg-[#E5C277] text-[#0D1810] font-semibold shadow-sm",
+    },
   }[variant];
 
   return (
     <div className={cn("mx-auto w-full max-w-xs p-5 text-center", theme.card)}>
-      <p className={cn("text-[10px] font-medium uppercase tracking-[0.26em]", theme.header)}>
-        {variant === "butterfly" ? "El Gran Día" : "Reserva la Fecha"}
+      <p
+        className={cn(
+          "text-[10px] font-medium uppercase tracking-[0.26em]",
+          theme.header,
+        )}
+      >
+        {variant === "butterfly" || variant === "tiana"
+          ? "El Gran Día"
+          : "Reserva la Fecha"}
       </p>
       <p className="mt-1 font-script text-3xl capitalize">
         {monthName} {year}
@@ -111,7 +125,10 @@ export function InvitationCalendarCard({
 
       <div className="mt-1 grid grid-cols-7 gap-1 text-xs">
         {cells.map((day, idx) => (
-          <div key={`${day ?? "empty"}-${idx}`} className="flex h-7 items-center justify-center">
+          <div
+            key={`${day ?? "empty"}-${idx}`}
+            className="flex h-7 items-center justify-center"
+          >
             {day !== null && (
               <span
                 className={cn(

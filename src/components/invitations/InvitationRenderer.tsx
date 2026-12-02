@@ -7,6 +7,7 @@ import { EditorialMuseExperience } from "./architectures/EditorialMuseExperience
 import { PearlDreamsExperience } from "./architectures/PearlDreamsExperience";
 import { RomanticAtelierExperience } from "./architectures/RomanticAtelierExperience";
 import { RoyalGlamourExperience } from "./architectures/RoyalGlamourExperience";
+import { TianaBayouExperience } from "./architectures/TianaBayouExperience";
 
 interface InvitationRendererProps {
   data: InvitationContentData;
@@ -21,6 +22,9 @@ export function InvitationRenderer({ data }: InvitationRendererProps) {
   const renderExperience = () => {
     if (data.arquitectura === "butterfly-dreams-editorial") {
       return <ButterflyDreamsExperience data={data} />;
+    }
+    if (data.arquitectura === "tiana-bayou-princess") {
+      return <TianaBayouExperience data={data} />;
     }
 
     switch (data.coleccionSlug) {

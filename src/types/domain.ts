@@ -38,7 +38,8 @@ export type InvitationLayoutArchitecture =
   | "asymmetric-lookbook"
   | "iridescent-glass-veil"
   | "celestial-halo-frames"
-  | "butterfly-dreams-editorial";
+  | "butterfly-dreams-editorial"
+  | "tiana-bayou-princess";
 
 /** Configurable sections that can be shown, hidden, and ordered per invitation. */
 export type InvitationSectionKey =

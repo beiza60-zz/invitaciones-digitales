@@ -20,7 +20,104 @@ import { uploadMediaFile } from "@/lib/media/client-upload";
 import { resolveMediaUrl, type MediaAsset } from "@/lib/media/cloudinary";
 import type { InvitationContentData } from "@/types/domain";
 import { cn } from "@/lib/utils";
+import { TianaGoldCrest } from "../tiana/TianaArt";
 import { GoldIconCrest } from "./ButterflyLuxuryDecor";
+
+export type InvitationSectionTheme = "butterfly" | "tiana";
+
+const SECTION_THEMES: Record<
+  InvitationSectionTheme,
+  {
+    heading: string;
+    eyebrow: string;
+    muted: string;
+    card: string;
+    subtleBox: string;
+    input: string;
+    label: string;
+    primaryBtn: string;
+    secondaryBtn: string;
+    toggleInactive: string;
+    dotActive: string;
+    dotInactive: string;
+    arrowBtn: string;
+    frameOuter: string;
+    frameInner: string;
+    thumbCard: string;
+    expandBtn: string;
+    lightboxBg: string;
+    modalBg: string;
+    error: string;
+    successBox: string;
+  }
+> = {
+  butterfly: {
+    heading: "text-[#4A2559]",
+    eyebrow: "text-[#7D5E8B]",
+    muted: "text-[#6B5378]",
+    card: "border-white/85 bg-white/62 text-[#4A2559] shadow-[0_18px_40px_-20px_rgba(92,50,112,0.24)]",
+    subtleBox: "border-[#C59B5F]/40 bg-white/85 text-[#4A2559]",
+    input: "border-[#D8CFE4] bg-white/85 text-[#2D1E36] focus:border-[#68377B]",
+    label: "text-[#6B5378]",
+    primaryBtn: "bg-[#68377B] text-white hover:bg-[#532965]",
+    secondaryBtn: "border-[#C59B5F] bg-white/85 text-[#4A2559] hover:bg-white",
+    toggleInactive: "border-[#C59B5F]/55 bg-white/80 text-[#5D4E66]",
+    dotActive: "bg-[#68377B]",
+    dotInactive: "bg-[#C8BDD4]",
+    arrowBtn: "border-[#C59B5F]/55 bg-white/75 text-[#5C3170] hover:bg-white",
+    frameOuter:
+      "rounded-[1.75rem] border-[1.5px] border-[#C59B5F]/65 bg-white/80 p-1.5 shadow-[0_22px_50px_-24px_rgba(92,50,112,0.42)]",
+    frameInner: "rounded-[1.35rem]",
+    thumbCard: "border-[#C59B5F]/35 bg-white/70",
+    expandBtn: "bg-[#3B144E]/75 text-white",
+    lightboxBg: "bg-[#180F1E]/90",
+    modalBg: "border-[#D8CFE4] bg-[#FDFBFA] text-[#2D1E36]",
+    error: "text-[#8C2D49]",
+    successBox: "border-[#D8CFE4] bg-white/80 text-[#4A2559]",
+  },
+  tiana: {
+    heading: "text-[#F5DC9B]",
+    eyebrow: "text-[#E5C277]",
+    muted: "text-[#DCD3BC]",
+    card: "border-[#E5C277]/42 bg-[#0D1810]/78 text-[#F5EFE2] shadow-[0_20px_48px_-18px_rgba(0,0,0,0.82)]",
+    subtleBox: "border-[#E5C277]/45 bg-[#09110B]/88 text-[#F5EFE2]",
+    input:
+      "border-[#E5C277]/42 bg-[#0A130C]/85 text-[#F5EFE2] placeholder:text-[#A9A38A] focus:border-[#F5DC9B]",
+    label: "text-[#E5C277]",
+    primaryBtn:
+      "bg-gradient-to-r from-[#EDD187] via-[#D8B25D] to-[#C2963E] text-[#0E1810] font-semibold hover:brightness-105",
+    secondaryBtn:
+      "border-[#E5C277]/65 bg-[#132217]/80 text-[#F5DC9B] hover:bg-[#1B3120]",
+    toggleInactive: "border-[#E5C277]/40 bg-[#0D1810]/80 text-[#DCD3BC]",
+    dotActive: "bg-[#E5C277]",
+    dotInactive: "bg-[#324937]",
+    arrowBtn:
+      "border-[#E5C277]/55 bg-[#0D1810]/85 text-[#F5DC9B] hover:bg-[#16271A]",
+    frameOuter:
+      "rounded-[1.6rem] border-2 border-[#E5C277]/75 bg-[#0D1810]/85 p-1.5 shadow-[0_24px_55px_-20px_rgba(0,0,0,0.88)]",
+    frameInner: "rounded-[1.25rem]",
+    thumbCard: "border-[#E5C277]/55 bg-[#0D1810]/85",
+    expandBtn: "bg-[#09100B]/85 text-[#F5DC9B]",
+    lightboxBg: "bg-[#060A07]/94",
+    modalBg: "border-[#E5C277]/55 bg-[#0D1810] text-[#F5EFE2]",
+    error: "text-[#F7B6A8]",
+    successBox: "border-[#E5C277]/45 bg-[#09110B]/88 text-[#F5EFE2]",
+  },
+};
+
+function SectionCrest({
+  theme,
+  children,
+}: {
+  theme: InvitationSectionTheme;
+  children: React.ReactNode;
+}) {
+  return theme === "tiana" ? (
+    <TianaGoldCrest>{children}</TianaGoldCrest>
+  ) : (
+    <GoldIconCrest>{children}</GoldIconCrest>
+  );
+}
 
 /* -------------------------------------------------------------------------- */
 /* SECCIÓN 10 — CARRUSEL FOTOGRÁFICO CONTINUO SIEMPRE EN MOVIMIENTO Y LIGHTBOX */
@@ -28,14 +125,17 @@ import { GoldIconCrest } from "./ButterflyLuxuryDecor";
 export function ButterflyPhotoCarousel({
   images,
   protagonista,
+  theme = "butterfly",
 }: {
   images: MediaAsset[];
   protagonista: string;
+  theme?: InvitationSectionTheme;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxAsset, setLightboxAsset] = useState<MediaAsset | null>(null);
   const [interactionTick, setInteractionTick] = useState(0);
   const prefersReducedMotion = useReducedMotion();
+  const s = SECTION_THEMES[theme];
 
   const total = images.length;
 
@@ -71,7 +171,10 @@ export function ButterflyPhotoCarousel({
             type="button"
             onClick={() => goTo(prevIdx)}
             aria-label={`Ver fotografía anterior: ${prevImg.alt || protagonista}`}
-            className="relative hidden aspect-[3/4] w-[20%] shrink-0 overflow-hidden rounded-2xl border border-[#C59B5F]/35 bg-white/70 opacity-60 transition-all duration-500 hover:opacity-85 @[420px]:block"
+            className={cn(
+              "relative hidden aspect-[3/4] w-[20%] shrink-0 overflow-hidden rounded-2xl border opacity-65 transition-all duration-500 hover:opacity-90 @[420px]:block",
+              s.thumbCard,
+            )}
           >
             <Image
               src={resolveMediaUrl(prevImg, { width: 500 })}
@@ -85,8 +188,18 @@ export function ButterflyPhotoCarousel({
 
         {/* Fotografía central activa con transición suave continua */}
         <div className="w-[82%] max-w-[330px] shrink-0 @[420px]:w-[54%]">
-          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[1.75rem] border-[1.5px] border-[#C59B5F]/65 bg-white/80 p-1.5 shadow-[0_22px_50px_-24px_rgba(92,50,112,0.42)] backdrop-blur-xs">
-            <div className="relative h-full w-full overflow-hidden rounded-[1.35rem]">
+          <div
+            className={cn(
+              "relative aspect-[3/4] w-full overflow-hidden backdrop-blur-xs",
+              s.frameOuter,
+            )}
+          >
+            <div
+              className={cn(
+                "relative h-full w-full overflow-hidden",
+                s.frameInner,
+              )}
+            >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.button
                   key={`${currentImg.id}-${activeIndex}`}
@@ -117,7 +230,12 @@ export function ButterflyPhotoCarousel({
                     sizes="(max-width: 640px) 82vw, 340px"
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
-                  <span className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#3B144E]/75 text-white shadow-sm backdrop-blur-sm">
+                  <span
+                    className={cn(
+                      "absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full shadow-sm backdrop-blur-sm",
+                      s.expandBtn,
+                    )}
+                  >
                     <Expand className="h-4 w-4" />
                   </span>
                 </motion.button>
@@ -125,7 +243,12 @@ export function ButterflyPhotoCarousel({
             </div>
           </div>
           {currentImg.alt && (
-            <p className="mt-2.5 truncate px-2 text-center font-serif text-xs italic text-[#5E416D]">
+            <p
+              className={cn(
+                "mt-2.5 truncate px-2 text-center font-serif text-xs italic",
+                s.muted,
+              )}
+            >
               {currentImg.alt}
             </p>
           )}
@@ -136,7 +259,10 @@ export function ButterflyPhotoCarousel({
             type="button"
             onClick={() => goTo(nextIdx)}
             aria-label={`Ver fotografía siguiente: ${nextImg.alt || protagonista}`}
-            className="relative hidden aspect-[3/4] w-[20%] shrink-0 overflow-hidden rounded-2xl border border-[#C59B5F]/35 bg-white/70 opacity-60 transition-all duration-500 hover:opacity-85 @[420px]:block"
+            className={cn(
+              "relative hidden aspect-[3/4] w-[20%] shrink-0 overflow-hidden rounded-2xl border opacity-65 transition-all duration-500 hover:opacity-90 @[420px]:block",
+              s.thumbCard,
+            )}
           >
             <Image
               src={resolveMediaUrl(nextImg, { width: 500 })}
@@ -155,7 +281,10 @@ export function ButterflyPhotoCarousel({
           type="button"
           aria-label="Fotografía anterior"
           onClick={() => goTo(activeIndex - 1)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C59B5F]/55 bg-white/75 text-[#5C3170] shadow-xs backdrop-blur-sm transition-colors hover:bg-white"
+          className={cn(
+            "flex h-10 w-10 items-center justify-center rounded-full border shadow-xs backdrop-blur-sm transition-colors",
+            s.arrowBtn,
+          )}
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
@@ -169,7 +298,9 @@ export function ButterflyPhotoCarousel({
               onClick={() => goTo(idx)}
               className={cn(
                 "h-2 rounded-full transition-all duration-300",
-                idx === activeIndex ? "w-6 bg-[#68377B]" : "w-2 bg-[#C8BDD4]",
+                idx === activeIndex
+                  ? cn("w-6", s.dotActive)
+                  : cn("w-2", s.dotInactive),
               )}
             />
           ))}
@@ -179,20 +310,31 @@ export function ButterflyPhotoCarousel({
           type="button"
           aria-label="Fotografía siguiente"
           onClick={() => goTo(activeIndex + 1)}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C59B5F]/55 bg-white/75 text-[#5C3170] shadow-xs backdrop-blur-sm transition-colors hover:bg-white"
+          className={cn(
+            "flex h-10 w-10 items-center justify-center rounded-full border shadow-xs backdrop-blur-sm transition-colors",
+            s.arrowBtn,
+          )}
         >
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>
 
-      <p className="text-center font-mono text-[10px] uppercase tracking-[0.2em] text-[#7D5E8B]">
+      <p
+        className={cn(
+          "text-center font-mono text-[10px] uppercase tracking-[0.2em]",
+          s.eyebrow,
+        )}
+      >
         Fotografía {activeIndex + 1} de {total} · Cambio automático
       </p>
 
       {/* Lightbox ampliado */}
       {lightboxAsset && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#180F1E]/90 p-4 backdrop-blur-sm"
+          className={cn(
+            "fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm",
+            s.lightboxBg,
+          )}
           onClick={() => setLightboxAsset(null)}
         >
           <div
@@ -233,9 +375,12 @@ export function ButterflyPhotoCarousel({
 /* -------------------------------------------------------------------------- */
 export function SongSuggestionSection({
   invitationSlug,
+  theme = "butterfly",
 }: {
   invitationSlug: string;
+  theme?: InvitationSectionTheme;
 }) {
+  const s = SECTION_THEMES[theme];
   const [guestName, setGuestName] = useState("");
   const [songTitle, setSongTitle] = useState("");
   const [artist, setArtist] = useState("");
@@ -291,18 +436,27 @@ export function SongSuggestionSection({
 
   return (
     <div className="mx-auto max-w-lg text-center">
-      <GoldIconCrest>
+      <SectionCrest theme={theme}>
         <Music className="h-5 w-5" />
-      </GoldIconCrest>
-      <h3 className="mt-3 font-script text-4xl text-[#4A2559] @[560px]:text-5xl">
+      </SectionCrest>
+      <h3
+        className={cn("mt-3 font-script text-4xl @[560px]:text-5xl", s.heading)}
+      >
         Música para la fiesta
       </h3>
 
-      <div className="mt-4 rounded-[1.75rem] border border-white/85 bg-white/62 p-5 text-left shadow-[0_18px_40px_-20px_rgba(92,50,112,0.24)] backdrop-blur-md sm:p-7">
-        <p className="text-center font-serif text-lg text-[#4A2559]">
+      <div
+        className={cn(
+          "mt-4 rounded-[1.75rem] border p-5 text-left backdrop-blur-md sm:p-7",
+          s.card,
+        )}
+      >
+        <p className={cn("text-center font-serif text-lg", s.heading)}>
           ¿Qué canción no puede faltar en mi fiesta?
         </p>
-        <p className="mt-1.5 text-center text-xs leading-relaxed text-[#6B5378]">
+        <p
+          className={cn("mt-1.5 text-center text-xs leading-relaxed", s.muted)}
+        >
           Solo escribe el nombre de la música para agregarla a mi lista. El
           artista es opcional.
         </p>
@@ -310,10 +464,13 @@ export function SongSuggestionSection({
         {submittedKey && (
           <div
             role="status"
-            className="mt-4 rounded-2xl border border-[#C59B5F]/40 bg-white/85 p-3.5 text-center text-xs text-[#4A2559]"
+            className={cn(
+              "mt-4 rounded-2xl border p-3.5 text-center text-xs",
+              s.subtleBox,
+            )}
           >
             <p className="font-semibold">Sugerencia recibida: {submittedKey}</p>
-            <p className="mt-1 text-[#6B5378]">
+            <p className={cn("mt-1", s.muted)}>
               Guardada en la lista exclusiva de esta invitación (
               {invitationSlug}).
             </p>
@@ -324,7 +481,10 @@ export function SongSuggestionSection({
           <div>
             <label
               htmlFor="song-title"
-              className="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#6B5378]"
+              className={cn(
+                "block text-[10px] font-medium uppercase tracking-[0.2em]",
+                s.label,
+              )}
             >
               Nombre de la música *
             </label>
@@ -335,7 +495,10 @@ export function SongSuggestionSection({
               value={songTitle}
               onChange={(e) => setSongTitle(e.target.value)}
               placeholder="Ej. Dancing Queen"
-              className="mt-1 min-h-[42px] w-full rounded-xl border border-[#D8CFE4] bg-white/85 px-4 py-2 text-sm text-[#2D1E36] focus:border-[#68377B] focus:outline-none"
+              className={cn(
+                "mt-1 min-h-[42px] w-full rounded-xl border px-4 py-2 text-sm focus:outline-none",
+                s.input,
+              )}
             />
           </div>
 
@@ -343,7 +506,10 @@ export function SongSuggestionSection({
             <div>
               <label
                 htmlFor="song-artist"
-                className="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#6B5378]"
+                className={cn(
+                  "block text-[10px] font-medium uppercase tracking-[0.2em]",
+                  s.label,
+                )}
               >
                 Artista o intérprete (opcional)
               </label>
@@ -353,13 +519,19 @@ export function SongSuggestionSection({
                 value={artist}
                 onChange={(e) => setArtist(e.target.value)}
                 placeholder="Opcional"
-                className="mt-1 min-h-[42px] w-full rounded-xl border border-[#D8CFE4] bg-white/85 px-4 py-2 text-sm text-[#2D1E36] focus:border-[#68377B] focus:outline-none"
+                className={cn(
+                  "mt-1 min-h-[42px] w-full rounded-xl border px-4 py-2 text-sm focus:outline-none",
+                  s.input,
+                )}
               />
             </div>
             <div>
               <label
                 htmlFor="song-guest-name"
-                className="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#6B5378]"
+                className={cn(
+                  "block text-[10px] font-medium uppercase tracking-[0.2em]",
+                  s.label,
+                )}
               >
                 Tu nombre (opcional)
               </label>
@@ -369,19 +541,25 @@ export function SongSuggestionSection({
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
                 placeholder="Opcional"
-                className="mt-1 min-h-[42px] w-full rounded-xl border border-[#D8CFE4] bg-white/85 px-4 py-2 text-sm text-[#2D1E36] focus:border-[#68377B] focus:outline-none"
+                className={cn(
+                  "mt-1 min-h-[42px] w-full rounded-xl border px-4 py-2 text-sm focus:outline-none",
+                  s.input,
+                )}
               />
             </div>
           </div>
 
           {error && (
-            <p className="text-xs font-medium text-[#8C2D49]">{error}</p>
+            <p className={cn("text-xs font-medium", s.error)}>{error}</p>
           )}
 
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#68377B] px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white shadow-sm transition-colors hover:bg-[#532965] disabled:opacity-70"
+            className={cn(
+              "inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] shadow-sm transition-colors disabled:opacity-70",
+              s.primaryBtn,
+            )}
           >
             {saving ? "Enviando..." : "Enviar canción"}
             <ChevronRight className="h-4 w-4" />
@@ -397,11 +575,14 @@ export function SongSuggestionSection({
 /* -------------------------------------------------------------------------- */
 export function GiftRegistrySection({
   mesaRegalos,
+  theme = "butterfly",
 }: {
   mesaRegalos: NonNullable<InvitationContentData["mesaRegalos"]>;
+  theme?: InvitationSectionTheme;
 }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [qrZoomed, setQrZoomed] = useState(false);
+  const s = SECTION_THEMES[theme];
 
   const hasQr = Boolean(
     mesaRegalos.qrImagenUrl && mesaRegalos.qrImagenUrl.trim().length > 0,
@@ -411,26 +592,49 @@ export function GiftRegistrySection({
   return (
     <>
       <div className="mx-auto max-w-lg text-center">
-        <GoldIconCrest>
+        <SectionCrest theme={theme}>
           <Gift className="h-5 w-5" />
-        </GoldIconCrest>
+        </SectionCrest>
 
-        <h3 className="mt-3 font-script text-4xl text-[#4A2559] @[560px]:text-5xl">
+        <h3
+          className={cn(
+            "mt-3 font-script text-4xl @[560px]:text-5xl",
+            s.heading,
+          )}
+        >
           Mesa de Regalos
         </h3>
 
-        <p className="mx-auto mt-2.5 max-w-md font-serif text-sm italic leading-relaxed text-[#5E416D]">
+        <p
+          className={cn(
+            "mx-auto mt-2.5 max-w-md font-serif text-sm italic leading-relaxed",
+            s.muted,
+          )}
+        >
           {mesaRegalos.mensajePrincipal}
         </p>
 
-        <div className="mt-5 rounded-[1.75rem] border border-white/85 bg-white/62 p-6 shadow-[0_18px_40px_-20px_rgba(92,50,112,0.24)] backdrop-blur-md">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#6B4E7B]">
+        <div
+          className={cn(
+            "mt-5 rounded-[1.75rem] border p-6 backdrop-blur-md",
+            s.card,
+          )}
+        >
+          <p
+            className={cn(
+              "text-[11px] font-medium uppercase tracking-[0.22em]",
+              s.eyebrow,
+            )}
+          >
             Detalle digital opcional
           </p>
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="mt-4 inline-flex min-h-[46px] w-full max-w-xs items-center justify-center gap-2 rounded-full bg-[#68377B] px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white shadow-[0_10px_24px_-8px_rgba(104,55,123,0.6)] transition-colors hover:bg-[#532965]"
+            className={cn(
+              "mt-4 inline-flex min-h-[46px] w-full max-w-xs items-center justify-center gap-2 rounded-full px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] shadow-md transition-colors",
+              s.primaryBtn,
+            )}
           >
             VER MESA DE REGALOS
             <ChevronRight className="h-4 w-4" />
@@ -444,7 +648,10 @@ export function GiftRegistrySection({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#180F1E]/80 p-4 backdrop-blur-sm"
+            className={cn(
+              "fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm",
+              s.lightboxBg,
+            )}
             onClick={() => {
               setModalOpen(false);
               setQrZoomed(false);
@@ -455,7 +662,10 @@ export function GiftRegistrySection({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md rounded-3xl border border-[#D8CFE4] bg-[#FDFBFA] p-6 text-center text-[#2D1E36] sm:p-8"
+              className={cn(
+                "relative w-full max-w-md rounded-3xl border p-6 text-center sm:p-8",
+                s.modalBg,
+              )}
             >
               <button
                 type="button"
@@ -464,18 +674,26 @@ export function GiftRegistrySection({
                   setModalOpen(false);
                   setQrZoomed(false);
                 }}
-                className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#D8CFE4] text-[#4A2559] hover:bg-[#EFEAF6]"
+                className={cn(
+                  "absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border",
+                  s.arrowBtn,
+                )}
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-[#8C5E7B]">
+              <p
+                className={cn(
+                  "text-[10px] font-medium uppercase tracking-[0.26em]",
+                  s.eyebrow,
+                )}
+              >
                 MESA DE REGALOS
               </p>
-              <h3 className="mt-2 font-serif text-3xl text-[#4A2559]">
+              <h3 className={cn("mt-2 font-serif text-3xl", s.heading)}>
                 Un detalle especial
               </h3>
-              <p className="mt-2 text-sm text-[#5D4E66]">
+              <p className={cn("mt-2 text-sm", s.muted)}>
                 {mesaRegalos.mensajeModal}
               </p>
 
@@ -484,7 +702,7 @@ export function GiftRegistrySection({
                   <button
                     type="button"
                     onClick={() => setQrZoomed((prev) => !prev)}
-                    className="group relative mx-auto block overflow-hidden rounded-2xl border border-[#D8CFE4] bg-white p-3"
+                    className="group relative mx-auto block overflow-hidden rounded-2xl border border-[#D8CFE4] bg-white p-3 text-[#2D1E36]"
                   >
                     <div
                       className={cn(
@@ -500,18 +718,23 @@ export function GiftRegistrySection({
                         className="object-contain"
                       />
                     </div>
-                    <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-[#4A2559]">
+                    <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-[#2D1E36]">
                       <ZoomIn className="h-3.5 w-3.5" />
                       {qrZoomed ? "Reducir QR" : "Ampliar QR para escanear"}
                     </span>
                   </button>
                 </div>
               ) : (
-                <div className="mt-5 rounded-2xl border border-[#D8CFE4] bg-[#F3EEF8]/70 p-4 text-xs text-[#5D4E66]">
-                  <p className="font-semibold text-[#4A2559]">
+                <div
+                  className={cn(
+                    "mt-5 rounded-2xl border p-4 text-xs",
+                    s.subtleBox,
+                  )}
+                >
+                  <p className="font-semibold">
                     Código QR configurable pendiente
                   </p>
-                  <p className="mt-1">
+                  <p className="mt-1 opacity-85">
                     Esta opción está preparada para mostrar la imagen real del
                     QR de la quinceañera cuando se cargue en los datos del
                     evento.
@@ -520,7 +743,12 @@ export function GiftRegistrySection({
               )}
 
               {hasBank && mesaRegalos.datosBancarios && (
-                <div className="mt-4 rounded-2xl border border-[#D8CFE4] bg-white p-4 text-left text-xs text-[#4A2559]">
+                <div
+                  className={cn(
+                    "mt-4 rounded-2xl border p-4 text-left text-xs",
+                    s.subtleBox,
+                  )}
+                >
                   <p>
                     <strong>Entidad:</strong> {mesaRegalos.datosBancarios.banco}
                   </p>
@@ -555,11 +783,14 @@ export function ButterflyRsvpSection({
   rsvpConfig,
   protagonista,
   invitationSlug,
+  theme = "butterfly",
 }: {
   rsvpConfig: InvitationContentData["rsvpConfig"];
   protagonista: string;
   invitationSlug: string;
+  theme?: InvitationSectionTheme;
 }) {
+  const s = SECTION_THEMES[theme];
   const [name, setName] = useState("");
   const [attending, setAttending] = useState<"si" | "no">("si");
   const [companions, setCompanions] = useState("1");
@@ -602,30 +833,55 @@ export function ButterflyRsvpSection({
   };
 
   return (
-    <div className="mx-auto max-w-lg rounded-[1.75rem] border border-white/85 bg-white/62 p-5 shadow-[0_18px_40px_-20px_rgba(92,50,112,0.24)] backdrop-blur-md sm:p-7">
+    <div
+      className={cn(
+        "mx-auto max-w-lg rounded-[1.75rem] border p-5 backdrop-blur-md sm:p-7",
+        s.card,
+      )}
+    >
       <div className="text-center">
-        <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-[#7D5E8B]">
+        <p
+          className={cn(
+            "text-[10px] font-medium uppercase tracking-[0.26em]",
+            s.eyebrow,
+          )}
+        >
           Confirmación de asistencia
         </p>
-        <h3 className="mt-2 font-script text-4xl text-[#4A2559] @[560px]:text-5xl">
+        <h3
+          className={cn(
+            "mt-2 font-script text-4xl @[560px]:text-5xl",
+            s.heading,
+          )}
+        >
           ¿Me acompañarás?
         </h3>
-        <p className="mt-1.5 text-xs text-[#6B5378]">
+        <p className={cn("mt-1.5 text-xs", s.muted)}>
           {rsvpConfig.fechaLimiteTexto}
         </p>
       </div>
 
       {submitted ? (
-        <div className="mt-6 rounded-2xl border border-[#D8CFE4] bg-white/80 p-6 text-center text-[#4A2559]">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#68377B] text-white">
+        <div
+          className={cn(
+            "mt-6 rounded-2xl border p-6 text-center",
+            s.successBox,
+          )}
+        >
+          <div
+            className={cn(
+              "mx-auto flex h-12 w-12 items-center justify-center rounded-full",
+              s.primaryBtn,
+            )}
+          >
             <Check className="h-5 w-5" />
           </div>
-          <h4 className="mt-4 font-serif text-2xl">
+          <h4 className={cn("mt-4 font-serif text-2xl", s.heading)}>
             {attending === "si"
               ? "¡Gracias por confirmar!"
               : "Agradecemos tu respuesta"}
           </h4>
-          <p className="mt-2 text-sm text-[#5D4E66]">
+          <p className={cn("mt-2 text-sm", s.muted)}>
             {attending === "si"
               ? `${name}, registramos en esta sesión tu asistencia para ${companions} ${
                   companions === "1" ? "persona" : "personas"
@@ -635,7 +891,10 @@ export function ButterflyRsvpSection({
           <button
             type="button"
             onClick={() => setSubmitted(false)}
-            className="mt-4 min-h-[40px] text-xs uppercase tracking-[0.18em] text-[#68377B] underline underline-offset-4"
+            className={cn(
+              "mt-4 min-h-[40px] text-xs uppercase tracking-[0.18em] underline underline-offset-4",
+              s.eyebrow,
+            )}
           >
             Editar respuesta
           </button>
@@ -645,7 +904,10 @@ export function ButterflyRsvpSection({
           <div>
             <label
               htmlFor="bd-rsvp-name"
-              className="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#6B5378]"
+              className={cn(
+                "block text-[10px] font-medium uppercase tracking-[0.2em]",
+                s.label,
+              )}
             >
               Nombre del invitado
             </label>
@@ -656,7 +918,10 @@ export function ButterflyRsvpSection({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ej. Andrea Guzmán y familia"
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#D8CFE4] bg-white/85 px-4 py-2.5 text-sm text-[#2D1E36] focus:border-[#68377B] focus:outline-none"
+              className={cn(
+                "mt-1.5 min-h-[44px] w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none",
+                s.input,
+              )}
             />
           </div>
 
@@ -667,8 +932,8 @@ export function ButterflyRsvpSection({
               className={cn(
                 "min-h-[44px] rounded-full border px-3 py-2.5 text-xs font-medium uppercase tracking-[0.12em] transition-colors",
                 attending === "si"
-                  ? "border-[#68377B] bg-[#68377B] text-white"
-                  : "border-[#C59B5F]/55 bg-white/80 text-[#5D4E66]",
+                  ? cn("border-transparent", s.primaryBtn)
+                  : s.toggleInactive,
               )}
             >
               Sí, asistiré
@@ -679,8 +944,8 @@ export function ButterflyRsvpSection({
               className={cn(
                 "min-h-[44px] rounded-full border px-3 py-2.5 text-xs font-medium uppercase tracking-[0.12em] transition-colors",
                 attending === "no"
-                  ? "border-[#68377B] bg-[#68377B] text-white"
-                  : "border-[#C59B5F]/55 bg-white/80 text-[#5D4E66]",
+                  ? cn("border-transparent", s.primaryBtn)
+                  : s.toggleInactive,
               )}
             >
               No podré asistir
@@ -691,7 +956,10 @@ export function ButterflyRsvpSection({
             <div>
               <label
                 htmlFor="bd-rsvp-companions"
-                className="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#6B5378]"
+                className={cn(
+                  "block text-[10px] font-medium uppercase tracking-[0.2em]",
+                  s.label,
+                )}
               >
                 Cantidad de acompañantes / pases
               </label>
@@ -699,7 +967,10 @@ export function ButterflyRsvpSection({
                 id="bd-rsvp-companions"
                 value={companions}
                 onChange={(e) => setCompanions(e.target.value)}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#D8CFE4] bg-white/85 px-4 py-2.5 text-sm text-[#2D1E36] focus:border-[#68377B] focus:outline-none"
+                className={cn(
+                  "mt-1.5 min-h-[44px] w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none",
+                  s.input,
+                )}
               >
                 {passOptions.map((n) => (
                   <option key={n} value={n}>
@@ -713,7 +984,10 @@ export function ButterflyRsvpSection({
           <div>
             <label
               htmlFor="bd-rsvp-notes"
-              className="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#6B5378]"
+              className={cn(
+                "block text-[10px] font-medium uppercase tracking-[0.2em]",
+                s.label,
+              )}
             >
               Información adicional (opcional)
             </label>
@@ -723,17 +997,23 @@ export function ButterflyRsvpSection({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Restricciones alimentarias o mensaje especial"
-              className="mt-1.5 w-full rounded-xl border border-[#D8CFE4] bg-white/85 px-4 py-2.5 text-sm text-[#2D1E36] focus:border-[#68377B] focus:outline-none"
+              className={cn(
+                "mt-1.5 w-full rounded-xl border px-4 py-2.5 text-sm focus:outline-none",
+                s.input,
+              )}
             />
           </div>
 
           {error && (
-            <p className="text-xs font-medium text-[#8C2D49]">{error}</p>
+            <p className={cn("text-xs font-medium", s.error)}>{error}</p>
           )}
 
           <button
             type="submit"
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#68377B] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-white shadow-sm transition-colors hover:bg-[#532965]"
+            className={cn(
+              "inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] shadow-sm transition-colors",
+              s.primaryBtn,
+            )}
           >
             Confirmar asistencia
             <ChevronRight className="h-4 w-4" />
@@ -759,9 +1039,12 @@ const MAX_FILES = 6;
 
 export function SharePhotosSection({
   invitationSlug,
+  theme = "butterfly",
 }: {
   invitationSlug: string;
+  theme?: InvitationSectionTheme;
 }) {
+  const s = SECTION_THEMES[theme];
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [photos, setPhotos] = useState<SelectedPhotoPreview[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -877,15 +1160,20 @@ export function SharePhotosSection({
   };
 
   return (
-    <div className="mx-auto max-w-xl rounded-[1.75rem] border border-white/85 bg-white/62 p-5 text-center shadow-[0_18px_40px_-20px_rgba(92,50,112,0.24)] backdrop-blur-md sm:p-8">
-      <GoldIconCrest>
+    <div
+      className={cn(
+        "mx-auto max-w-xl rounded-[1.75rem] border p-5 text-center backdrop-blur-md sm:p-8",
+        s.card,
+      )}
+    >
+      <SectionCrest theme={theme}>
         <ImagePlus className="h-5 w-5" />
-      </GoldIconCrest>
+      </SectionCrest>
 
-      <h3 className="mt-4 font-serif text-xl text-[#4A2559] sm:text-2xl">
+      <h3 className={cn("mt-4 font-serif text-xl sm:text-2xl", s.heading)}>
         TUS RECUERDOS TAMBIÉN SON PARTE DE MI HISTORIA
       </h3>
-      <p className="mt-2 text-xs leading-relaxed text-[#6B5378] sm:text-sm">
+      <p className={cn("mt-2 text-xs leading-relaxed sm:text-sm", s.muted)}>
         ¿Capturaste algún momento especial de esta noche? Compártelo conmigo y
         ayúdame a guardar todos los recuerdos de mis XV años.
       </p>
@@ -903,7 +1191,10 @@ export function SharePhotosSection({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-[#C59B5F] bg-white/85 px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#4A2559] transition-colors hover:bg-white @[480px]:w-auto"
+          className={cn(
+            "inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] transition-colors @[480px]:w-auto",
+            s.secondaryBtn,
+          )}
         >
           <UploadCloud className="h-4 w-4" />
           Seleccionar fotografías
@@ -914,7 +1205,10 @@ export function SharePhotosSection({
             type="button"
             disabled={uploading}
             onClick={handleShareClick}
-            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#68377B] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#532965] disabled:opacity-60 @[480px]:w-auto"
+            className={cn(
+              "inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] transition-colors disabled:opacity-60 @[480px]:w-auto",
+              s.primaryBtn,
+            )}
           >
             {uploading
               ? "Subiendo fotos..."
@@ -923,7 +1217,7 @@ export function SharePhotosSection({
         )}
       </div>
 
-      <p className="mt-2.5 text-[11px] text-[#7D5E8B]">
+      <p className={cn("mt-2.5 text-[11px]", s.eyebrow)}>
         Formatos permitidos: JPG, PNG o WebP · Máx. 8 MB por imagen · Sujetas a
         revisión antes de publicarse.
       </p>
@@ -933,7 +1227,7 @@ export function SharePhotosSection({
           {photos.map((item) => (
             <div
               key={item.id}
-              className="relative aspect-square overflow-hidden rounded-2xl border border-[#D8CFE4]"
+              className="relative aspect-square overflow-hidden rounded-2xl border border-[#D7B668]/45"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -955,7 +1249,7 @@ export function SharePhotosSection({
       )}
 
       {error && (
-        <p role="alert" className="mt-4 text-xs font-medium text-[#8C2D49]">
+        <p role="alert" className={cn("mt-4 text-xs font-medium", s.error)}>
           {error}
         </p>
       )}
@@ -963,7 +1257,10 @@ export function SharePhotosSection({
       {statusMessage && (
         <div
           role="status"
-          className="mt-4 rounded-2xl border border-[#C59B5F]/35 bg-white/85 p-4 text-left text-xs leading-relaxed text-[#4A2559]"
+          className={cn(
+            "mt-4 rounded-2xl border p-4 text-left text-xs leading-relaxed",
+            s.subtleBox,
+          )}
         >
           {statusMessage}
         </div>

@@ -39,8 +39,8 @@ export const OFFICIAL_CATEGORIES: EventCategoryShowcase[] = [
         slug: "princesa-de-cuento",
         nombre: "Princesa de cuento",
         descripcion:
-          "Fantasía elegante con coronas originales, siluetas de castillo, brillos perlados y tonos lavanda o azul cielo.",
-        paletaReferencia: ["#F4F6FC", "#8D7AB8", "#B8CCE8"],
+          "Fantasía elegante con tiaras doradas, flores de loto encantadas, luciérnagas del bayou, castillos y tonos verde esmeralda musgo, champán o lavanda real.",
+        paletaReferencia: ["#09100B", "#162A1B", "#E5C277"],
       },
       {
         slug: "floral",
