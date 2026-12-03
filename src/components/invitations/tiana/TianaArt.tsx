@@ -6,11 +6,262 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /**
- * Ornamentos de alta joyería y botánica real para Encanto del Bayou · Tiana:
- * - Flores de loto rosa (#D9B5A9) y lirios de agua marfil (#F5F0E5) en 1024px HD
- * - Marcos victorianos, tiaras y divisores vectoriales 4K en oro 24K multicapa
- * - Fondo oscuro texturizado en verde bosque profundo (#071912 -> #183D30)
+ * Componentes visuales fotorrealistas en 2× HD para Encanto del Bayou · Tiana.
+ * Cada pieza se anima de manera independiente al hacer scroll (TianaRevealItem).
  */
+
+interface RevealItemProps {
+  children: ReactNode;
+  delay?: number;
+  direction?: "up" | "down" | "left" | "right" | "scale";
+  reduced?: boolean;
+  className?: string;
+}
+
+/** Transición individual escalonada al entrar en viewport. */
+export function TianaRevealItem({
+  children,
+  delay = 0,
+  direction = "up",
+  reduced = false,
+  className,
+}: RevealItemProps) {
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  const initial =
+    direction === "left"
+      ? { opacity: 0, x: -24, scale: 0.98 }
+      : direction === "right"
+        ? { opacity: 0, x: 24, scale: 0.98 }
+        : direction === "down"
+          ? { opacity: 0, y: -18, scale: 0.98 }
+          : direction === "scale"
+            ? { opacity: 0, scale: 0.9 }
+            : { opacity: 0, y: 22, scale: 0.98 };
+
+  return (
+    <motion.div
+      initial={initial}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{
+        duration: 0.62,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** Corona real 3D dorada con pedrería y filigrana barroca. */
+export function TianaRoyalTiara({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative mx-auto aspect-[2/1] w-32 select-none @[560px]:w-40",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/royal-tiara-real.png"
+        alt=""
+        fill
+        sizes="180px"
+        className="object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.85)]"
+      />
+    </div>
+  );
+}
+
+/** Divisor metálico 3D real en oro (flor de lis barroca o loto minimal). */
+export function TianaDivider({
+  variant = "lotus",
+  className,
+}: {
+  variant?: "lotus" | "fleur";
+  className?: string;
+}) {
+  return variant === "fleur" ? (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative mx-auto aspect-[2.8/1] w-44 select-none @[560px]:w-52",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/gold-fleur-real.png"
+        alt=""
+        fill
+        sizes="220px"
+        className="object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.75)]"
+      />
+    </div>
+  ) : (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative mx-auto aspect-[6.6/1] w-48 select-none @[560px]:w-56",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/gold-lotus-div-real.png"
+        alt=""
+        fill
+        sizes="230px"
+        className="object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.75)]"
+      />
+    </div>
+  );
+}
+
+/** Retrato protagonista dentro de marco barroco victoriano dorado real y halo difuminado. */
+export function TianaVictorianPortrait({
+  src,
+  alt,
+  priority = false,
+  className,
+}: {
+  src: string;
+  alt: string;
+  priority?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative mx-auto aspect-[0.86/1] w-[82%] max-w-[310px] @[560px]:max-w-[356px]",
+        className,
+      )}
+    >
+      {/* Aura luminosa champagne detrás del marco */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-4 rounded-full bg-radial from-[#E8C56E]/30 via-[#183D30]/35 to-transparent blur-2xl"
+      />
+
+      {/* Fotografía recortada en óvalo con bordes suavemente difuminados */}
+      <div className="absolute inset-x-[15.5%] top-[15.5%] bottom-[15.5%] overflow-hidden rounded-[50%] bg-[#071912] shadow-[0_26px_65px_-16px_rgba(0,0,0,0.94)]">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          sizes="(max-width: 680px) 72vw, 290px"
+          className="object-cover object-top"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[50%] shadow-[inset_0_0_26px_8px_rgba(6,22,16,0.62)]"
+        />
+      </div>
+
+      {/* Marco ovalado barroco dorado fotorrealista superpuesto */}
+      <Image
+        src="/images/tiana/victorian-frame-real.png"
+        alt=""
+        fill
+        priority={priority}
+        sizes="(max-width: 680px) 84vw, 360px"
+        className="pointer-events-none relative z-10 object-contain drop-shadow-[0_18px_34px_rgba(0,0,0,0.88)]"
+      />
+    </div>
+  );
+}
+
+export function TianaMagnolia({
+  variant = "hero",
+  flipX = false,
+  className,
+}: {
+  variant?: "hero" | "sym";
+  flipX?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative aspect-[1.35/1] w-32 select-none @[560px]:w-40",
+        flipX && "-scale-x-100",
+        className,
+      )}
+    >
+      <Image
+        src={
+          variant === "sym"
+            ? "/images/tiana/magnolia-sym-real.png"
+            : "/images/tiana/magnolia-hero-real.png"
+        }
+        alt=""
+        fill
+        sizes="190px"
+        className="object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.88)]"
+      />
+    </div>
+  );
+}
+
+export function TianaWhiteLily({
+  flipX = false,
+  className,
+}: {
+  flipX?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative aspect-[0.9/1] w-28 select-none @[560px]:w-36",
+        flipX && "-scale-x-100",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/white-lily-branch.png"
+        alt=""
+        fill
+        sizes="170px"
+        className="object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.88)]"
+      />
+    </div>
+  );
+}
+
+export function TianaPinkLotus({
+  flipX = false,
+  className,
+}: {
+  flipX?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative aspect-[1.25/1] w-32 select-none @[560px]:w-40",
+        flipX && "-scale-x-100",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/pink-lotus-real.png"
+        alt=""
+        fill
+        sizes="190px"
+        className="object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.88)]"
+      />
+    </div>
+  );
+}
 
 export function TianaLotusCluster({
   flipX = false,
@@ -33,13 +284,13 @@ export function TianaLotusCluster({
         alt=""
         fill
         sizes="190px"
-        className="object-contain drop-shadow-[0_16px_28px_rgba(3,10,7,0.88)]"
+        className="object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.88)]"
       />
     </div>
   );
 }
 
-export function TianaIvoryLotusCluster({
+export function TianaIvoryLotusPad({
   flipX = false,
   className,
 }: {
@@ -50,222 +301,239 @@ export function TianaIvoryLotusCluster({
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none relative aspect-square w-32 select-none @[560px]:w-40",
+        "pointer-events-none relative aspect-[1.25/1] w-32 select-none @[560px]:w-40",
         flipX && "-scale-x-100",
         className,
       )}
     >
       <Image
-        src="/images/tiana/lotus-ivory-cluster.png"
+        src="/images/tiana/lotus-ivory-pad-real.png"
         alt=""
         fill
         sizes="190px"
-        className="object-contain drop-shadow-[0_16px_28px_rgba(3,10,7,0.88)]"
+        className="object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.88)]"
       />
     </div>
   );
 }
 
-/**
- * Tiara de alta joyería 4K en oro 24K esculpido con perlas marfil y esmeralda central.
- */
-export function TianaRoyalTiara({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 180 70"
-      fill="none"
-      className={cn(
-        "mx-auto h-10 w-28 select-none drop-shadow-[0_6px_14px_rgba(0,0,0,0.75)] @[560px]:h-12 @[560px]:w-32",
-        className,
-      )}
-    >
-      <defs>
-        <linearGradient
-          id="tiara24k"
-          x1="15"
-          y1="8"
-          x2="165"
-          y2="64"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#9C6F1E" />
-          <stop offset="25%" stopColor="#F5DDA0" />
-          <stop offset="50%" stopColor="#FFF7D8" />
-          <stop offset="75%" stopColor="#D6A84C" />
-          <stop offset="100%" stopColor="#8E6015" />
-        </linearGradient>
-        <radialGradient id="emeraldGem" cx="40%" cy="35%" r="65%">
-          <stop offset="0%" stopColor="#4CAF7D" />
-          <stop offset="55%" stopColor="#245B43" />
-          <stop offset="100%" stopColor="#0C241B" />
-        </radialGradient>
-      </defs>
-      {/* Aro base doble perlado */}
-      <path
-        d="M22,58 C62,48 118,48 158,58"
-        stroke="url(#tiara24k)"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M28,53 C64,44 116,44 152,53"
-        stroke="url(#tiara24k)"
-        strokeWidth="1.2"
-        strokeOpacity="0.8"
-      />
-      {/* Arcos victorianos entrelazados */}
-      <path
-        d="M26,56 C30,38 44,33 50,48 C56,28 70,22 76,44 C80,18 90,10 90,10 C90,10 100,18 104,44 C110,22 124,28 130,48 C136,33 150,38 154,56"
-        stroke="url(#tiara24k)"
-        strokeWidth="2.1"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M60,46 C68,30 112,30 120,46 M78,43 C83,24 97,24 102,43"
-        stroke="url(#tiara24k)"
-        strokeWidth="1.2"
-      />
-      {/* Gema marquesa central y perlas */}
-      <path
-        d="M90,12 L96,23 L90,34 L84,23 Z"
-        fill="url(#emeraldGem)"
-        stroke="url(#tiara24k)"
-        strokeWidth="1.4"
-      />
-      <circle cx="90" cy="7" r="3" fill="#FFF7D8" />
-      <circle cx="63" cy="24" r="2.2" fill="#F5DDA0" />
-      <circle cx="117" cy="24" r="2.2" fill="#F5DDA0" />
-      <circle cx="39" cy="36" r="1.8" fill="#F5DDA0" />
-      <circle cx="141" cy="36" r="1.8" fill="#F5DDA0" />
-      <circle cx="90" cy="44" r="2.6" fill="#FFF7D8" />
-    </svg>
-  );
-}
-
-/**
- * Retrato en marco victoriano ovalado 4K en oro 24K esculpido con perlas y difuminado suave.
- */
-export function TianaVictorianPortrait({
-  src,
-  alt,
-  priority = false,
+export function TianaCornerBouquet({
+  flipX = false,
   className,
 }: {
-  src: string;
-  alt: string;
-  priority?: boolean;
+  flipX?: boolean;
   className?: string;
 }) {
   return (
     <div
+      aria-hidden="true"
       className={cn(
-        "relative mx-auto aspect-[0.78/1] w-[82%] max-w-[306px] @[560px]:max-w-[342px]",
+        "pointer-events-none relative aspect-[1.15/1] w-32 select-none @[560px]:w-40",
+        flipX && "-scale-x-100",
         className,
       )}
     >
-      {/* Halo dorado cálido detrás del camafeo */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-4 rounded-full bg-radial from-[#E6C267]/28 via-[#183D30]/35 to-transparent blur-2xl"
+      <Image
+        src="/images/tiana/corner-lotus-magnolia.png"
+        alt=""
+        fill
+        sizes="190px"
+        className="object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.88)]"
       />
+    </div>
+  );
+}
 
-      {/* Fotografía en recorte ovalado con desvanecido suave */}
-      <div className="absolute inset-x-[9%] top-[12%] bottom-[9%] overflow-hidden rounded-[50%] bg-[#091E16] shadow-[0_26px_65px_-16px_rgba(0,0,0,0.92)]">
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          priority={priority}
-          sizes="(max-width: 680px) 76vw, 310px"
-          className="object-cover object-top"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[50%] shadow-[inset_0_0_28px_10px_rgba(8,24,18,0.68)]"
-        />
-      </div>
+export function TianaJasmineVine({
+  flipX = false,
+  className,
+}: {
+  flipX?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative aspect-[0.33/1] w-14 select-none @[560px]:w-20",
+        flipX && "-scale-x-100",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/jasmine-vine-real.png"
+        alt=""
+        fill
+        sizes="100px"
+        className="object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]"
+      />
+    </div>
+  );
+}
 
-      {/* Marco ornamental victoriano 4K en oro 24K superpuesto */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 320 410"
-        fill="none"
-        className="pointer-events-none absolute inset-0 z-10 h-full w-full drop-shadow-[0_14px_24px_rgba(0,0,0,0.82)]"
-      >
-        <defs>
-          <linearGradient
-            id="victorianGoldBevel"
-            x1="20"
-            y1="10"
-            x2="300"
-            y2="400"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#FFF7D8" />
-            <stop offset="28%" stopColor="#DFB459" />
-            <stop offset="52%" stopColor="#9A6B19" />
-            <stop offset="76%" stopColor="#F5DE99" />
-            <stop offset="100%" stopColor="#7C5310" />
-          </linearGradient>
-        </defs>
-        {/* Anillos principales biselados */}
-        <ellipse
-          cx="160"
-          cy="212"
-          rx="133"
-          ry="163"
-          stroke="url(#victorianGoldBevel)"
-          strokeWidth="5.2"
-        />
-        <ellipse
-          cx="160"
-          cy="212"
-          rx="125"
-          ry="155"
-          stroke="#FFF7D8"
-          strokeOpacity="0.65"
-          strokeWidth="1"
-        />
-        <ellipse
-          cx="160"
-          cy="212"
-          rx="140"
-          ry="170"
-          stroke="url(#victorianGoldBevel)"
-          strokeWidth="1.8"
-          strokeDasharray="2 7"
-          strokeLinecap="round"
-        />
-        {/* Cresta flor de lis superior */}
-        <path
-          d="M160,12 C168,26 171,36 160,48 C149,36 152,26 160,12 Z M132,46 C138,31 151,33 156,47 M188,46 C182,31 169,33 164,47 M114,54 C124,42 138,44 146,52 M206,54 C196,42 182,44 174,52"
-          stroke="url(#victorianGoldBevel)"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="#245B43"
-          fillOpacity="0.45"
-        />
-        <circle cx="160" cy="8" r="3" fill="#FFF7D8" />
-        {/* Remate inferior */}
-        <path
-          d="M160,400 C166,390 168,382 160,375 C152,382 154,390 160,400 Z M138,378 C144,387 152,387 158,378 M182,378 C176,387 168,387 162,378"
-          stroke="url(#victorianGoldBevel)"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-        {/* Puntas cardinales */}
-        <circle cx="27" cy="212" r="3.5" fill="#FFF7D8" />
-        <circle cx="293" cy="212" r="3.5" fill="#FFF7D8" />
-      </svg>
+export function TianaHangingLantern({
+  flipX = false,
+  className,
+}: {
+  flipX?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative aspect-[0.44/1] w-16 select-none @[560px]:w-22",
+        flipX && "-scale-x-100",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/hanging-lantern-real.png"
+        alt=""
+        fill
+        sizes="110px"
+        className="object-contain drop-shadow-[0_14px_28px_rgba(232,197,110,0.35)]"
+      />
+    </div>
+  );
+}
+
+export function TianaTallVineLantern({
+  flipX = false,
+  className,
+}: {
+  flipX?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative aspect-[0.43/1] w-20 select-none @[560px]:w-26",
+        flipX && "-scale-x-100",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/tall-vine-lantern.png"
+        alt=""
+        fill
+        sizes="120px"
+        className="object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.88)]"
+      />
+    </div>
+  );
+}
+
+export function TianaSilkBow({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative mx-auto aspect-[1.35/1] w-28 select-none @[560px]:w-36",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/silk-bow-real.png"
+        alt=""
+        fill
+        sizes="160px"
+        className="object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.88)]"
+      />
+    </div>
+  );
+}
+
+export function TianaRoyalCarriage({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative mx-auto aspect-[1.68/1] w-44 select-none @[560px]:w-56",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/royal-carriage-real.png"
+        alt=""
+        fill
+        sizes="240px"
+        className="object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.88)]"
+      />
+    </div>
+  );
+}
+
+export function TianaBronzeFrog({
+  flipX = false,
+  className,
+}: {
+  flipX?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative aspect-[0.95/1] w-24 select-none @[560px]:w-30",
+        flipX && "-scale-x-100",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/bronze-frog-real.png"
+        alt=""
+        fill
+        sizes="140px"
+        className="object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.9)]"
+      />
+    </div>
+  );
+}
+
+export function TianaCoutureGown({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative mx-auto aspect-square w-36 select-none @[560px]:w-44",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/couture-emerald-gown.png"
+        alt=""
+        fill
+        sizes="200px"
+        className="object-contain drop-shadow-[0_18px_30px_rgba(0,0,0,0.9)]"
+      />
+    </div>
+  );
+}
+
+export function TianaWillowCanopy({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none relative h-32 w-full select-none @[560px]:h-44",
+        className,
+      )}
+    >
+      <Image
+        src="/images/tiana/willow-canopy.png"
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover object-top opacity-88"
+      />
     </div>
   );
 }
 
 /**
- * Medallón circular 4K en oro 24K y terciopelo oscuro para Padres.
+ * Medallón circular dorado real para los nombres de Padres.
  */
 export function TianaMonogramMedallion({ initial }: { initial: string }) {
   return (
@@ -320,87 +588,7 @@ export function TianaMonogramMedallion({ initial }: { initial: string }) {
   );
 }
 
-/**
- * Divisor ornamental 4K en oro 24K esculpido con flor de loto o flor de lis.
- */
-export function TianaDivider({
-  variant = "lotus",
-  className,
-}: {
-  variant?: "lotus" | "fleur";
-  className?: string;
-}) {
-  return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        "mx-auto flex max-w-[260px] items-center justify-center gap-3",
-        className,
-      )}
-    >
-      <span className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#C5A46D] to-[#FFF2B2]" />
-      {variant === "fleur" ? (
-        <svg
-          viewBox="0 0 44 26"
-          fill="none"
-          className="h-5 w-8 shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
-        >
-          <defs>
-            <linearGradient
-              id="divFleur"
-              x1="0"
-              y1="0"
-              x2="44"
-              y2="26"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0%" stopColor="#FFF6CC" />
-              <stop offset="50%" stopColor="#E6BC5A" />
-              <stop offset="100%" stopColor="#A6761D" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M22,2 C26,9 26,15 22,23 C18,15 18,9 22,2 Z M8,16 C10,10 16,10 20,17 C16,17 12,17 8,16 Z M36,16 C34,10 28,10 24,17 C28,17 32,17 36,16 Z M14,19 H30"
-            fill="url(#divFleur)"
-            stroke="#FFF7D8"
-            strokeOpacity="0.6"
-            strokeWidth="0.6"
-          />
-        </svg>
-      ) : (
-        <svg
-          viewBox="0 0 40 24"
-          fill="none"
-          className="h-4.5 w-7.5 shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
-        >
-          <defs>
-            <linearGradient
-              id="divLotus"
-              x1="0"
-              y1="0"
-              x2="40"
-              y2="24"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0%" stopColor="#FFF6CC" />
-              <stop offset="50%" stopColor="#E6BC5A" />
-              <stop offset="100%" stopColor="#A6761D" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M20,21 C12,20 5,14 6,7 C11,8 16,13 20,21 Z M20,21 C28,20 35,14 34,7 C29,8 24,13 20,21 Z M20,21 C15,16 15,8 20,2 C25,8 25,16 20,21 Z"
-            fill="url(#divLotus)"
-          />
-        </svg>
-      )}
-      <span className="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-[#C5A46D] to-[#FFF2B2]" />
-    </div>
-  );
-}
-
-/**
- * Emblema circular en vidrio esmeralda oscuro (#0A2118) y aro oro 24K.
- */
+/** Emblema circular en vidrio esmeralda oscuro (#0A2118) y aro oro 24K. */
 export function TianaGoldCrest({ children }: { children: ReactNode }) {
   return (
     <div className="mx-auto flex max-w-xs items-center justify-center gap-3.5">
@@ -413,9 +601,7 @@ export function TianaGoldCrest({ children }: { children: ReactNode }) {
   );
 }
 
-/**
- * Destellos champagne y oro cálido suaves en suspensión.
- */
+/** Destellos champagne y oro cálido suaves en suspensión. */
 export function BayouFireflyField({ animated = true }: { animated?: boolean }) {
   const motes = [
     { top: "9%", left: "11%", size: 5, blur: false, delay: 0 },
@@ -457,38 +643,5 @@ export function BayouFireflyField({ animated = true }: { animated?: boolean }) {
         />
       ))}
     </div>
-  );
-}
-
-/**
- * Ilustración lineal minimalista de etiqueta formal en oro 24K (#F5DDA0).
- */
-export function TianaDressCodeLines() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 116 68"
-      fill="none"
-      className="h-12 w-auto select-none text-[#F2D382]"
-    >
-      <path
-        d="M17 16 L27 12 L32 20 L37 12 L47 16 L50 36 L43 38 L41 28 L41 60 L23 60 L23 28 L21 38 L14 36 Z"
-        stroke="currentColor"
-        strokeWidth="1.25"
-        strokeLinejoin="round"
-        fill="#0B2219"
-        fillOpacity="0.85"
-      />
-      <path d="M27 12 L32 27 L37 12" stroke="currentColor" strokeWidth="1" />
-      <path
-        d="M78 14 L82 26 L90 26 L94 14 L90 31 C102 41 106 53 108 61 L64 61 C66 53 70 41 82 31 Z"
-        stroke="currentColor"
-        strokeWidth="1.25"
-        strokeLinejoin="round"
-        fill="#164131"
-        fillOpacity="0.85"
-      />
-      <path d="M81 31 L91 31" stroke="#FFF4C8" strokeWidth="1" />
-    </svg>
   );
 }

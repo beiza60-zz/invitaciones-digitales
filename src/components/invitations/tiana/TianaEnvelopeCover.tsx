@@ -6,10 +6,13 @@ import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import {
   BayouFireflyField,
+  TianaCornerBouquet,
   TianaDivider,
-  TianaIvoryLotusCluster,
-  TianaLotusCluster,
+  TianaHangingLantern,
+  TianaIvoryLotusPad,
+  TianaMagnolia,
   TianaRoyalTiara,
+  TianaWillowCanopy,
 } from "./TianaArt";
 
 interface TianaEnvelopeCoverProps {
@@ -40,13 +43,13 @@ const DEPTH_SPARKLES = [
   { x: 126, y: -80, size: 8, blur: 0, delay: 0.56 },
 ];
 
-/** Estilo reutilizable de botón en oro metálico 24K cepillado. */
+/** Estilo reutilizable de botón en oro metálico 24K cepillado con bisel real. */
 export const GOLD_LUXURY_BUTTON_CLASS =
   "border border-[#FFF4C2]/80 bg-[linear-gradient(135deg,#9E6F1D_0%,#E8C771_22%,#FFF6CF_46%,#CFA042_66%,#8F6214_88%,#F0D284_100%)] text-[#0E1E16] font-bold [text-shadow:0_1px_0_rgba(255,250,225,0.7)] shadow-[inset_0_1.5px_1px_rgba(255,253,235,0.92),inset_0_-2px_4px_rgba(88,54,6,0.7),0_16px_32px_-8px_rgba(0,0,0,0.85),0_0_22px_-4px_rgba(232,199,113,0.45)] transition-all hover:brightness-108 active:scale-[0.985]";
 
 /**
- * Portada 4D fotorrealista con carta de terciopelo esmeralda oscuro texturizado,
- * sombras reales 3D, solapa europea repujada en oro 24K y sello de lacre metálico esculpido.
+ * Portada 4D de ultra lujo con castillo nocturno real sobre lago de lotos,
+ * farol antiguo dorado colgante, magnolia natural, corona de realeza 3D y sobre de terciopelo esmeralda.
  */
 export function TianaEnvelopeCover({
   etiquetaSuperior,
@@ -93,28 +96,32 @@ export function TianaEnvelopeCover({
       transition={{ duration: 0.45 }}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetTilt}
-      className="relative flex min-h-[700px] flex-col items-center justify-between overflow-hidden bg-[#061610] px-4 pt-7 pb-10 text-center @[560px]:px-8"
+      className="relative flex min-h-[710px] flex-col items-center justify-between overflow-hidden bg-[#061610] px-4 pt-6 pb-10 text-center @[560px]:px-8"
     >
-      {/* Fondo nocturno texturizado oscuro con castillo reflejado y lotos */}
+      {/* Escena nocturna real del castillo reflejado + sauces llorones reales */}
       <Image
         src="/images/tiana/bayou-castle-hero.jpg"
         alt=""
         fill
         priority
         sizes="100vw"
-        className="pointer-events-none object-cover object-center opacity-75"
+        className="pointer-events-none object-cover object-center opacity-82"
       />
-      <Image
-        src="/images/tiana/emerald-textured-bg.jpg"
-        alt=""
-        fill
-        sizes="100vw"
-        className="pointer-events-none object-cover opacity-55 mix-blend-multiply"
-      />
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-0">
+        <TianaWillowCanopy />
+      </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#05120D]/62 via-[#081D15]/32 to-[#040F0A]/90"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#05120D]/55 via-[#081D15]/25 to-[#040F0A]/90"
       />
+
+      {/* Farol dorado real encendido en esquina superior derecha y magnolia en izquierda sin tapar textos */}
+      <div className="pointer-events-none absolute -top-2 -left-8 z-1 opacity-90 @[560px]:left-2">
+        <TianaMagnolia className="w-28 @[560px]:w-36" />
+      </div>
+      <div className="pointer-events-none absolute -top-1 -right-2 z-1 opacity-95 @[560px]:right-4">
+        <TianaHangingLantern className="w-16 @[560px]:w-22" />
+      </div>
 
       <BayouFireflyField animated={!prefersReducedMotion} />
 
@@ -125,10 +132,10 @@ export function TianaEnvelopeCover({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-4 rounded-[1.75rem] border border-[#FFF5D2]/15"
+        className="pointer-events-none absolute inset-4 rounded-[1.75rem] border border-[#FFF5D2]/16"
       />
 
-      {/* Cabecera caligráfica con tiara metálica 4K */}
+      {/* Cabecera caligráfica con corona real de realeza */}
       <motion.div
         animate={
           isOpening && !prefersReducedMotion
@@ -145,12 +152,12 @@ export function TianaEnvelopeCover({
         <p className="font-script text-[clamp(3.1rem,11.5vw,4.6rem)] leading-[0.95] text-[#FAF3E6] drop-shadow-[0_6px_24px_rgba(0,0,0,0.92)]">
           {tituloPrincipal}
         </p>
-        <TianaDivider variant="fleur" className="pt-1" />
+        <TianaDivider variant="fleur" className="pt-0.5" />
       </motion.div>
 
-      {/* Carta / Sobre 3D-4D real con texturas pre-renderizadas en alta resolución */}
+      {/* Carta / Sobre 3D-4D real con texturas pre-renderizadas + arreglos botánicos equilibrados */}
       <div
-        className="relative z-20 my-6 w-full max-w-[360px] @[560px]:max-w-[412px]"
+        className="relative z-20 my-7 w-full max-w-[356px] @[560px]:max-w-[408px]"
         style={{ perspective: "1450px" }}
       >
         {/* Estallido 4D de destellos oro 24K al abrir */}
@@ -203,7 +210,6 @@ export function TianaEnvelopeCover({
           className="group relative block w-full cursor-pointer text-left focus:outline-none disabled:cursor-wait"
           style={{ transformStyle: "preserve-3d" }}
         >
-          {/* Sombra ambiental real proyectada debajo del sobre */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-4 -bottom-5 -z-10 h-10 rounded-full bg-black/85 blur-xl"
@@ -214,10 +220,9 @@ export function TianaEnvelopeCover({
             className="relative aspect-[1.428/1] w-full rounded-[18px] shadow-[0_36px_75px_-12px_rgba(0,0,0,0.96),0_10px_28px_-6px_rgba(232,197,110,0.2)] transition-transform duration-500 group-hover:-translate-y-1.5"
             style={{ transformStyle: "preserve-3d" }}
           >
-            {/* Interior forrado oro antiguo + terciopelo oscuro al levantar la solapa */}
             <div className="absolute inset-0 overflow-hidden rounded-[18px] border border-[#E6C267]/80 bg-gradient-to-b from-[#664A15] via-[#133326] to-[#081A13]" />
 
-            {/* Tarjeta interior Marfil (#F5F0E5) grabada con retrato en arco real */}
+            {/* Tarjeta interior Marfil (#F5F0E5) con retrato en arco real */}
             <motion.div
               animate={
                 isOpening
@@ -257,7 +262,7 @@ export function TianaEnvelopeCover({
               </div>
             </motion.div>
 
-            {/* Cuerpo frontal del sobre en textura terciopelo 3D real (`1400x980`) */}
+            {/* Cuerpo frontal en textura terciopelo 3D real (`envelope-pocket-3d.png`) */}
             <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-[18px]">
               <Image
                 src="/images/tiana/envelope-pocket-3d.png"
@@ -267,7 +272,6 @@ export function TianaEnvelopeCover({
                 sizes="440px"
                 className="object-cover"
               />
-              {/* Brillo especular 4D dinámico según movimiento */}
               <div
                 className="pointer-events-none absolute inset-0 transition-opacity duration-300"
                 style={{
@@ -276,7 +280,7 @@ export function TianaEnvelopeCover({
               />
             </div>
 
-            {/* Solapa europea 3D texturizada con sombra real y filete dorado (`1400x640`) */}
+            {/* Solapa europea 3D texturizada con sombra real y filete dorado */}
             <motion.div
               animate={
                 isOpening
@@ -306,7 +310,7 @@ export function TianaEnvelopeCover({
               </div>
             </motion.div>
 
-            {/* Sello de lacre metálico 24K esculpido en relieve 3D real (`wax-seal-3d.png`) */}
+            {/* Sello de lacre metálico 24K esculpido en relieve 3D real */}
             <motion.div
               animate={
                 isOpening
@@ -328,14 +332,14 @@ export function TianaEnvelopeCover({
               </span>
             </motion.div>
 
-            {/* Flores de loto 1024px nítidas en las esquinas inferiores exteriores del sobre */}
+            {/* Arreglos de loto marfil sobre nenúfar y ramo loto-magnolia sin tapar el sello */}
             {!isOpening && (
               <>
-                <div className="pointer-events-none absolute -bottom-8 -left-9 z-35 w-28 @[560px]:w-32">
-                  <TianaLotusCluster className="w-full" />
+                <div className="pointer-events-none absolute -bottom-8 -left-9 z-35 w-26 @[560px]:w-32">
+                  <TianaIvoryLotusPad className="w-full" />
                 </div>
-                <div className="pointer-events-none absolute -right-8 -bottom-7 z-35 w-26 @[560px]:w-30">
-                  <TianaIvoryLotusCluster flipX className="w-full" />
+                <div className="pointer-events-none absolute -right-9 -bottom-8 z-35 w-26 @[560px]:w-32">
+                  <TianaCornerBouquet className="w-full" />
                 </div>
               </>
             )}
@@ -343,8 +347,8 @@ export function TianaEnvelopeCover({
         </motion.button>
       </div>
 
-      {/* Botón en oro metálico 24K cepillado inferior */}
-      <div className="relative z-10 space-y-2.5 pt-2">
+      {/* Botón en oro metálico 24K cepillado */}
+      <div className="relative z-10 space-y-2.5 pt-3">
         <button
           type="button"
           onClick={onOpen}
