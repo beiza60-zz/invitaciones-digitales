@@ -76,33 +76,33 @@ const SECTION_THEMES: Record<
     successBox: "border-[#D8CFE4] bg-white/80 text-[#4A2559]",
   },
   tiana: {
-    heading: "text-[#F5F0E5]",
-    eyebrow: "text-[#C5A46D]",
-    muted: "text-[#F5F0E5]/82",
-    card: "border-[#C5A46D]/55 bg-gradient-to-br from-[#245B43]/55 via-[#183D30]/82 to-[#122F25]/90 text-[#F5F0E5] shadow-[0_24px_55px_-20px_rgba(6,20,15,0.82)]",
-    subtleBox: "border-[#C5A46D]/45 bg-[#183D30]/85 text-[#F5F0E5]",
+    heading: "text-[#FAF3E6]",
+    eyebrow: "text-[#F2D382]",
+    muted: "text-[#E4DFCE]",
+    card: "border-[#E5C168]/50 bg-gradient-to-br from-[#0F2D21]/90 via-[#091E16]/94 to-[#06140E]/96 text-[#F5F0E5] shadow-[0_26px_60px_-18px_rgba(0,0,0,0.9)]",
+    subtleBox: "border-[#E5C168]/45 bg-[#0A2118]/92 text-[#F5F0E5]",
     input:
-      "border-[#C5A46D]/45 bg-[#143328]/88 text-[#F5F0E5] placeholder:text-[#D9B5A9]/70 focus:border-[#F5F0E5]",
-    label: "text-[#C5A46D]",
+      "border-[#E5C168]/45 bg-[#071912]/92 text-[#F5F0E5] placeholder:text-[#D9B5A9]/65 focus:border-[#FFF4C2]",
+    label: "text-[#F2D382]",
     primaryBtn:
-      "bg-gradient-to-r from-[#E6CDA0] via-[#C5A46D] to-[#A8844A] text-[#183D30] font-semibold shadow-[0_12px_28px_-10px_rgba(197,164,109,0.55)] hover:brightness-105",
+      "border border-[#FFF4C2]/80 bg-[linear-gradient(135deg,#9E6F1D_0%,#E8C771_22%,#FFF6CF_46%,#CFA042_66%,#8F6214_88%,#F0D284_100%)] text-[#0E1E16] font-bold [text-shadow:0_1px_0_rgba(255,250,225,0.7)] shadow-[inset_0_1.5px_1px_rgba(255,253,235,0.92),inset_0_-2px_4px_rgba(88,54,6,0.7),0_16px_32px_-8px_rgba(0,0,0,0.85),0_0_22px_-4px_rgba(232,199,113,0.45)] hover:brightness-108",
     secondaryBtn:
-      "border-[#C5A46D]/60 bg-[#245B43]/55 text-[#F5F0E5] hover:bg-[#245B43]/80",
-    toggleInactive: "border-[#C5A46D]/40 bg-[#183D30]/80 text-[#F5F0E5]/80",
-    dotActive: "bg-[#C5A46D]",
-    dotInactive: "bg-[#245B43]",
+      "border-[#E5C168]/60 bg-[#0D291F] text-[#F5DDA0] hover:bg-[#163D2E]",
+    toggleInactive: "border-[#E5C168]/40 bg-[#081A13]/90 text-[#E4DFCE]",
+    dotActive: "bg-[#F2D382]",
+    dotInactive: "bg-[#1A4232]",
     arrowBtn:
-      "border-[#C5A46D]/60 bg-[#183D30]/85 text-[#F5F0E5] hover:bg-[#245B43]",
+      "border-[#E5C168]/60 bg-[#091E16]/92 text-[#FFF3C4] hover:bg-[#14392B]",
     frameOuter:
-      "rounded-t-full rounded-b-[1.85rem] border-2 border-[#C5A46D]/80 bg-gradient-to-b from-[#245B43]/55 to-[#183D30]/90 p-2 shadow-[0_28px_65px_-22px_rgba(4,16,12,0.88)]",
+      "rounded-t-full rounded-b-[1.85rem] border-2 border-[#E5C168]/85 bg-gradient-to-b from-[#13382A]/75 to-[#06140E]/95 p-2 shadow-[0_28px_65px_-20px_rgba(0,0,0,0.94)]",
     frameInner: "rounded-t-full rounded-b-[1.35rem]",
     thumbCard:
-      "rounded-t-full rounded-b-xl border-[#C5A46D]/55 bg-[#183D30]/80",
-    expandBtn: "bg-[#183D30]/88 text-[#F5F0E5] border border-[#C5A46D]/50",
-    lightboxBg: "bg-[#0F261E]/95",
-    modalBg: "border-[#C5A46D]/60 bg-[#183D30] text-[#F5F0E5]",
+      "rounded-t-full rounded-b-xl border-[#E5C168]/55 bg-[#091E16]/90",
+    expandBtn: "bg-[#071811]/92 text-[#FFF3C4] border border-[#E5C168]/55",
+    lightboxBg: "bg-[#040E0A]/96",
+    modalBg: "border-[#E5C168]/60 bg-[#081C14] text-[#F5F0E5]",
     error: "text-[#D9B5A9]",
-    successBox: "border-[#C5A46D]/50 bg-[#245B43]/65 text-[#F5F0E5]",
+    successBox: "border-[#E5C168]/50 bg-[#0E2B20]/90 text-[#F5F0E5]",
   },
 };
 

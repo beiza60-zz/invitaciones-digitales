@@ -92,10 +92,10 @@ export function InvitationCalendarCard({
       highlight: "rounded-full bg-[#68377B] text-white font-semibold shadow-sm",
     },
     tiana: {
-      card: "rounded-[1.75rem] border border-[#C5A46D]/55 bg-gradient-to-br from-[#245B43]/55 via-[#183D30]/82 to-[#122F25]/90 text-[#F5F0E5] shadow-[0_20px_48px_-18px_rgba(6,20,15,0.82)] backdrop-blur-md",
-      header: "text-[#C5A46D]",
+      card: "rounded-[1.75rem] border border-[#E5C168]/50 bg-gradient-to-br from-[#0F2D21]/90 via-[#091E16]/94 to-[#06140E]/96 text-[#F5F0E5] shadow-[0_26px_60px_-18px_rgba(0,0,0,0.9)] backdrop-blur-md",
+      header: "text-[#F2D382]",
       highlight:
-        "rounded-full bg-[#C5A46D] text-[#183D30] font-semibold shadow-sm",
+        "rounded-full bg-[linear-gradient(135deg,#B58328,#FFF2B2,#CFA042)] text-[#0E1E16] font-bold shadow-sm",
     },
   }[variant];
 

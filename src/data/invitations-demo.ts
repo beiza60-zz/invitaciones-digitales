@@ -1400,8 +1400,8 @@ export const DEMO_INVITATIONS_BY_SLUG: Record<string, InvitationContentData> = {
       secundaria: {
         id: "tb-sec",
         tipo: "image",
-        src: "/images/tiana/southern-mansion.jpg",
-        alt: "Mansión sureña iluminada entre jardines reales",
+        src: "/images/tiana/bayou-castle-emerald-lit.jpg",
+        alt: "Castillo esmeralda iluminado y reflejo sobre el lago de lotos",
       },
       cierre: {
         id: "tb-cierre",
@@ -1419,14 +1419,14 @@ export const DEMO_INVITATIONS_BY_SLUG: Record<string, InvitationContentData> = {
         {
           id: "tb-g2",
           tipo: "image",
-          src: "/images/tiana/southern-mansion.jpg",
-          alt: "Mansión iluminada y estanque reflejando luces",
+          src: "/images/tiana/bayou-castle-emerald-lit.jpg",
+          alt: "Palacio iluminado sobre el estanque de nenúfares",
         },
         {
           id: "tb-g3",
           tipo: "image",
-          src: "/images/tiana/steamboat-night.jpg",
-          alt: "Barco iluminado sobre aguas doradas del bayou",
+          src: "/images/demo/xv-hero.jpg",
+          alt: "Brillo arquitectónico al atardecer en los arcos",
         },
         {
           id: "tb-g4",
