@@ -6,11 +6,9 @@ import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import {
   BayouFireflyField,
-  TianaCornerBouquet,
   TianaDivider,
   TianaHangingLantern,
-  TianaIvoryLotusPad,
-  TianaMagnolia,
+  TianaLuxeCornerBouquet,
   TianaRoyalTiara,
   TianaWillowCanopy,
 } from "./TianaArt";
@@ -26,21 +24,21 @@ interface TianaEnvelopeCoverProps {
   onOpen: () => void;
 }
 
-/** Destellos oro 24K en profundidad al abrir el sobre real. */
+/** Destellos oro 24K en profundidad al abrir las puertas reales 3D. */
 const DEPTH_SPARKLES = [
-  { x: -135, y: -230, size: 18, blur: 3, delay: 0.22 },
-  { x: 138, y: -245, size: 16, blur: 2, delay: 0.26 },
-  { x: -56, y: -290, size: 14, blur: 0, delay: 0.3 },
-  { x: 52, y: -300, size: 15, blur: 0, delay: 0.33 },
-  { x: 0, y: -215, size: 20, blur: 2, delay: 0.2 },
-  { x: -170, y: -145, size: 11, blur: 1, delay: 0.36 },
-  { x: 172, y: -150, size: 12, blur: 0, delay: 0.39 },
-  { x: -96, y: -170, size: 9, blur: 0, delay: 0.42 },
-  { x: 98, y: -175, size: 10, blur: 1, delay: 0.44 },
-  { x: -24, y: -135, size: 12, blur: 0, delay: 0.47 },
-  { x: 34, y: -125, size: 9, blur: 2, delay: 0.5 },
-  { x: -130, y: -75, size: 8, blur: 0, delay: 0.54 },
-  { x: 126, y: -80, size: 8, blur: 0, delay: 0.56 },
+  { x: -130, y: -210, size: 18, blur: 3, delay: 0.22 },
+  { x: 135, y: -225, size: 16, blur: 2, delay: 0.26 },
+  { x: -58, y: -275, size: 14, blur: 0, delay: 0.3 },
+  { x: 54, y: -285, size: 15, blur: 0, delay: 0.33 },
+  { x: 0, y: -195, size: 20, blur: 2, delay: 0.2 },
+  { x: -165, y: -120, size: 11, blur: 1, delay: 0.36 },
+  { x: 168, y: -125, size: 12, blur: 0, delay: 0.39 },
+  { x: -96, y: -155, size: 9, blur: 0, delay: 0.42 },
+  { x: 98, y: -160, size: 10, blur: 1, delay: 0.44 },
+  { x: -24, y: -115, size: 12, blur: 0, delay: 0.47 },
+  { x: 34, y: -105, size: 9, blur: 2, delay: 0.5 },
+  { x: -125, y: 65, size: 9, blur: 0, delay: 0.54 },
+  { x: 125, y: 65, size: 9, blur: 0, delay: 0.56 },
 ];
 
 /** Estilo reutilizable de botón en oro metálico 24K cepillado con bisel real. */
@@ -48,8 +46,11 @@ export const GOLD_LUXURY_BUTTON_CLASS =
   "border border-[#FFF4C2]/80 bg-[linear-gradient(135deg,#9E6F1D_0%,#E8C771_22%,#FFF6CF_46%,#CFA042_66%,#8F6214_88%,#F0D284_100%)] text-[#0E1E16] font-bold [text-shadow:0_1px_0_rgba(255,250,225,0.7)] shadow-[inset_0_1.5px_1px_rgba(255,253,235,0.92),inset_0_-2px_4px_rgba(88,54,6,0.7),0_16px_32px_-8px_rgba(0,0,0,0.85),0_0_22px_-4px_rgba(232,199,113,0.45)] transition-all hover:brightness-108 active:scale-[0.985]";
 
 /**
- * Portada 4D de ultra lujo con castillo nocturno real sobre lago de lotos,
- * farol antiguo dorado colgante, magnolia natural, corona de realeza 3D y sobre de terciopelo esmeralda.
+ * Portada formato Díptico Real ("Gatefold Puertas Reales en Terciopelo Esmeralda") con:
+ * - Puertas dobles verticales texturizadas (`gatefold-left-3d.png`, `gatefold-right-3d.png`)
+ * - Banda satinada en cintura (`belly-band-3d.png`) con filo oro
+ * - Sello de lacre real laureado con relieve 3D (`wax-seal-crest-3d.png`)
+ * - Tarjeta interior Marfil con retrato protagonista que emerge al abrir ambas puertas en 3D
  */
 export function TianaEnvelopeCover({
   etiquetaSuperior,
@@ -72,8 +73,8 @@ export function TianaEnvelopeCover({
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
     setTilt({
-      rx: (0.5 - py) * 7.5,
-      ry: (px - 0.5) * 9.5,
+      rx: (0.5 - py) * 7,
+      ry: (px - 0.5) * 9,
       sheenX: Math.round(px * 100),
       sheenY: Math.round(py * 100),
     });
@@ -85,7 +86,7 @@ export function TianaEnvelopeCover({
 
   return (
     <motion.div
-      key="tiana-envelope-cover"
+      key="tiana-gatefold-cover"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={
@@ -96,9 +97,9 @@ export function TianaEnvelopeCover({
       transition={{ duration: 0.45 }}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetTilt}
-      className="relative flex min-h-[710px] flex-col items-center justify-between overflow-hidden bg-[#061610] px-4 pt-6 pb-10 text-center @[560px]:px-8"
+      className="relative flex min-h-[750px] flex-col items-center justify-between overflow-hidden bg-[#061610] px-4 pt-6 pb-10 text-center @[560px]:px-8"
     >
-      {/* Escena nocturna real del castillo reflejado + sauces llorones reales */}
+      {/* Escena nocturna real del castillo reflejado + sauces llorones */}
       <Image
         src="/images/tiana/bayou-castle-hero.jpg"
         alt=""
@@ -112,15 +113,15 @@ export function TianaEnvelopeCover({
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#05120D]/55 via-[#081D15]/25 to-[#040F0A]/90"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#05120D]/56 via-[#081D15]/28 to-[#040F0A]/92"
       />
 
-      {/* Farol dorado real encendido en esquina superior derecha y magnolia en izquierda sin tapar textos */}
-      <div className="pointer-events-none absolute -top-2 -left-8 z-1 opacity-90 @[560px]:left-2">
-        <TianaMagnolia className="w-28 @[560px]:w-36" />
+      {/* Faroles encendidos en esquinas seguras (dentro de márgenes visibles, sin cortes) */}
+      <div className="pointer-events-none absolute top-3 left-2 z-1 opacity-92 @[560px]:left-5">
+        <TianaHangingLantern flipX className="w-12 @[560px]:w-18" />
       </div>
-      <div className="pointer-events-none absolute -top-1 -right-2 z-1 opacity-95 @[560px]:right-4">
-        <TianaHangingLantern className="w-16 @[560px]:w-22" />
+      <div className="pointer-events-none absolute top-3 right-2 z-1 opacity-92 @[560px]:right-5">
+        <TianaHangingLantern className="w-12 @[560px]:w-18" />
       </div>
 
       <BayouFireflyField animated={!prefersReducedMotion} />
@@ -139,26 +140,26 @@ export function TianaEnvelopeCover({
       <motion.div
         animate={
           isOpening && !prefersReducedMotion
-            ? { y: -12, opacity: 0.45 }
+            ? { y: -10, opacity: 0.55 }
             : { y: 0, opacity: 1 }
         }
         transition={{ duration: 0.6 }}
-        className="relative z-10 mt-1 space-y-1.5"
+        className="relative z-10 mt-1 space-y-1.5 px-6"
       >
-        <TianaRoyalTiara />
+        <TianaRoyalTiara className="w-30 @[560px]:w-38" />
         <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.32em] text-[#F2D382]">
           {etiquetaSuperior || "Mis XV años"}
         </p>
-        <p className="font-script text-[clamp(3.1rem,11.5vw,4.6rem)] leading-[0.95] text-[#FAF3E6] drop-shadow-[0_6px_24px_rgba(0,0,0,0.92)]">
+        <p className="font-script text-[clamp(3rem,10.5vw,4.4rem)] leading-[0.95] text-[#FAF3E6] drop-shadow-[0_6px_24px_rgba(0,0,0,0.92)]">
           {tituloPrincipal}
         </p>
-        <TianaDivider variant="fleur" className="pt-0.5" />
+        <TianaDivider variant="fleur" className="w-40 pt-0.5 @[560px]:w-48" />
       </motion.div>
 
-      {/* Carta / Sobre 3D-4D real con texturas pre-renderizadas + arreglos botánicos equilibrados */}
+      {/* FORMATO DÍPTICO VERTICAL 3D ("Puertas Reales") */}
       <div
-        className="relative z-20 my-7 w-full max-w-[356px] @[560px]:max-w-[408px]"
-        style={{ perspective: "1450px" }}
+        className="relative z-20 my-5 w-full max-w-[300px] @[560px]:max-w-[340px]"
+        style={{ perspective: "1550px" }}
       >
         {/* Estallido 4D de destellos oro 24K al abrir */}
         {isOpening && (
@@ -169,14 +170,14 @@ export function TianaEnvelopeCover({
             {DEPTH_SPARKLES.map((f, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, x: 0, y: 12, scale: 0.2 }}
+                initial={{ opacity: 0, x: 0, y: 0, scale: 0.2 }}
                 animate={
                   prefersReducedMotion
                     ? { opacity: [0, 1, 0], scale: 1 }
                     : {
                         opacity: [0, 1, 1, 0.9, 0],
-                        x: [0, f.x * 0.42, f.x * 0.85, f.x * 1.12],
-                        y: [18, f.y * 0.45, f.y * 0.9, f.y * 1.18],
+                        x: [0, f.x * 0.42, f.x * 0.85, f.x * 1.15],
+                        y: [0, f.y * 0.45, f.y * 0.9, f.y * 1.15],
                         scale: [0.3, 1.35, 1, 0.55],
                       }
                 }
@@ -210,145 +211,189 @@ export function TianaEnvelopeCover({
           className="group relative block w-full cursor-pointer text-left focus:outline-none disabled:cursor-wait"
           style={{ transformStyle: "preserve-3d" }}
         >
+          {/* Sombra ambiental real debajo del díptico */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-4 -bottom-5 -z-10 h-10 rounded-full bg-black/85 blur-xl"
+            className="pointer-events-none absolute inset-x-4 -bottom-4 -z-10 h-10 rounded-full bg-black/85 blur-xl"
           />
 
           <div
             aria-hidden="true"
-            className="relative aspect-[1.428/1] w-full rounded-[18px] shadow-[0_36px_75px_-12px_rgba(0,0,0,0.96),0_10px_28px_-6px_rgba(232,197,110,0.2)] transition-transform duration-500 group-hover:-translate-y-1.5"
+            className="relative aspect-[0.73/1] w-full rounded-[22px] shadow-[0_38px_80px_-14px_rgba(0,0,0,0.96),0_12px_28px_-6px_rgba(232,197,110,0.22)] transition-transform duration-500 group-hover:-translate-y-1.5"
             style={{ transformStyle: "preserve-3d" }}
           >
-            <div className="absolute inset-0 overflow-hidden rounded-[18px] border border-[#E6C267]/80 bg-gradient-to-b from-[#664A15] via-[#133326] to-[#081A13]" />
+            {/* Base del folleto interior forrada en oro antiguo y esmeralda */}
+            <div className="absolute inset-0 overflow-hidden rounded-[22px] border border-[#E6C267]/85 bg-gradient-to-b from-[#664A15] via-[#133326] to-[#081A13]" />
 
-            {/* Tarjeta interior Marfil (#F5F0E5) con retrato en arco real */}
+            {/* Tarjeta interior vertical Marfil (#F5F0E5) con retrato arqueado que surge hacia el invitado */}
             <motion.div
               animate={
                 isOpening
-                  ? { y: prefersReducedMotion ? -20 : -118, scale: 1.04 }
-                  : { y: 0, scale: 0.96 }
+                  ? {
+                      scale: prefersReducedMotion ? 1.02 : 1.05,
+                      z: 36,
+                    }
+                  : { scale: 0.94, z: 0 }
               }
               transition={{
-                duration: 0.98,
-                delay: 0.4,
+                duration: 0.95,
+                delay: 0.35,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="absolute inset-x-4 top-3 bottom-3 z-10 flex items-center gap-3.5 overflow-hidden rounded-xl border border-[#CFA042]/90 bg-gradient-to-br from-[#FCF9F2] via-[#F5EFE2] to-[#E6D6B8] px-4 py-3 text-left shadow-[0_18px_38px_rgba(0,0,0,0.65)]"
+              className="absolute inset-2.5 z-10 flex flex-col items-center justify-between overflow-hidden rounded-[18px] border border-[#CFA042]/90 bg-gradient-to-br from-[#FCF9F2] via-[#F5EFE2] to-[#E6D6B8] px-4 py-5 text-center shadow-[0_20px_42px_rgba(0,0,0,0.7)]"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-1.5 rounded-lg border border-[#C5A46D]/55"
+                className="pointer-events-none absolute inset-2 rounded-[13px] border border-[#C5A46D]/55"
               />
-              <div className="relative h-22 w-15 shrink-0 overflow-hidden rounded-t-full rounded-b-lg border border-[#CFA042] shadow-xs">
+              <p className="relative z-10 font-mono text-[8.5px] font-semibold uppercase tracking-[0.26em] text-[#7D5B1C]">
+                Estás invitado
+              </p>
+              <div className="relative z-10 h-44 w-32 overflow-hidden rounded-t-full rounded-b-xl border-2 border-[#CFA042] shadow-md @[560px]:h-52 @[560px]:w-38">
                 <Image
                   src={heroSrc}
                   alt=""
                   fill
-                  sizes="64px"
+                  sizes="170px"
                   className="object-cover object-top"
                 />
               </div>
-              <div className="relative z-10 min-w-0 flex-1">
-                <p className="font-mono text-[8.5px] font-semibold uppercase tracking-[0.24em] text-[#7D5B1C]">
-                  Estás invitado
-                </p>
-                <p className="mt-0.5 truncate font-script text-2xl text-[#0E241C]">
+              <div className="relative z-10 space-y-0.5">
+                <p className="font-script text-3xl text-[#0E241C]">
                   {tituloPrincipal}
                 </p>
-                <p className="mt-0.5 font-mono text-[8.5px] uppercase tracking-[0.16em] text-[#245B43]">
+                <p className="font-mono text-[8.5px] uppercase tracking-[0.16em] text-[#245B43]">
                   {fechaLegible}
                 </p>
               </div>
             </motion.div>
 
-            {/* Cuerpo frontal en textura terciopelo 3D real (`envelope-pocket-3d.png`) */}
-            <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-[18px]">
-              <Image
-                src="/images/tiana/envelope-pocket-3d.png"
-                alt=""
-                fill
-                priority
-                sizes="440px"
-                className="object-cover"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-                style={{
-                  background: `radial-gradient(circle at ${tilt.sheenX}% ${tilt.sheenY}%, rgba(255,246,205,0.18) 0%, transparent 56%)`,
-                }}
-              />
-            </div>
-
-            {/* Solapa europea 3D texturizada con sombra real y filete dorado */}
+            {/* PUERTA IZQUIERDA EN TERCIOPELO ESMERALDA TEXTURIZADO (`gatefold-left-3d.png`) */}
             <motion.div
               animate={
                 isOpening
-                  ? { rotateX: prefersReducedMotion ? -20 : -174, zIndex: 5 }
-                  : { rotateX: 0, zIndex: 30 }
+                  ? { rotateY: prefersReducedMotion ? -25 : -156, opacity: 0.85 }
+                  : { rotateY: 0, opacity: 1 }
               }
               transition={{
-                duration: 0.82,
-                delay: 0.14,
+                duration: 1.05,
+                delay: 0.25,
                 ease: [0.4, 0, 0.2, 1],
               }}
               style={{
-                transformOrigin: "top center",
+                transformOrigin: "left center",
                 transformStyle: "preserve-3d",
               }}
-              className="pointer-events-none absolute inset-x-0 top-0 h-[65%]"
+              className="pointer-events-none absolute inset-y-0 left-0 z-20 w-1/2 overflow-hidden rounded-l-[22px]"
             >
-              <div className="relative h-full w-full">
-                <Image
-                  src="/images/tiana/envelope-flap-3d.png"
-                  alt=""
-                  fill
-                  priority
-                  sizes="440px"
-                  className="object-fill"
-                />
-              </div>
+              <Image
+                src="/images/tiana/gatefold-left-3d.png"
+                alt=""
+                fill
+                priority
+                sizes="200px"
+                className="object-cover"
+              />
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background: `radial-gradient(circle at ${tilt.sheenX}% ${tilt.sheenY}%, rgba(255,246,205,0.16) 0%, transparent 56%)`,
+                }}
+              />
             </motion.div>
 
-            {/* Sello de lacre metálico 24K esculpido en relieve 3D real */}
+            {/* PUERTA DERECHA EN TERCIOPELO ESMERALDA TEXTURIZADO (`gatefold-right-3d.png`) */}
             <motion.div
               animate={
                 isOpening
-                  ? { scale: 0.45, opacity: 0, y: -10 }
-                  : { scale: 1, opacity: 1, y: 0 }
+                  ? { rotateY: prefersReducedMotion ? 25 : 156, opacity: 0.85 }
+                  : { rotateY: 0, opacity: 1 }
               }
-              transition={{ duration: 0.36 }}
-              className="pointer-events-none absolute top-[54.5%] left-1/2 z-35 flex h-[84px] w-[84px] -translate-x-1/2 -translate-y-1/2 items-center justify-center transition-transform duration-300 group-hover:scale-105 @[560px]:h-[92px] @[560px]:w-[92px]"
+              transition={{
+                duration: 1.05,
+                delay: 0.25,
+                ease: [0.4, 0, 0.2, 1],
+              }}
+              style={{
+                transformOrigin: "right center",
+                transformStyle: "preserve-3d",
+              }}
+              className="pointer-events-none absolute inset-y-0 right-0 z-20 w-1/2 overflow-hidden rounded-r-[22px]"
             >
               <Image
-                src="/images/tiana/wax-seal-3d.png"
+                src="/images/tiana/gatefold-right-3d.png"
                 alt=""
                 fill
-                sizes="100px"
+                priority
+                sizes="200px"
+                className="object-cover"
+              />
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background: `radial-gradient(circle at ${tilt.sheenX}% ${tilt.sheenY}%, rgba(255,246,205,0.16) 0%, transparent 56%)`,
+                }}
+              />
+            </motion.div>
+
+            {/* BANDA SATINADA EN CINTURA (`belly-band-3d.png`) QUE ENVUELVE EL DÍPTICO */}
+            <motion.div
+              animate={
+                isOpening
+                  ? { scaleX: 1.12, opacity: 0 }
+                  : { scaleX: 1, opacity: 1 }
+              }
+              transition={{ duration: 0.42 }}
+              className="pointer-events-none absolute inset-x-[-2px] top-1/2 z-30 h-[20%] -translate-y-1/2"
+            >
+              <Image
+                src="/images/tiana/belly-band-3d.png"
+                alt=""
+                fill
+                priority
+                sizes="400px"
+                className="object-fill"
+              />
+            </motion.div>
+
+            {/* SELLO DE LACRE BARROCO LAUREADO EN ORO 3D REAL (`wax-seal-crest-3d.png`) */}
+            <motion.div
+              animate={
+                isOpening
+                  ? { scale: 0.45, opacity: 0, y: -12 }
+                  : { scale: 1, opacity: 1, y: 0 }
+              }
+              transition={{ duration: 0.38 }}
+              className="pointer-events-none absolute top-1/2 left-1/2 z-35 flex h-[96px] w-[96px] -translate-x-1/2 -translate-y-1/2 items-center justify-center transition-transform duration-300 group-hover:scale-105 @[560px]:h-[106px] @[560px]:w-[106px]"
+            >
+              <Image
+                src="/images/tiana/wax-seal-crest-3d.png"
+                alt=""
+                fill
+                priority
+                sizes="120px"
                 className="object-contain"
               />
-              <span className="relative z-10 font-script text-[2.1rem] leading-none text-[#4A3007] [text-shadow:0_1px_1px_rgba(255,246,204,0.72),0_-1px_0_rgba(62,38,4,0.45)] @[560px]:text-[2.3rem]">
+              <span className="relative z-10 font-script text-[2.2rem] leading-none text-[#452B05] [text-shadow:0_1px_1px_rgba(255,246,204,0.75),0_-1px_0_rgba(58,34,2,0.5)] @[560px]:text-[2.4rem]">
                 {initialLetter}
               </span>
             </motion.div>
-
-            {/* Arreglos de loto marfil sobre nenúfar y ramo loto-magnolia sin tapar el sello */}
-            {!isOpening && (
-              <>
-                <div className="pointer-events-none absolute -bottom-8 -left-9 z-35 w-26 @[560px]:w-32">
-                  <TianaIvoryLotusPad className="w-full" />
-                </div>
-                <div className="pointer-events-none absolute -right-9 -bottom-8 z-35 w-26 @[560px]:w-32">
-                  <TianaCornerBouquet className="w-full" />
-                </div>
-              </>
-            )}
           </div>
         </motion.button>
       </div>
 
-      {/* Botón en oro metálico 24K cepillado */}
-      <div className="relative z-10 space-y-2.5 pt-3">
+      {/* Arreglos florales cohesivos en esquinas inferiores abrazando el doble marco dorado */}
+      <TianaLuxeCornerBouquet
+        corner="bottom-left"
+        className="pointer-events-none absolute bottom-3 left-2.5 z-10 w-24 opacity-95 @[560px]:bottom-4 @[560px]:left-4 @[560px]:w-32"
+      />
+      <TianaLuxeCornerBouquet
+        corner="bottom-right"
+        className="pointer-events-none absolute right-2.5 bottom-3 z-10 w-24 opacity-95 @[560px]:right-4 @[560px]:bottom-4 @[560px]:w-32"
+      />
+
+      {/* Botón dorado cepillado + fecha al pie sin tapar el sello */}
+      <div className="relative z-20 flex flex-col items-center gap-2.5 pb-4">
         <button
           type="button"
           onClick={onOpen}
@@ -356,8 +401,9 @@ export function TianaEnvelopeCover({
           className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-8 py-2.5 text-[11px] uppercase tracking-[0.22em] disabled:opacity-70 ${GOLD_LUXURY_BUTTON_CLASS}`}
         >
           <Sparkles className="h-3.5 w-3.5 text-[#14261D]" />
-          {isOpening ? "Abriendo invitación..." : "Toca la carta para abrir"}
+          {isOpening ? "Abriendo invitación..." : "Toca el sello para abrir"}
         </button>
+
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D9B5A9]">
           {fechaLegible}
         </p>

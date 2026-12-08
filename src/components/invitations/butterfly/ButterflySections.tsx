@@ -79,7 +79,7 @@ const SECTION_THEMES: Record<
     heading: "text-[#FAF3E6]",
     eyebrow: "text-[#F2D382]",
     muted: "text-[#E4DFCE]",
-    card: "border-[#E5C168]/50 bg-gradient-to-br from-[#0F2D21]/90 via-[#091E16]/94 to-[#06140E]/96 text-[#F5F0E5] shadow-[0_26px_60px_-18px_rgba(0,0,0,0.9)]",
+    card: "border-[#E5C168]/60 bg-[#061811]/90 text-[#F5F0E5] shadow-[0_28px_65px_-16px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,244,194,0.28),inset_0_0_0_8px_rgba(229,193,104,0.06)]",
     subtleBox: "border-[#E5C168]/45 bg-[#0A2118]/92 text-[#F5F0E5]",
     input:
       "border-[#E5C168]/45 bg-[#071912]/92 text-[#F5F0E5] placeholder:text-[#D9B5A9]/65 focus:border-[#FFF4C2]",
@@ -94,10 +94,11 @@ const SECTION_THEMES: Record<
     arrowBtn:
       "border-[#E5C168]/60 bg-[#091E16]/92 text-[#FFF3C4] hover:bg-[#14392B]",
     frameOuter:
-      "rounded-t-full rounded-b-[1.85rem] border-2 border-[#E5C168]/85 bg-gradient-to-b from-[#13382A]/75 to-[#06140E]/95 p-2 shadow-[0_28px_65px_-20px_rgba(0,0,0,0.94)]",
-    frameInner: "rounded-t-full rounded-b-[1.35rem]",
+      "rounded-[1.6rem] border-2 border-[#E5C168]/85 bg-gradient-to-b from-[#13382A]/80 to-[#06140E]/96 p-2.5 shadow-[0_28px_65px_-16px_rgba(0,0,0,0.95),inset_0_0_0_1px_rgba(255,244,194,0.22)]",
+    frameInner:
+      "rounded-[1.15rem] border border-[#E5C168]/35 bg-[#05120D]",
     thumbCard:
-      "rounded-t-full rounded-b-xl border-[#E5C168]/55 bg-[#091E16]/90",
+      "rounded-2xl border-[#E5C168]/60 bg-[#091E16]/90 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.85)]",
     expandBtn: "bg-[#071811]/92 text-[#FFF3C4] border border-[#E5C168]/55",
     lightboxBg: "bg-[#040E0A]/96",
     modalBg: "border-[#E5C168]/60 bg-[#081C14] text-[#F5F0E5]",
@@ -173,25 +174,26 @@ export function ButterflyPhotoCarousel({
             onClick={() => goTo(prevIdx)}
             aria-label={`Ver fotografía anterior: ${prevImg.alt || protagonista}`}
             className={cn(
-              "relative hidden aspect-[3/4] w-[20%] shrink-0 overflow-hidden rounded-2xl border opacity-65 transition-all duration-500 hover:opacity-90 @[420px]:block",
+              "relative hidden aspect-[4/5] w-[20%] shrink-0 overflow-hidden rounded-2xl border opacity-75 transition-all duration-500 hover:opacity-100 @[420px]:block",
               s.thumbCard,
             )}
           >
             <Image
-              src={resolveMediaUrl(prevImg, { width: 500 })}
+              src={resolveMediaUrl(prevImg, { width: 900 })}
               alt={prevImg.alt || protagonista}
               fill
-              sizes="140px"
-              className="object-cover object-top"
+              quality={90}
+              sizes="(max-width: 640px) 22vw, 180px"
+              className="object-cover object-center"
             />
           </button>
         )}
 
         {/* Fotografía central activa con transición suave continua */}
-        <div className="w-[82%] max-w-[330px] shrink-0 @[420px]:w-[54%]">
+        <div className="w-[88%] max-w-[360px] shrink-0 @[420px]:w-[56%]">
           <div
             className={cn(
-              "relative aspect-[3/4] w-full overflow-hidden backdrop-blur-xs",
+              "relative aspect-[4/5] w-full overflow-hidden backdrop-blur-xs",
               s.frameOuter,
             )}
           >
@@ -225,11 +227,12 @@ export function ButterflyPhotoCarousel({
                   className="group relative block h-full w-full text-left focus:outline-none"
                 >
                   <Image
-                    src={resolveMediaUrl(currentImg, { width: 900 })}
+                    src={resolveMediaUrl(currentImg, { width: 1600 })}
                     alt={currentImg.alt || protagonista}
                     fill
-                    sizes="(max-width: 640px) 82vw, 340px"
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    quality={95}
+                    sizes="(max-width: 640px) 92vw, 540px"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                   <span
                     className={cn(
@@ -261,16 +264,17 @@ export function ButterflyPhotoCarousel({
             onClick={() => goTo(nextIdx)}
             aria-label={`Ver fotografía siguiente: ${nextImg.alt || protagonista}`}
             className={cn(
-              "relative hidden aspect-[3/4] w-[20%] shrink-0 overflow-hidden rounded-2xl border opacity-65 transition-all duration-500 hover:opacity-90 @[420px]:block",
+              "relative hidden aspect-[4/5] w-[20%] shrink-0 overflow-hidden rounded-2xl border opacity-75 transition-all duration-500 hover:opacity-100 @[420px]:block",
               s.thumbCard,
             )}
           >
             <Image
-              src={resolveMediaUrl(nextImg, { width: 500 })}
+              src={resolveMediaUrl(nextImg, { width: 900 })}
               alt={nextImg.alt || protagonista}
               fill
-              sizes="140px"
-              className="object-cover object-top"
+              quality={90}
+              sizes="(max-width: 640px) 22vw, 180px"
+              className="object-cover object-center"
             />
           </button>
         )}
@@ -350,12 +354,13 @@ export function ButterflyPhotoCarousel({
             >
               <X className="h-5 w-5" />
             </button>
-            <div className="relative aspect-[3/4] w-full">
+            <div className="relative aspect-[4/5] w-full">
               <Image
-                src={resolveMediaUrl(lightboxAsset, { width: 1200 })}
+                src={resolveMediaUrl(lightboxAsset, { width: 2000 })}
                 alt={lightboxAsset.alt || protagonista}
                 fill
-                sizes="(max-width: 640px) 95vw, 512px"
+                quality={95}
+                sizes="(max-width: 640px) 95vw, 640px"
                 className="object-contain"
               />
             </div>
